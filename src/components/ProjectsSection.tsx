@@ -49,7 +49,7 @@ export function ProjectsSection() {
       src:
         proj.imageUrl ||
         "https://images.unsplash.com/photo-1633419461186-7d40a38105ec?auto=format&fit=crop&w=800&q=80",
-      alt: proj.title,
+      alt: `Screenshot of ${proj.title} project`,
       title: proj.title,
       subtitle: proj.role ? `${proj.role} • ${proj.category}` : proj.category,
       meta: [
@@ -145,7 +145,7 @@ export function ProjectsSection() {
               <a
                 href={activeProject.demoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs font-mono transition-all hover:scale-105"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-[#00F0FF]" />
@@ -157,7 +157,7 @@ export function ProjectsSection() {
               <a
                 href={activeProject.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-zinc-300 hover:text-white font-semibold text-xs font-mono transition-all hover:scale-105"
               >
                 <Code2 className="w-3.5 h-3.5 text-[#00F0FF]" />
@@ -199,7 +199,7 @@ export function ProjectsSection() {
                         ? selectedProject.screenshots[activeScreenshotIndex]
                         : selectedProject.imageUrl
                     }
-                    alt={selectedProject.title}
+                    alt={`Screenshot of ${selectedProject.title} project`}
                     className="w-full h-full object-contain bg-zinc-950/80"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-black/20 pointer-events-none" />
@@ -333,7 +333,7 @@ export function ProjectsSection() {
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold text-xs transition-all hover:scale-105"
                   >
                     <Code2 className="w-4 h-4 text-[#00F0FF]" />
@@ -345,7 +345,7 @@ export function ProjectsSection() {
                   <a
                     href={selectedProject.demoUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#0284C7] hover:from-[#38BDF8] hover:to-[#0369A1] text-zinc-950 font-bold text-xs transition-all shadow-lg shadow-[#00F0FF]/25 hover:scale-105"
                   >
                     <ExternalLink className="w-4 h-4" />

@@ -30,7 +30,7 @@ export function ContactSection() {
           <a
             href={whatsappUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-semibold text-white transition-colors hover:border-emerald-400/40 hover:bg-emerald-400/10"
           >
             <MessageCircle className="h-4 w-4 text-emerald-400" />
