@@ -45,7 +45,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
           <a
             href={HARSHIL_BIO.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="GitHub Profile"
             title="GitHub"
             className="social-glow [--glow:rgba(255,255,255,0.45)] w-9 h-9 sm:w-10 sm:h-10 text-zinc-100 hover:text-white cursor-pointer inline-flex items-center justify-center"
@@ -66,7 +66,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
           <a
             href={HARSHIL_BIO.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="LinkedIn Profile"
             title="LinkedIn"
             className="social-glow [--glow:rgba(56,140,230,0.75)] w-9 h-9 sm:w-10 sm:h-10 text-[#1D7FE0] hover:text-[#38BDF8] cursor-pointer inline-flex items-center justify-center"
@@ -83,7 +83,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
           <a
             href={`https://wa.me/${HARSHIL_BIO.whatsapp}`}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="WhatsApp Message"
             title="WhatsApp"
             className="social-glow [--glow:rgba(37,211,102,0.7)] w-9 h-9 sm:w-10 sm:h-10 text-[#25D366] hover:text-[#4ADE80] cursor-pointer inline-flex items-center justify-center"

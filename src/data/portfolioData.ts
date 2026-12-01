@@ -1,5 +1,17 @@
 import { Project, SkillCategory, EducationItem, Competition } from "../types/portfolio";
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  description: string[];
+  skills: string[];
+}
+
+export const EXPERIENCE_DATA: ExperienceItem[] = [];
+
 export const EDUCATION_DATA: EducationItem[] = [
   {
     qualification: "Bachelor of Engineering",
