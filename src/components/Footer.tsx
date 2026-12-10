@@ -28,7 +28,7 @@ export function Footer({ onOpenPlayground }: FooterProps) {
             <a
               href={HARSHIL_BIO.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/5 text-white text-sm font-semibold transition-colors hover:border-white/40"
             >
               LinkedIn

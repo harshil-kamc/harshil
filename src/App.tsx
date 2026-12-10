@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+﻿import { useState, useEffect, useCallback } from "react";
 import { ParticleCanvasManager } from "./components/ParticleCanvasManager";
 import { HeroSection } from "./components/HeroSection";
 import { AboutSection } from "./components/AboutSection";
@@ -8,16 +8,14 @@ import { SkillsSection } from "./components/SkillsSection";
 import { Footer } from "./components/Footer";
 import { PlaygroundModal } from "./components/PlaygroundModal";
 import { ResumeModal } from "./components/ResumeModal";
-import { ScrollProgress } from "./components/ScrollMotion";
-import { IntroOverlay } from "./components/IntroOverlay";
 import { DEFAULT_PARTICLE_IMAGES } from "./data/portfolioData";
 import { trackNewVisitor, trackParticleLabOpened } from "./utils/notificationTracker";
 
+
+
 const HERO_SEQUENCE = [
   "Hi",
-  "I'm",
-  "Harshil",
-  "a student",
+  "I'm Harshil",
   ...DEFAULT_PARTICLE_IMAGES,
 ];
 
@@ -28,45 +26,21 @@ const SECTION_SEQUENCES: Record<string, string[]> = {
   skills: ["SKILLS", "SHAPE:atom"],
 };
 
-// Opening sequence: dust condenses into the name before the hero appears.
-// Full length on a first visit, short for returning visitors, skipped for reduced motion.
-const INTRO_WORD = "HARSHIL";
-const INTRO_SEEN_KEY = "hk_intro_seen";
-const getIntroDuration = () => {
-  if (typeof window === "undefined") return 0;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return 0;
-  try {
-    return localStorage.getItem(INTRO_SEEN_KEY) ? 1200 : 3000;
-  } catch {
-    return 3000;
-  }
-};
-
 export default function App() {
-  const [introDuration] = useState(getIntroDuration);
-  const [introDone, setIntroDone] = useState(introDuration === 0);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [isPlaygroundOpen, setIsPlaygroundOpen] = useState<boolean>(false);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [customSequence, setCustomSequence] = useState<string[] | null>(null);
-  const [currentWord, setCurrentWord] = useState<string>(() => (introDuration === 0 ? "HI" : INTRO_WORD));
+  const [currentWord, setCurrentWord] = useState<string>("Hi");
   const [particleMode, setParticleMode] = useState<"text" | "image">("text");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageErrorMessage, setImageErrorMessage] = useState<string | null>(null);
+  const [imageParticleSize, setImageParticleSize] = useState<number>(3);
+  const [imageParticleCount, setImageParticleCount] = useState<number>(160);
 
   // Track initial visitor session (once per session, no PII, no referrer)
   useEffect(() => {
     trackNewVisitor();
-  }, []);
-
-  const finishIntro = useCallback(() => {
-    setIntroDone(true);
-    setCurrentWord("HI");
-    try {
-      localStorage.setItem(INTRO_SEEN_KEY, "1");
-    } catch {
-      // Storage blocked: the full intro simply plays again next time
-    }
   }, []);
 
   // Track Particle Lab opening
@@ -157,17 +131,22 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#08090D] text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
+    <div className="relative min-h-screen bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
       {/* Background Interactive Particle Canvas */}
       <ParticleCanvasManager
         currentWord={currentWord}
-        wordSequence={introDone ? customSequence || SECTION_SEQUENCES[activeSection] : undefined}
-        autoCycle={introDone && !!(customSequence || SECTION_SEQUENCES[activeSection])}
+        wordSequence={customSequence || SECTION_SEQUENCES[activeSection]}
+        autoCycle={!!(customSequence || SECTION_SEQUENCES[activeSection])}
         cycleInterval={260}
+        interactiveMode={true}
         mode={particleMode}
-        showBackdrop={introDone && activeSection === "hero" && currentWord !== "ABOUT" && particleMode === "text"}
+        showBackdrop={activeSection === "hero" && currentWord !== "ABOUT" && particleMode === "text"}
         imageUrl={imageUrl}
         onImageError={(err) => setImageErrorMessage(err)}
+        imageParticleSize={imageParticleSize}
+        imageParticleCount={imageParticleCount}
+        holdOnLast={activeSection === "hero" && !customSequence && particleMode === "text"}
+        restartKey={activeSection === "hero" ? "hero" : activeSection}
       />
 
      
@@ -201,17 +180,16 @@ export default function App() {
         </div>
       )}
 
-      <ScrollProgress />
-      {!introDone && <IntroOverlay duration={introDuration} onDone={finishIntro} />}
-
       {/* Main Content Sections (Overlays over the particle canvas) */}
       <main className="relative z-10">
         <HeroSection
-          revealed={introDone}
           onOpenPlayground={handleOpenPlayground}
           onOpenResume={() => setIsResumeOpen(true)}
         />
-        <AboutSection />
+
+
+
+      <AboutSection />
         <CompetitionsSection />
         <ProjectsSection />
         <SkillsSection />
@@ -228,10 +206,15 @@ export default function App() {
         currentWordSequence={customSequence || HERO_SEQUENCE}
         activeMode={particleMode}
         currentImageUrl={imageUrl}
+        imageParticleSize={imageParticleSize}
+        imageParticleCount={imageParticleCount}
+        onImageParticleSizeChange={setImageParticleSize}
+        onImageParticleCountChange={setImageParticleCount}
       />
 
-      {/* Read-only Résumé Viewer */}
+      {/* Read-only RÃ©sumÃ© Viewer */}
       <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
+
     </div>
   );
 }

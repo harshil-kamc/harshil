@@ -25,7 +25,7 @@ const LOWEST_PERF = PERF_SCALES.length - 1;
 
 /**
  * Lite mode for devices that can't afford the full effect: fewest particles, 30fps cap,
- * no tilt, spin, swirl or hover, and the shape freezes once formed. Chosen up front for
+ * no tilt, spin or swirl, and the shape freezes once formed. Chosen up front for
  * Data Saver and clearly weak hardware; also entered later on low battery or sustained low fps.
  */
 const prefersLite = () => {
@@ -49,6 +49,10 @@ export function WebGLParticleCanvas({
   imageUrl,
   onImageError,
   showBackdrop = false,
+  imageParticleSize = 3,
+  imageParticleCount = 160,
+  holdOnLast = false,
+  restartKey,
   onEngineFailure,
 }: WebGLParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -80,6 +84,12 @@ export function WebGLParticleCanvas({
   imageUrlRef.current = imageUrl;
   const intensityRef = useRef(intensity);
   intensityRef.current = intensity;
+  const imageParticleSizeRef = useRef(imageParticleSize);
+  imageParticleSizeRef.current = imageParticleSize;
+  const imageParticleCountRef = useRef(imageParticleCount);
+  imageParticleCountRef.current = imageParticleCount;
+  const holdOnLastRef = useRef(holdOnLast);
+  holdOnLastRef.current = holdOnLast;
   const onImageErrorRef = useRef(onImageError);
   onImageErrorRef.current = onImageError;
   const onEngineFailureRef = useRef(onEngineFailure);
@@ -127,8 +137,9 @@ export function WebGLParticleCanvas({
         const ctx = off.getContext("2d", { willReadFrequently: true });
         if (!ctx) return;
 
-        const padding = Math.min(80, Math.floor(Math.min(f.width, f.height) * 0.1));
-        const scale = Math.min((f.width - padding * 2) / img.width, (f.height - padding * 2) / img.height, 1.2);
+        const padding = Math.max(14, Math.floor(Math.min(f.width, f.height) * 0.04));
+        // Fill/zoom image closer (cover)
+        const scale = Math.max((f.width - padding * 2) / img.width, (f.height - padding * 2) / img.height) * 1.0;
         const w = img.width * scale;
         const h = img.height * scale;
         ctx.drawImage(img, (f.width - w) / 2, (f.height - h) / 2, w, h);
@@ -142,11 +153,21 @@ export function WebGLParticleCanvas({
           );
           return;
         }
-        const target = sampleTargets(data.data, f.width, f.height, budget(), {
+
+        // Drop black background pixels so only the subject forms (for any image)
+        const px = data.data;
+        for (let i = 0; i < px.length; i += 4) {
+          if ((px[i] ?? 0) + (px[i + 1] ?? 0) + (px[i + 2] ?? 0) < 12) px[i + 3] = 0;
+        }
+
+        const countFactor = Math.max(0.2, (imageParticleCountRef.current || 100) / 100);
+        const sizeBase = Math.max(0.6, Math.min(6, imageParticleSizeRef.current || 1.2));
+        const imageBudget = Math.min(Math.round(budget() * 2.4 * countFactor), liteRef.current ? 18000 : 160000);
+        const target = sampleTargets(px, f.width, f.height, imageBudget, {
           additive: false,
-          depth: 6,
+          depth: 0,
           center: [f.width / 2, f.height / 2],
-          size: [1.5, 2.4],
+          size: [Math.max(0.5, sizeBase * 0.75), Math.max(0.8, sizeBase * 1.25)],
         });
         f.morph(target);
         showingShapeRef.current = false;
@@ -179,7 +200,8 @@ export function WebGLParticleCanvas({
     if (!ctx) return;
 
     // Same type size and placement as the 2D engine, so section spacing still lines up
-    const lengthFactor = Math.max(1, word.length / 7);
+    const isDefaultHeroWord = word === "Hi" || word === "I'm Harshil";
+    const lengthFactor = isDefaultHeroWord ? 1 : Math.max(1, word.length / 7);
     const fontSize = Math.max(42, Math.min(140, Math.min(field.width, field.height) / (5.5 * lengthFactor)));
     ctx.fillStyle = "#ffffff";
     ctx.font = `700 ${fontSize}px 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
@@ -245,8 +267,17 @@ export function WebGLParticleCanvas({
 
   const retriggerCurrent = () => {
     lastProcessedKeyRef.current = "";
-    if (modeRef.current === "image" && imageUrlRef.current) triggerImageParticles(imageUrlRef.current);
-    else triggerSequenceItem(activeWordRef.current);
+    if (modeRef.current === "image" && imageUrlRef.current) {
+      triggerImageParticles(imageUrlRef.current);
+      return;
+    }
+    const seq = wordSequenceRef.current;
+    if (seq && seq.length > 0) {
+      const idx = Math.min(wordIndexRef.current, seq.length - 1);
+      triggerSequenceItem(seq[idx] || activeWordRef.current);
+      return;
+    }
+    triggerSequenceItem(activeWordRef.current);
   };
 
   // Re-trigger particle morph when props change
@@ -255,8 +286,8 @@ export function WebGLParticleCanvas({
     wordIndexRef.current = 0;
     if (!fieldRef.current) return;
     if (mode === "image" && imageUrl) triggerImageParticles(imageUrl);
-    else triggerSequenceItem(currentWord);
-  }, [currentWord, mode, imageUrl, intensity]);
+    else triggerSequenceItem(wordSequenceRef.current?.[0] || currentWord);
+  }, [currentWord, mode, imageUrl, intensity, imageParticleSize, imageParticleCount, restartKey]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -309,6 +340,7 @@ export function WebGLParticleCanvas({
       }, 150);
     };
     window.addEventListener("resize", handleResize);
+    document.addEventListener("fullscreenchange", handleResize);
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
@@ -372,8 +404,13 @@ export function WebGLParticleCanvas({
         const holdDuration = Math.max(1800, Math.min(3000, cycleIntervalRef.current * 8)) * (showingShapeRef.current ? 2.2 : 1);
         const seq = wordSequenceRef.current;
         if (autoCycleRef.current && modeRef.current === "text" && seq && seq.length > 0 && now - settledTimeRef.current >= holdDuration) {
-          wordIndexRef.current = (wordIndexRef.current + 1) % seq.length;
-          triggerSequenceItem(seq[wordIndexRef.current] || activeWordRef.current);
+          const atLast = wordIndexRef.current >= seq.length - 1;
+          if (holdOnLastRef.current && atLast) {
+            // stay on final image until section/restart
+          } else {
+            wordIndexRef.current = (wordIndexRef.current + 1) % seq.length;
+            triggerSequenceItem(seq[wordIndexRef.current] || activeWordRef.current);
+          }
         }
       }
     };
@@ -432,7 +469,7 @@ export function WebGLParticleCanvas({
     let pressY = 0;
     let dragThrottle = 0;
     let pressId = -1;
-    const canInteract = () => interactiveRef.current && !liteRef.current;
+    const canInteract = () => interactiveRef.current;
 
     // Mouse: a hover field anywhere, press-to-scatter and click shockwaves in the hero.
     // Touch (hero only): drag sideways to scatter, tap for a shockwave; vertical swipes still scroll.

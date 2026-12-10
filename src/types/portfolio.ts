@@ -39,7 +39,7 @@ export interface Competition {
   type: "Offline Hackathon" | "Online Hackathon" | "CTF Hackathon" | "National Competition";
   result: string;
   isWinner?: boolean;
-  awardRank?: "1st" | "Winner" | "Participant";
+  awardRank?: "1st" | "4th" | "Winner" | "Participant";
   description: string;
   projectOrFocus?: string;
   projectId?: string;

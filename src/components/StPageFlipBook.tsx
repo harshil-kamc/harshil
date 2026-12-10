@@ -772,7 +772,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
                   <a
                     href={COMPETITION_CERTIFICATES_DRIVE_URL}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="mt-7 inline-flex items-center gap-2 px-5 py-2.5 text-[12.5px] font-semibold text-[#1F1606] transition-[filter,transform] hover:brightness-110 active:scale-[0.98] cursor-pointer"
                     style={{ backgroundImage: FOIL_GRADIENT, boxShadow: "0 4px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.5)" }}

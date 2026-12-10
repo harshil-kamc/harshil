@@ -1,17 +1,5 @@
 import { Project, SkillCategory, EducationItem, Competition } from "../types/portfolio";
 
-export interface ExperienceItem {
-  id: string;
-  role: string;
-  company: string;
-  period: string;
-  location: string;
-  description: string[];
-  skills: string[];
-}
-
-export const EXPERIENCE_DATA: ExperienceItem[] = [];
-
 export const EDUCATION_DATA: EducationItem[] = [
   {
     qualification: "Bachelor of Engineering",
@@ -56,12 +44,13 @@ const COMPETITION_ENTRIES: Competition[] = [
     date: "5th – 6th December 2025",
     duration: "24 Hours Offline",
     type: "CTF Hackathon",
-    result: "Team Participation",
-    awardRank: "Participant",
-    description: "A 24-hour intense Capture The Flag (CTF) cybersecurity hackathon conducted at MVSR Engineering College. Tackled challenging reverse engineering, web exploitation, network forensics, and and cryptography challenges as a team.",
+    result: "4th Place",
+    awardRank: "4th",
+    teamName: "Digital Piece",
+    description: "A 24-hour Capture The Flag (CTF) cybersecurity hackathon conducted at MVSR Engineering College with IEEE. Tackled reverse engineering, web exploitation, network forensics and cryptography challenges as team Digital Piece, finishing 4th.",
     projectOrFocus: "Reverse Engineering, Web Exploitation & Cryptography",
     certificateUrl: "https://drive.google.com/file/d/15VaArUe63LCN3V8rYNDbmTbmMgtcf5BE/view?usp=drive_link",
-    tags: [ "CTF", "Cybersecurity", "24hr Hackathon", "IEEE"]
+    tags: ["4th Place", "CTF", "Cybersecurity", "24hr Hackathon", "IEEE"]
   },
   {
     id: "comp-2",
@@ -122,10 +111,10 @@ const COMPETITION_ENTRIES: Competition[] = [
     type: "Online Hackathon",
     result: "National Participant",
     awardRank: "Participant",
-    description: "A competitive national-level AI/ML hackathon by Vivriti Capital, organised with Yuvaan at IIT Hyderabad. Built the AI Loan Lending Risk predictive model assessing credit risk for applicants using advanced algorithms.",
-    projectOrFocus: "AI Loan Lending Risk — Predictive Credit Assessment Model",
+    description: "A competitive national-level AI/ML hackathon by Vivriti Capital, organised with Yuvaan at IIT Hyderabad. Built CredShield AI, an AI loan lending risk analysis prototype that assesses credit risk for applicants.",
+    projectOrFocus: "CredShield AI — AI Loan Lending Risk Analysis",
     projectId: "proj-loan-risk",
-    projectName: "AI Loan Lending Risk",
+    projectName: "CredShield AI",
     projectRole: "Full Stack dev",
     certificateUrl: "https://i.ibb.co/BVzmVZ7g/a18d241e-6d7f-4309-b8e9-0fede28c64c4.jpg",
     certificateImage: "https://i.ibb.co/BVzmVZ7g/a18d241e-6d7f-4309-b8e9-0fede28c64c4.jpg",
@@ -143,7 +132,7 @@ const COMPETITION_ENTRIES: Competition[] = [
     result: "1st Prize",
     isWinner: true,
     awardRank: "1st",
-    description: "A prestigious hackathon organized by GeeksForGeeks at the GFG Institution in Madhapur. Engineered TruthNova — a comprehensive fake news detection and analysis system. Submitted and defended live on 17th March, securing 1st Prize.",
+    description: "A college-level hackathon for MVSR Engineering College students, organised by GeeksforGeeks at its Madhapur centre. Engineered TruthNova — a comprehensive fake news detection and analysis system. Submitted and defended live on 17th March, securing 1st Prize.",
     projectOrFocus: "TruthNova — Fake News Detection & Analysis System (1st Prize)",
     projectId: "proj-truthnova",
     projectName: "TruthNova",
@@ -257,8 +246,7 @@ export const HARSHIL_BIO = {
 };
 
 export const DEFAULT_PARTICLE_IMAGES = [
-  "https://i.ibb.co/8DpK0v51/264511853.png", 
-  
+  "/monochrome-noir-portrait.png",
 ];
 
 export const PROJECTS_DATA: Project[] = [
@@ -349,12 +337,12 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: "proj-loan-risk",
-    title: "AI Loan Lending Risk",
+    title: "CredShield AI",
     role: "Full Stack dev",
-    description: "Predictive analysis model assessing credit risk for applicants using advanced algorithms.",
-    longDescription: "Predictive analysis model assessing credit risk for applicants using advanced algorithms. Created during the National AI/ML Hackathon by Vivriti Capital and Yuvaan, IIT Hyderabad.",
+    description: "AI loan lending risk analysis prototype that assesses credit risk for applicants.",
+    longDescription: "AI loan lending risk analysis prototype that assesses credit risk for applicants, built with React, Node.js and Express.js. Created during the National AI/ML Hackathon by Vivriti Capital and Yuvaan, IIT Hyderabad.",
     category: "AI & Tools",
-    tags: ["Full Stack", "Predictive Analytics", "Credit Risk", "Machine Learning", "Vivriti Hackathon"],
+    tags: ["React", "Node.js", "Express.js", "Full Stack", "Credit Risk", "Vivriti Hackathon"],
     featured: false,
     metrics: "National AI/ML Hackathon",
     hackathonName: "National AI/ML Hackathon",

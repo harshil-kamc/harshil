@@ -12,6 +12,10 @@ interface PlaygroundModalProps {
   currentWordSequence: string[];
   activeMode: "text" | "image";
   currentImageUrl: string | null;
+  imageParticleSize: number;
+  imageParticleCount: number;
+  onImageParticleSizeChange: (value: number) => void;
+  onImageParticleCountChange: (value: number) => void;
 }
 
 const SAMPLE_IMAGE_PRESETS = [
@@ -46,6 +50,10 @@ export function PlaygroundModal({
   currentWordSequence,
   activeMode,
   currentImageUrl,
+  imageParticleSize,
+  imageParticleCount,
+  onImageParticleSizeChange,
+  onImageParticleCountChange,
 }: PlaygroundModalProps) {
   const [activeTab, setActiveTab] = useState<"text" | "image">(activeMode);
   const [inputText, setInputText] = useState(currentWordSequence.join(", "));
@@ -288,6 +296,30 @@ export function PlaygroundModal({
                 <span>{uploadError}</span>
               </div>
             )}
+
+            {/* Image particle controls */}
+            <div className="space-y-3 pt-1">
+              <span className="text-[11px] font-mono text-zinc-400">IMAGE PARTICLE CONTROLS</span>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-zinc-300">
+                  <label htmlFor="img-particle-size">Particle size</label>
+                  <span className="font-mono text-[#38BDF8]">{imageParticleSize.toFixed(1)}</span>
+                </div>
+                <input id="img-particle-size" type="range" min="0.6" max="3" step="0.1" value={imageParticleSize}
+                  onChange={(e) => onImageParticleSizeChange(parseFloat(e.target.value))}
+                  className="w-full accent-[#00F0FF] cursor-pointer" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-zinc-300">
+                  <label htmlFor="img-particle-count">Particle count</label>
+                  <span className="font-mono text-[#38BDF8]">{imageParticleCount}%</span>
+                </div>
+                <input id="img-particle-count" type="range" min="30" max="160" step="5" value={imageParticleCount}
+                  onChange={(e) => onImageParticleCountChange(parseInt(e.target.value, 10))}
+                  className="w-full accent-[#00F0FF] cursor-pointer" />
+                <p className="text-[10px] text-zinc-500">Higher count = clearer image (capped for FPS).</p>
+              </div>
+            </div>
 
             {/* Image Presets */}
             <div className="space-y-2 pt-1">

@@ -1,34 +1,68 @@
-import { HARSHIL_BIO } from "../data/portfolioData";
+﻿import { HARSHIL_BIO } from "../data/portfolioData";
 import { ArrowDown, FileText, Sparkles } from "lucide-react";
 import { Reveal } from "./ScrollMotion";
+import { RefractedText } from './refracted-text';
 
 interface HeroSectionProps {
   onOpenPlayground: () => void;
   onOpenResume: () => void;
-  /** False during the opening intro, while the particles form the name */
-  revealed?: boolean;
 }
 
-export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }: HeroSectionProps) {
+export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      inert={!revealed}
       className="relative min-h-screen flex flex-col justify-between items-center text-center px-4 pt-28 pb-12 z-10 pointer-events-none touch-pan-y"
-      style={{
-        opacity: revealed ? 1 : 0,
-        transform: revealed ? "none" : "translateY(18px)",
-        transition: "opacity 900ms ease, transform 1100ms cubic-bezier(0.16, 1, 0.3, 1)",
-      }}
     >
       <Reveal enter={false} className="my-auto max-w-4xl mx-auto space-y-6 pointer-events-auto">
         <div className="h-140" />
 
         {/* Hero Title Overlay */}
         <div className="space-y-3">
-          <h1 className="text-2xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-[#F5F5F5] leading-none">
-            {HARSHIL_BIO.fullName}
-          </h1>
+          <div
+            style={{
+              background: "transparent",
+              padding: 0,
+              containerType: "inline-size",
+              width: "calc(100vw - clamp(32px, 13.89vw, 200px))",
+              position: "relative",
+              left: "50%",
+              transform: "translateX(-50%)",
+            }}
+          >
+            <RefractedText
+              text={"HARSHIL KAMCHETTY"}
+              theme={"dark"}
+              topColor={"auto"}
+              bottomColor={"auto"}
+              beamColor={"auto"}
+              spectrumWarmColor={"auto"}
+              spectrumMiddleColor={"auto"}
+              spectrumCoolColor={"auto"}
+              reveal={false}
+              stagger={0.55}
+              liftDuration={1.35}
+              ease={"power4.out"}
+              beamFollowsLift={false}
+              animateBeam={true}
+              openingDuration={2.1}
+              duration={10.5}
+              intensity={1}
+              dispersion={1}
+              colorIntensity={1}
+              beamPosition={0.5}
+              fixedBeam={false}
+              paused={false}
+              cursorMovesBeam={false}
+              fontSize={"300px"}
+              fontFamily={"'Space Grotesk', 'Arial Black', sans-serif"}
+              fontWeight={900}
+              letterSpacing={"normal"}
+              extraBold={2.25}
+              fontHeight={80}
+              cornerRounding={1}
+            />
+          </div>
           <p className="text-lg sm:text-2xl font-medium text-[#00F0FF] tracking-wide font-mono drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]">
             {HARSHIL_BIO.role}
           </p>
@@ -45,7 +79,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
           <a
             href={HARSHIL_BIO.github}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
             aria-label="GitHub Profile"
             title="GitHub"
             className="social-glow [--glow:rgba(255,255,255,0.45)] w-9 h-9 sm:w-10 sm:h-10 text-zinc-100 hover:text-white cursor-pointer inline-flex items-center justify-center"
@@ -66,7 +100,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
           <a
             href={HARSHIL_BIO.linkedin}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
             aria-label="LinkedIn Profile"
             title="LinkedIn"
             className="social-glow [--glow:rgba(56,140,230,0.75)] w-9 h-9 sm:w-10 sm:h-10 text-[#1D7FE0] hover:text-[#38BDF8] cursor-pointer inline-flex items-center justify-center"
@@ -83,7 +117,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
           <a
             href={`https://wa.me/${HARSHIL_BIO.whatsapp}`}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
             aria-label="WhatsApp Message"
             title="WhatsApp"
             className="social-glow [--glow:rgba(37,211,102,0.7)] w-9 h-9 sm:w-10 sm:h-10 text-[#25D366] hover:text-[#4ADE80] cursor-pointer inline-flex items-center justify-center"
@@ -133,7 +167,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume, revealed = true }:
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-950/60 hover:bg-white/10 border border-white/20 hover:border-white/60 text-white font-medium text-sm backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
           >
             <FileText className="w-4 h-4 text-[#00F0FF]" />
-            View Résumé
+            View RÃ©sumÃ©
           </button>
         </div>
       </Reveal>

@@ -85,7 +85,7 @@ export function CompetitionsSection() {
         <a
           href={COMPETITION_CERTIFICATES_DRIVE_URL}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noreferrer"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[#00F0FF] text-xs font-mono transition-all hover:scale-105"
         >
           <FolderOpen className="w-3.5 h-3.5 text-[#00F0FF]" />
@@ -372,7 +372,7 @@ export function CompetitionsSection() {
                       key={i}
                       href={imgUrl}
                       target="_blank"
-rel="noopener noreferrer"
+                      rel="noreferrer"
                       className="group relative aspect-4/3 rounded-xl overflow-hidden border border-white/10 hover:border-[#00F0FF]/50 bg-black/40 transition-all hover:scale-[1.02]"
                     >
                       <img

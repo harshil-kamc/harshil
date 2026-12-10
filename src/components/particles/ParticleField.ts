@@ -76,8 +76,9 @@ out vec4 outColor;
 void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
   if (d > 1.0) discard;
-  // Solid core with a soft falloff; uGlow widens the falloff for the additive look
-  float core = 1.0 - smoothstep(0.35, 1.0, d);
+  // Soft glow for additive text/shapes; crisper core for image particles
+  float edge0 = uGlow > 0.5 ? 0.35 : 0.72;
+  float core = 1.0 - smoothstep(edge0, 1.0, d);
   float halo = (1.0 - d) * (1.0 - d);
   float a = mix(core, max(core * 0.85, halo), uGlow) * vColor.a;
   outColor = vec4(vColor.rgb * a, a);
@@ -287,7 +288,6 @@ export class ParticleField {
     this.spinning = next.spin;
     if (this.motion) this.swirl = Math.max(this.swirl, 0.5);
 
-    const donors = this.active;
     const spinTo = next.spin ? 1 : 0;
     for (let i = 0; i < next.count; i++) {
       const i3 = i * 3;
@@ -296,38 +296,14 @@ export class ParticleField {
         this.maxSpeed[i] = speed;
         this.maxForce[i] = speed * 0.05;
         this.colRate[i] = Math.random() * 0.0275 + 0.0025;
-        if (donors > 0) {
-          // Split off a particle of the current shape, so the next shape grows out of this one
-          // instead of every extra particle flying in from far off screen
-          const d = Math.floor(Math.random() * donors);
-          const a = Math.random() * Math.PI * 2;
-          const kick = 1 + Math.random() * 3;
-          this.pos[i3] = this.pos[d * 3];
-          this.pos[i3 + 1] = this.pos[d * 3 + 1];
-          this.pos[i3 + 2] = this.pos[d * 3 + 2];
-          this.vel[i3] = Math.cos(a) * kick;
-          this.vel[i3 + 1] = Math.sin(a) * kick;
-          this.vel[i3 + 2] = (Math.random() - 0.5) * kick;
-          this.spin[i] = this.spin[d];
-          const w = this.colWeight[d];
-          for (let c = 0; c < 3; c++) {
-            const blended = this.colStart[d * 3 + c] + (this.colTarget[d * 3 + c] - this.colStart[d * 3 + c]) * w;
-            this.colStart[i3 + c] = blended;
-            this.colTarget[i3 + c] = blended;
-          }
-        } else {
-          // First shape: condense out of a cloud of dust around it. Close enough to form in about
-          // a second and a half, wide enough to read as dust gathering rather than a fade-in.
-          const angle = Math.random() * Math.PI * 2;
-          const reach = (0.12 + Math.random() * 0.88) * Math.min(this.width, this.height) * 0.42;
-          this.pos[i3] = next.xyz[i3] + Math.cos(angle) * reach;
-          this.pos[i3 + 1] = next.xyz[i3 + 1] + Math.sin(angle) * reach * 0.75;
-          this.pos[i3 + 2] = (Math.random() - 0.5) * 300;
-          this.vel[i3] = this.vel[i3 + 1] = this.vel[i3 + 2] = 0;
-          this.spin[i] = 0;
-          this.colStart[i3] = this.colStart[i3 + 1] = this.colStart[i3 + 2] = 0;
-          this.colTarget[i3] = this.colTarget[i3 + 1] = this.colTarget[i3 + 2] = 0;
-        }
+        // New particles enter from the screen edges and travel to their target
+        this.farPoint(this.pos, i3);
+        this.vel[i3] = 0;
+        this.vel[i3 + 1] = 0;
+        this.vel[i3 + 2] = 0;
+        this.spin[i] = 0;
+        this.colStart[i3] = this.colStart[i3 + 1] = this.colStart[i3 + 2] = 0;
+        this.colTarget[i3] = this.colTarget[i3 + 1] = this.colTarget[i3 + 2] = 0;
         this.colWeight[i] = 1;
       }
       this.size[i] = next.size[0] + Math.random() * (next.size[1] - next.size[0]);
@@ -341,7 +317,7 @@ export class ParticleField {
       this.target[i3 + 2] = next.xyz[i3 + 2];
     }
 
-    // Particles not needed by the new shape fade to black and fly off screen
+    // Particles not needed by the new shape fade to black and fly off to screen edges
     const previousCount = this.count;
     for (let i = next.count; i < previousCount; i++) {
       if (i < this.active) {
@@ -380,6 +356,11 @@ export class ParticleField {
     // Particles at rest: skip the physics. Spin and tilt happen in the shader, so a spinning or
     // tilting shape is still redrawn, but a still word costs nothing until something wakes it.
     if (this.asleep) {
+      // If the pointer is interacting, resume simulation instead of staying frozen in the asleep render path.
+      if (pointerActive || this.pendingBursts.length) {
+        this.asleep = false;
+        this.needsDraw = true;
+      } else {
       this.accumulator = 0;
       const tiltMoving =
         Math.abs(this.tiltTarget.x - this.tilt.x) > 0.0005 || Math.abs(this.tiltTarget.y - this.tilt.y) > 0.0005;
@@ -388,6 +369,7 @@ export class ParticleField {
         this.needsDraw = true;
       }
       return this.lastStats;
+      }
     }
 
     this.accumulator = Math.min(this.accumulator + elapsedMs, STEP_MS * 3);
@@ -543,7 +525,8 @@ export class ParticleField {
     // Fall asleep once the shape has settled and nothing else is moving it
     const still =
       n === this.active &&
-      energy / Math.max(1, n) < 0.015 &&
+      settled === n &&
+      energy / Math.max(1, n) < 0.02 &&
       swirl === 0 &&
       !this.colorsDirty &&
       !this.spinDirty &&
@@ -636,7 +619,7 @@ export class ParticleField {
 
 /**
  * Sample a rendered canvas into particle targets: shuffled, capped at budget, jittered off the pixel grid,
- * with a little depth so words have thickness. Small shapes are oversampled up to 2x for density.
+ * with a little depth so words have thickness. Shapes/images oversample when budget allows for a clearer result.
  */
 export function sampleTargets(
   pixels: Uint8ClampedArray,
@@ -649,7 +632,8 @@ export function sampleTargets(
   let filled = 0;
   for (let i = 3; i < pixels.length; i += 16) if (pixels[i] > 20) filled++;
   const estimate = filled * 4;
-  const step = Math.max(1, Math.floor(Math.sqrt(estimate / (budget * 2.5))));
+  const densityBoost = options.additive ? 2.5 : 3.5;
+  const step = Math.max(1, Math.floor(Math.sqrt(estimate / (budget * densityBoost))));
 
   const candidates: number[] = [];
   for (let y = 0; y < height; y += step) {
@@ -659,7 +643,9 @@ export function sampleTargets(
     }
   }
 
-  const oversample = options.additive && candidates.length * 2 <= budget ? 2 : 1;
+  let oversample = 1;
+  if (candidates.length * 2 <= budget) oversample = 2;
+  if (!options.additive && candidates.length * 3 <= budget) oversample = 3;
   const count = Math.min(budget, candidates.length * oversample);
   const jitter = oversample > 1 ? Math.max(step, 1.4) : step;
 
@@ -678,9 +664,11 @@ export function sampleTargets(
     const p = candidates[i % candidates.length];
     const x = p % width;
     const y = (p - x) / width;
-    xyz[i * 3] = x + (Math.random() - 0.5) * jitter;
-    xyz[i * 3 + 1] = y + (Math.random() - 0.5) * jitter;
-    xyz[i * 3 + 2] = (Math.random() - 0.5) * options.depth;
+    const imageMode = !options.additive;
+    const jx = options.additive ? jitter : Math.min(jitter, 0.35);
+    xyz[i * 3] = x + (Math.random() - 0.5) * jx;
+    xyz[i * 3 + 1] = y + (Math.random() - 0.5) * jx;
+    xyz[i * 3 + 2] = options.additive ? (Math.random() - 0.5) * options.depth : 0;
     if (options.color) {
       rgb[i * 3] = options.color[0];
       rgb[i * 3 + 1] = options.color[1];

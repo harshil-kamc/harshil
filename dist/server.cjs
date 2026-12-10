@@ -27,6 +27,47 @@ var import_path = __toESM(require("path"), 1);
 var import_vite = require("vite");
 
 // server/brevo.ts
+var KNOWN_DEVICES = /* @__PURE__ */ new Set(["Desktop", "Tablet", "Mobile", "Unknown"]);
+var KNOWN_BROWSERS = /* @__PURE__ */ new Set([
+  "Microsoft Edge",
+  "Google Chrome",
+  "Mozilla Firefox",
+  "Apple Safari",
+  "Opera",
+  "Web Browser",
+  "Unknown"
+]);
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function sanitizePayload(payload) {
+  const page = typeof payload.page === "string" && /^\/[\w\-./#]{0,80}$/.test(payload.page) ? payload.page : "/";
+  const device = KNOWN_DEVICES.has(payload.device) ? payload.device : "Unknown";
+  const browser = KNOWN_BROWSERS.has(payload.browser) ? payload.browser : "Web Browser";
+  const parsedTime = Date.parse(payload.timestamp);
+  const timestamp = Number.isFinite(parsedTime) ? new Date(parsedTime).toISOString() : (/* @__PURE__ */ new Date()).toISOString();
+  return { eventType: payload.eventType, page, device, browser, timestamp };
+}
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (typeof origin !== "string") return false;
+  let originHost;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    return false;
+  }
+  const forwardedHost = req.headers["x-forwarded-host"];
+  const host = (typeof forwardedHost === "string" ? forwardedHost.split(",")[0]?.trim() : void 0) || req.headers.host;
+  if (originHost === host) return true;
+  return /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHost) && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host || "");
+}
+var MAX_EMAILS_PER_HOUR = 20;
+var sentTimestamps = [];
+function hourlyCapReached(now) {
+  while (sentTimestamps.length && now - sentTimestamps[0] > 60 * 60 * 1e3) sentTimestamps.shift();
+  return sentTimestamps.length >= MAX_EMAILS_PER_HOUR;
+}
 var eventCooldownCache = /* @__PURE__ */ new Map();
 var COOLDOWN_DURATION_MS = 15 * 60 * 1e3;
 function cleanOldCooldowns() {
@@ -50,7 +91,8 @@ async function getApproximateLocation(req, ip) {
   if (cfCountry && cfCity) return `${cfCity}, ${cfCountry}`;
   if (cfCountry) return `Country: ${cfCountry}`;
   const vercelCountry = req.headers["x-vercel-ip-country"];
-  const vercelCity = req.headers["x-vercel-ip-city"];
+  const vercelCityRaw = req.headers["x-vercel-ip-city"];
+  const vercelCity = vercelCityRaw ? decodeURIComponent(vercelCityRaw) : void 0;
   if (vercelCountry && vercelCity) return `${vercelCity}, ${vercelCountry}`;
   if (vercelCountry) return `Country: ${vercelCountry}`;
   if (!ip || ip === "127.0.0.1" || ip === "::1" || ip.startsWith("192.168.") || ip.startsWith("10.") || ip.startsWith("172.16.")) {
@@ -239,23 +281,23 @@ function generateEmailHtml(data) {
           </tr>
           <tr class="data-row">
             <td class="data-label">Time (IST)</td>
-            <td class="data-value">${data.timeFormatted}</td>
+            <td class="data-value">${escapeHtml(data.timeFormatted)}</td>
           </tr>
           <tr class="data-row">
             <td class="data-label">Page</td>
-            <td class="data-value"><code>${data.page}</code></td>
+            <td class="data-value"><code>${escapeHtml(data.page)}</code></td>
           </tr>
           <tr class="data-row">
             <td class="data-label">Device</td>
-            <td class="data-value">${data.device}</td>
+            <td class="data-value">${escapeHtml(data.device)}</td>
           </tr>
           <tr class="data-row">
             <td class="data-label">Browser</td>
-            <td class="data-value">${data.browser}</td>
+            <td class="data-value">${escapeHtml(data.browser)}</td>
           </tr>
           <tr class="data-row">
             <td class="data-label">Location</td>
-            <td class="data-value">${data.location}</td>
+            <td class="data-value">${escapeHtml(data.location)}</td>
           </tr>
         </table>
       </div>
@@ -271,8 +313,58 @@ function generateEmailHtml(data) {
 </html>
   `;
 }
-async function processNotification(req, payload) {
+var DEFAULT_EMAIL = "heybreakindown@gmail.com";
+var getSenderEmail = () => process.env.BREVO_SENDER_EMAIL || process.env.NOTIFICATION_RECIPIENT_EMAIL || DEFAULT_EMAIL;
+var DIAGNOSIS_TTL_MS = 5 * 60 * 1e3;
+var cachedDiagnosis = null;
+async function diagnoseBrevo() {
+  const now = Date.now();
+  if (cachedDiagnosis && now - cachedDiagnosis.at < DIAGNOSIS_TTL_MS) return cachedDiagnosis.result;
+  const result = await runBrevoDiagnosis();
+  cachedDiagnosis = { at: now, result };
+  return result;
+}
+async function runBrevoDiagnosis() {
+  const apiKey = process.env.BREVO_API_KEY;
+  const usingDefaultAddresses = !process.env.BREVO_SENDER_EMAIL && !process.env.NOTIFICATION_RECIPIENT_EMAIL;
+  if (!apiKey) {
+    return {
+      keyConfigured: false,
+      usingDefaultAddresses,
+      problem: "BREVO_API_KEY is not set for this deployment. Add it in Vercel, then redeploy."
+    };
+  }
+  const headers = { accept: "application/json", "api-key": apiKey };
+  try {
+    const account = await fetch("https://api.brevo.com/v3/account", { headers });
+    if (!account.ok) {
+      const body = await account.text();
+      const ipBlocked = /ip/i.test(body) && /(unrecogni[sz]ed|authori[sz]ed|not allowed)/i.test(body);
+      return {
+        keyConfigured: true,
+        keyAccepted: false,
+        usingDefaultAddresses,
+        problem: ipBlocked ? "Brevo rejected this server's IP address. In Brevo, open Security > Authorised IPs and deactivate IP blocking (Vercel has no fixed IP)." : `Brevo rejected the API key (HTTP ${account.status}). Create a new v3 API key in Brevo and update BREVO_API_KEY.`
+      };
+    }
+    const sendersRes = await fetch("https://api.brevo.com/v3/senders", { headers });
+    const senders = sendersRes.ok ? (await sendersRes.json()).senders ?? [] : [];
+    const senderEmail = getSenderEmail().toLowerCase();
+    const senderVerified = senders.some((s) => s.email.toLowerCase() === senderEmail && s.active);
+    return {
+      keyConfigured: true,
+      keyAccepted: true,
+      senderVerified,
+      usingDefaultAddresses,
+      problem: senderVerified ? void 0 : "The sender address is not a verified, active sender in Brevo. Verify it under Senders, Domains & Dedicated IPs, or set BREVO_SENDER_EMAIL to one that is."
+    };
+  } catch (err) {
+    return { keyConfigured: true, usingDefaultAddresses, problem: `Could not reach Brevo: ${err?.message || "network error"}` };
+  }
+}
+async function processNotification(req, rawPayload) {
   cleanOldCooldowns();
+  const payload = sanitizePayload(rawPayload);
   const ip = getClientIp(req);
   const cooldownKey = `${ip}_${payload.eventType}`;
   const now = Date.now();
@@ -283,14 +375,17 @@ async function processNotification(req, payload) {
       message: "Event already notified recently (cooldown active)"
     };
   }
+  if (hourlyCapReached(now)) {
+    return { success: false, message: "Hourly alert limit reached" };
+  }
   const brevoApiKey = process.env.BREVO_API_KEY;
-  const senderEmail = process.env.BREVO_SENDER_EMAIL || process.env.NOTIFICATION_RECIPIENT_EMAIL || "heybreakindown@gmail.com";
-  const recipientEmail = process.env.NOTIFICATION_RECIPIENT_EMAIL || "heybreakindown@gmail.com";
+  const senderEmail = getSenderEmail();
+  const recipientEmail = process.env.NOTIFICATION_RECIPIENT_EMAIL || DEFAULT_EMAIL;
   if (!brevoApiKey) {
     console.warn("[Portfolio Monitor] BREVO_API_KEY environment variable is not configured. Email notification skipped.");
     return {
-      success: true,
-      message: "BREVO_API_KEY not configured yet on server"
+      success: false,
+      message: "BREVO_API_KEY not configured on server"
     };
   }
   const approximateLocation = await getApproximateLocation(req, ip);
@@ -377,6 +472,7 @@ async function processNotification(req, payload) {
       };
     }
     eventCooldownCache.set(cooldownKey, now);
+    sentTimestamps.push(now);
     console.log(`[Portfolio Monitor] Sent email alert for event "${payload.eventType}" to ${recipientEmail}`);
     return {
       success: true,
@@ -398,14 +494,18 @@ async function startServer() {
   const app = (0, import_express.default)();
   const PORT = 3e3;
   app.use(import_express.default.json());
-  app.get("/api/health", (req, res) => {
+  app.get("/api/health", async (req, res) => {
     res.json({
       status: "ok",
       brevoConfigured: Boolean(process.env.BREVO_API_KEY),
+      ...req.query.check === "brevo" ? { brevo: await diagnoseBrevo() } : {},
       timestamp: (/* @__PURE__ */ new Date()).toISOString()
     });
   });
   app.post("/api/notify", async (req, res) => {
+    if (!isAllowedOrigin(req)) {
+      return res.status(403).json({ success: false, error: "Forbidden" });
+    }
     try {
       const { eventType, page, device, browser, screen, timestamp, details } = req.body;
       if (!eventType || !["new_visitor", "particle_engine", "particle_lab"].includes(eventType)) {

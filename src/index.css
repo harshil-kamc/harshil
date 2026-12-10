@@ -13,22 +13,10 @@
   height: 0px;
 }
 
-/* Natural-color portrait wallpaper behind the hero particle text. */
+/* Hero backdrop disabled: solid background */
 .ascii-hero-backdrop {
-  background-color: transparent;
-  background-image: url('/hero-portrait.webp');
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: cover;
+  background: transparent;
   transition: opacity 0.6s ease;
-}
-
-@media (max-width: 768px), (max-aspect-ratio: 1/1) {
-  .ascii-hero-backdrop {
-    background-image: url('/hero-portrait-mobile.webp');
-    background-position: center center;
-    background-size: cover;
-  }
 }
 
 html, body {

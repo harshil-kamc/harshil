@@ -160,6 +160,10 @@ export interface ParticleCanvasManagerProps {
   onImageError?: (msg: string) => void;
   /** Show the ASCII portrait behind the particles (used on the hero section only). */
   showBackdrop?: boolean;
+  imageParticleSize?: number;
+  imageParticleCount?: number;
+  holdOnLast?: boolean;
+  restartKey?: string | number;
 }
 
 export function LegacyParticleCanvas({
@@ -173,6 +177,10 @@ export function LegacyParticleCanvas({
   imageUrl,
   onImageError,
   showBackdrop = false,
+  imageParticleSize = 3,
+  imageParticleCount = 160,
+  holdOnLast = false,
+  restartKey,
 }: ParticleCanvasManagerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationRef = useRef<number | undefined>(undefined);
@@ -215,6 +223,12 @@ export function LegacyParticleCanvas({
 
   const intensityRef = useRef(intensity);
   intensityRef.current = intensity;
+  const imageParticleSizeRef = useRef(imageParticleSize);
+  imageParticleSizeRef.current = imageParticleSize;
+  const imageParticleCountRef = useRef(imageParticleCount);
+  imageParticleCountRef.current = imageParticleCount;
+  const holdOnLastRef = useRef(holdOnLast);
+  holdOnLastRef.current = holdOnLast;
 
   const [particleCount, setParticleCount] = useState(0);
 
@@ -292,12 +306,12 @@ export function LegacyParticleCanvas({
         const offscreenCtx = offscreenCanvas.getContext("2d");
         if (!offscreenCtx) return;
 
-        const padding = Math.min(80, Math.floor(Math.min(canvas.width, canvas.height) * 0.1));
+        const padding = Math.max(14, Math.floor(Math.min(canvas.width, canvas.height) * 0.04));
         const maxWidth = canvas.width - padding * 2;
         const maxHeight = canvas.height - padding * 2;
 
-        let scale = Math.min(maxWidth / img.width, maxHeight / img.height);
-        scale = Math.min(scale, 1.2);
+        // Fill/zoom image closer (cover)
+        const scale = Math.max(maxWidth / img.width, maxHeight / img.height) * 1.0;
 
         const drawWidth = img.width * scale;
         const drawHeight = img.height * scale;
@@ -320,19 +334,25 @@ export function LegacyParticleCanvas({
         const particles = particlesRef.current;
         let particleIndex = 0;
 
-        const step = getAdaptiveStep();
+        const countFactor = Math.max(0.2, (imageParticleCountRef.current || 100) / 100);
+        const step = Math.max(1, Math.round((getAdaptiveStep() - 1) / Math.max(0.6, Math.sqrt(countFactor))));
         const width = canvas.width;
         const height = canvas.height;
+        const sizeBase = Math.max(0.6, Math.min(6, imageParticleSizeRef.current || 1.2));
 
-        // Uniform 2D grid sampling (both X and Y step) for clean, complete image reconstruction
+        // Sample visible pixels; skip near-black background pixels
         const visibleIndices: number[] = [];
         for (let y = 0; y < height; y += step) {
           const rowStart = y * width * 4;
           for (let x = 0; x < width; x += step) {
             const pixelIndex = rowStart + x * 4;
-            if ((pixels[pixelIndex + 3] ?? 0) > 20) {
-              visibleIndices.push(pixelIndex);
-            }
+            const a = pixels[pixelIndex + 3] ?? 0;
+            if (a <= 20) continue;
+            const r = pixels[pixelIndex] ?? 0;
+            const g = pixels[pixelIndex + 1] ?? 0;
+            const b = pixels[pixelIndex + 2] ?? 0;
+            if (r + g + b < 12) continue; // black stays as background (any image)
+            visibleIndices.push(pixelIndex);
           }
         }
 
@@ -344,7 +364,9 @@ export function LegacyParticleCanvas({
           visibleIndices[j] = temp;
         }
 
-        for (let idx = 0; idx < visibleIndices.length; idx++) {
+        const targetCount = Math.min(visibleIndices.length, Math.max(600, Math.floor(visibleIndices.length * countFactor)));
+
+        for (let idx = 0; idx < targetCount; idx++) {
           const pixelIndex = visibleIndices[idx]!;
           const r = pixels[pixelIndex] ?? 0;
           const g = pixels[pixelIndex + 1] ?? 0;
@@ -373,11 +395,12 @@ export function LegacyParticleCanvas({
 
             particle.maxSpeed = Math.random() * 6 + 4;
             particle.maxForce = particle.maxSpeed * 0.05;
-            particle.particleSize = Math.random() * 2 + 2;
             particle.colorBlendRate = Math.random() * 0.0275 + 0.0025;
 
             particles.push(particle);
           }
+
+          particle.particleSize = Math.max(0.6, sizeBase + (Math.random() - 0.5) * Math.max(0.2, sizeBase * 0.35));
 
           particle.startColor = {
             r: particle.startColor.r + (particle.targetColor.r - particle.startColor.r) * particle.colorWeight,
@@ -386,7 +409,7 @@ export function LegacyParticleCanvas({
           };
           particle.targetColor = { r, g, b };
           particle.colorWeight = 0;
-          particle.colorString = `rgb(${r},${g},${b})`;
+          particle.colorString = "rgb(" + r + "," + g + "," + b + ")";
 
           particle.target.x = x;
           particle.target.y = y;
@@ -598,6 +621,12 @@ export function LegacyParticleCanvas({
 
         if (modeRef.current === "image" && imageUrlRef.current) {
           triggerImageParticles(imageUrlRef.current);
+          return;
+        }
+        const seq = wordSequenceRef.current;
+        if (seq && seq.length > 0) {
+          const idx = Math.min(wordIndexRef.current, seq.length - 1);
+          triggerSequenceItem(seq[idx] || activeWordRef.current);
         } else {
           triggerNextWord(activeWordRef.current);
         }
@@ -605,6 +634,7 @@ export function LegacyParticleCanvas({
     };
 
     window.addEventListener("resize", handleResize);
+    document.addEventListener("fullscreenchange", handleResize);
 
     const animate = (now: number = performance.now()) => {
       // Real-time smoothed FPS monitoring
@@ -726,9 +756,13 @@ export function LegacyParticleCanvas({
             wordSequenceRef.current &&
             wordSequenceRef.current.length > 0
           ) {
-            if (now - settledTimeRef.current >= holdDuration) {
-              wordIndexRef.current = (wordIndexRef.current + 1) % wordSequenceRef.current.length;
-              const nextW = wordSequenceRef.current[wordIndexRef.current] || activeWordRef.current;
+            const seq = wordSequenceRef.current;
+            const atLast = wordIndexRef.current >= seq.length - 1;
+            if (holdOnLastRef.current && atLast) {
+              // stay on final item (image) until section changes / restart
+            } else if (now - settledTimeRef.current >= holdDuration) {
+              wordIndexRef.current = (wordIndexRef.current + 1) % seq.length;
+              const nextW = seq[wordIndexRef.current] || activeWordRef.current;
               triggerSequenceItem(nextW);
             }
           }
@@ -741,6 +775,7 @@ export function LegacyParticleCanvas({
     if (modeRef.current === "image" && imageUrlRef.current) {
       triggerImageParticles(imageUrlRef.current);
     } else {
+      wordIndexRef.current = 0;
       const initialItem = wordSequenceRef.current?.[0] || activeWordRef.current;
       triggerSequenceItem(initialItem);
     }
@@ -846,6 +881,7 @@ export function LegacyParticleCanvas({
       window.removeEventListener("blur", handleBlur);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.removeEventListener("fullscreenchange", handleResize);
     };
   }, [cycleInterval, autoCycle, interactiveMode]);
 
