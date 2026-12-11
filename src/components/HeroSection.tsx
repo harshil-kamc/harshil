@@ -32,7 +32,6 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             }}
           >
             <RefractedText
-              aria-hidden="true"
               text={"HARSHIL KAMCHETTY"}
               theme={"dark"}
               topColor={"auto"}
