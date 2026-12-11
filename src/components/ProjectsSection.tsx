@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { PROJECTS_DATA } from "../data/portfolioData";
 import { Project } from "../types/portfolio";
-import { CoverflowCarousel, CoverflowSlide } from "@/components/ui/coverflow-carousel";
+import { CoverflowCarousel, CoverflowSlide } from "./ui/coverflow-carousel";
 import {
   ExternalLink,
   Code2,
