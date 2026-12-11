@@ -168,7 +168,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-950/60 hover:bg-white/10 border border-white/20 hover:border-white/60 text-white font-medium text-sm backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
           >
             <FileText className="w-4 h-4 text-[#00F0FF]" />
-            View RÃ©sumÃ©
+            View Resume
           </button>
         </div>
       </Reveal>
