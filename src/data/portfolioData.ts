@@ -227,9 +227,9 @@ export const COMPETITIONS_LIST: Competition[] = [...COMPETITION_ENTRIES].sort((a
 export const HARSHIL_BIO = {
   name: "Harshil",
   fullName: "HARSHIL KAMCHETTY",
-  role: "Student Coder & Tech Enthusiast",
-  tagline: "Coding my way through technology, with a little help from AI.",
-  aboutText: `I am a computer science student with a deep fascination for interactive graphics, full-stack systems, and elegant user interfaces. I love taking complex technical challenges and turning them into intuitive, visually fluid digital experiences.`,
+  role: "Developer & CSIT Student",
+  tagline: "Developer and CSIT student at MVSR Engineering College in Hyderabad, building web and AI projects.",
+  aboutText: `I am a CSIT student at MVSR Engineering College in Hyderabad, with a deep fascination for interactive graphics, full-stack systems, and elegant user interfaces. I love taking complex technical challenges and turning them into intuitive, visually fluid digital experiences.`,
   whatsapp: "916304654185", // Used only for the wa.me link; number is not displayed
   email: "Harshilkamc@gmail.com",
   portfolioUrl: "https://harshil-kamc.github.io/Portfolio/",

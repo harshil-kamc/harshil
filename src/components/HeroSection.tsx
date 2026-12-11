@@ -19,6 +19,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
 
         {/* Hero Title Overlay */}
         <div className="space-y-3">
+          <h1 className="sr-only">Harshil Kamchetty, developer and CSIT student in Hyderabad</h1>
           <div
             style={{
               background: "transparent",
@@ -31,6 +32,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             }}
           >
             <RefractedText
+              aria-hidden="true"
               text={"HARSHIL KAMCHETTY"}
               theme={"dark"}
               topColor={"auto"}

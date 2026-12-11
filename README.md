@@ -1,6 +1,6 @@
 # Harshil Kamchetty — Portfolio
 
-Live: **https://harshilkamchetty.vercel.app/**
+Live: **https://harshil.is-a.dev/**
 
 Personal portfolio of Harshil Kamchetty, Computer Science (CSIT) student at MVSR Engineering College, Hyderabad.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harshilkamchetty.vercel.app/sitemap.xml
+Sitemap: https://harshil.is-a.dev/sitemap.xml
