@@ -4,12 +4,26 @@ import { HeroSection } from "./components/HeroSection";
 import { AboutSection } from "./components/AboutSection";
 import { CompetitionsSection } from "./components/CompetitionsSection";
 import { ProjectsSection } from "./components/ProjectsSection";
+import { ExperienceSection } from "./components/ExperienceSection";
 import { SkillsSection } from "./components/SkillsSection";
+import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
 import { PlaygroundModal } from "./components/PlaygroundModal";
 import { ResumeModal } from "./components/ResumeModal";
+import { NotFoundPage } from "./components/NotFoundPage";
+import { DotCount } from "./components/ui/dot-count";
 import { DEFAULT_PARTICLE_IMAGES } from "./data/portfolioData";
 import { trackNewVisitor, trackParticleLabOpened } from "./utils/notificationTracker";
+
+const INTRO_SESSION_KEY = "portfolio-intro-v1";
+
+const hasSeenIntro = () => {
+  try {
+    return sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 
 
 
@@ -23,10 +37,13 @@ const HERO_SEQUENCE = [
 const SECTION_SEQUENCES: Record<string, string[]> = {
   hero: HERO_SEQUENCE,
   competitions: ["COMPETITIONS", "SHAPE:trophy"],
-  skills: ["SKILLS", "SHAPE:atom"],
+  skills: ["SKILLS"],
 };
 
-export default function App() {
+function PortfolioApp() {
+  const [introState, setIntroState] = useState<"playing" | "revealing" | "done">(() =>
+    hasSeenIntro() ? "done" : "playing"
+  );
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [isPlaygroundOpen, setIsPlaygroundOpen] = useState<boolean>(false);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
@@ -43,6 +60,13 @@ export default function App() {
     trackNewVisitor();
   }, []);
 
+  useEffect(() => {
+    if (introState !== "playing") return;
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+    } catch {}
+  }, [introState]);
+
   // Track Particle Lab opening
   const handleOpenPlayground = () => {
     trackParticleLabOpened();
@@ -51,7 +75,7 @@ export default function App() {
 
   // Scroll Section Intersection Observer
   useEffect(() => {
-    const sectionIds = ["hero", "about", "competitions", "projects", "skills"];
+    const sectionIds = ["hero", "about", "projects", "experience", "skills", "competitions", "contact"];
 
     const handleScroll = () => {
       if (customSequence || particleMode === "image") return; // Don't override if custom sequence or image mode active
@@ -82,8 +106,14 @@ export default function App() {
                 case "projects":
                   setCurrentWord("PROJECTS");
                   break;
+                case "experience":
+                  setCurrentWord("EXPERIENCE");
+                  break;
                 case "skills":
                   setCurrentWord("SKILLS");
+                  break;
+                case "contact":
+                  setCurrentWord("CONTACT");
                   break;
               }
             }
@@ -130,91 +160,115 @@ export default function App() {
     setCurrentWord("HI");
   };
 
+  const introVisible = introState !== "done";
+  const introRevealed = introState !== "playing";
+
   return (
     <div className="relative min-h-screen bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
-      {/* Background Interactive Particle Canvas */}
-      <ParticleCanvasManager
-        currentWord={currentWord}
-        wordSequence={customSequence || SECTION_SEQUENCES[activeSection]}
-        autoCycle={!!(customSequence || SECTION_SEQUENCES[activeSection])}
-        cycleInterval={260}
-        interactiveMode={true}
-        mode={particleMode}
-        showBackdrop={activeSection === "hero" && currentWord !== "ABOUT" && particleMode === "text"}
-        imageUrl={imageUrl}
-        onImageError={(err) => setImageErrorMessage(err)}
-        imageParticleSize={imageParticleSize}
-        imageParticleCount={imageParticleCount}
-        holdOnLast={activeSection === "hero" && !customSequence && particleMode === "text"}
-        restartKey={activeSection === "hero" ? "hero" : activeSection}
-      />
+      {introRevealed && (
+        <>
+          {/* Background Interactive Particle Canvas */}
+          <ParticleCanvasManager
+            currentWord={currentWord}
+            wordSequence={customSequence || SECTION_SEQUENCES[activeSection]}
+            autoCycle={!!(customSequence || SECTION_SEQUENCES[activeSection])}
+            cycleInterval={260}
+            interactiveMode={true}
+            mode={particleMode}
+            showBackdrop={activeSection === "hero" && currentWord !== "ABOUT" && particleMode === "text"}
+            imageUrl={imageUrl}
+            onImageError={(err) => setImageErrorMessage(err)}
+            imageParticleSize={imageParticleSize}
+            imageParticleCount={imageParticleCount}
+            holdOnLast={activeSection === "hero" && !customSequence && particleMode === "text"}
+            restartKey={activeSection === "hero" ? "hero" : activeSection}
+          />
 
-     
-      {/* Override Banner if Custom Text Sequence or Image Mode Active */}
-      {(customSequence || particleMode === "image") && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 bg-[#0891B2]/25 backdrop-blur-md border border-[#00F0FF]/40 px-4 py-1.5 rounded-full text-xs font-mono text-[#38BDF8] flex items-center gap-3 shadow-2xl">
-          {particleMode === "image" ? (
-            <span>Image Particle Mode Active</span>
-          ) : (
-            <span>Custom Sequence Active: [{customSequence?.join(", ")}]</span>
+          {/* Override Banner if Custom Text Sequence or Image Mode Active */}
+          {(customSequence || particleMode === "image") && (
+            <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 bg-[#0891B2]/25 backdrop-blur-md border border-[#00F0FF]/40 px-4 py-1.5 rounded-full text-xs font-mono text-[#38BDF8] flex items-center gap-3 shadow-2xl">
+              {particleMode === "image" ? (
+                <span>Image Particle Mode Active</span>
+              ) : (
+                <span>Custom Sequence Active: [{customSequence?.join(", ")}]</span>
+              )}
+              <button
+                onClick={handleResetCustom}
+                className="underline hover:text-white font-bold cursor-pointer"
+              >
+                Reset Scroll Mode
+              </button>
+            </div>
           )}
-          <button
-            onClick={handleResetCustom}
-            className="underline hover:text-white font-bold cursor-pointer"
-          >
-            Reset Scroll Mode
-          </button>
-        </div>
+
+          {/* Error notification if image load or CORS fails */}
+          {imageErrorMessage && (
+            <div className="fixed top-32 left-1/2 -translate-x-1/2 z-40 bg-rose-950/40 backdrop-blur-md border border-rose-500/40 px-4 py-2 rounded-2xl text-xs text-rose-300 shadow-2xl flex items-center gap-3 max-w-md">
+              <span>{imageErrorMessage}</span>
+              <button
+                onClick={() => setImageErrorMessage(null)}
+                className="font-bold underline text-white cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Main Content Sections (Overlays over the particle canvas) */}
+          <main className="relative z-10">
+            <HeroSection
+              onOpenPlayground={handleOpenPlayground}
+              onOpenResume={() => setIsResumeOpen(true)}
+            />
+            <AboutSection />
+            <ProjectsSection />
+            <ExperienceSection />
+            <SkillsSection />
+            <CompetitionsSection />
+            <ContactSection />
+            <Footer />
+          </main>
+
+          {/* Particle Lab Playground Modal */}
+          <PlaygroundModal
+            isOpen={isPlaygroundOpen}
+            onClose={() => setIsPlaygroundOpen(false)}
+            onApplyCustomWord={handleApplyCustomWord}
+            onApplyImage={handleApplyImage}
+            onSwitchToTextMode={handleSwitchToTextMode}
+            currentWordSequence={customSequence || HERO_SEQUENCE}
+            activeMode={particleMode}
+            currentImageUrl={imageUrl}
+            imageParticleSize={imageParticleSize}
+            imageParticleCount={imageParticleCount}
+            onImageParticleSizeChange={setImageParticleSize}
+            onImageParticleCountChange={setImageParticleCount}
+          />
+
+          {/* Read-only RÃ©sumÃ© Viewer */}
+          <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
+        </>
       )}
 
-      {/* Error notification if image load or CORS fails */}
-      {imageErrorMessage && (
-        <div className="fixed top-32 left-1/2 -translate-x-1/2 z-40 bg-rose-950/40 backdrop-blur-md border border-rose-500/40 px-4 py-2 rounded-2xl text-xs text-rose-300 shadow-2xl flex items-center gap-3 max-w-md">
-          <span>{imageErrorMessage}</span>
-          <button
-            onClick={() => setImageErrorMessage(null)}
-            className="font-bold underline text-white cursor-pointer"
-          >
-            Dismiss
-          </button>
+      {introVisible && (
+        <div style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          <DotCount
+            mark="Ready"
+            duration={2.4}
+            color="#00F0FF"
+            ground="#0a0a0f"
+            weight={700}
+            onReveal={() => setIntroState("revealing")}
+            onDone={() => setIntroState("done")}
+          />
         </div>
       )}
-
-      {/* Main Content Sections (Overlays over the particle canvas) */}
-      <main className="relative z-10">
-        <HeroSection
-          onOpenPlayground={handleOpenPlayground}
-          onOpenResume={() => setIsResumeOpen(true)}
-        />
-
-
-
-      <AboutSection />
-        <CompetitionsSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <Footer onOpenPlayground={handleOpenPlayground} />
-      </main>
-
-      {/* Particle Lab Playground Modal */}
-      <PlaygroundModal
-        isOpen={isPlaygroundOpen}
-        onClose={() => setIsPlaygroundOpen(false)}
-        onApplyCustomWord={handleApplyCustomWord}
-        onApplyImage={handleApplyImage}
-        onSwitchToTextMode={handleSwitchToTextMode}
-        currentWordSequence={customSequence || HERO_SEQUENCE}
-        activeMode={particleMode}
-        currentImageUrl={imageUrl}
-        imageParticleSize={imageParticleSize}
-        imageParticleCount={imageParticleCount}
-        onImageParticleSizeChange={setImageParticleSize}
-        onImageParticleCountChange={setImageParticleCount}
-      />
-
-      {/* Read-only RÃ©sumÃ© Viewer */}
-      <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
-
     </div>
   );
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path !== "/") return <NotFoundPage />;
+  return <PortfolioApp />;
 }

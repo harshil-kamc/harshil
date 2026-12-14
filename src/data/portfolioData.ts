@@ -1,17 +1,17 @@
-import { Project, SkillCategory, EducationItem, Competition } from "../types/portfolio";
+﻿import { Project, SkillCategory, EducationItem, Competition, SkillIconName } from "../types/portfolio";
 
 export const EDUCATION_DATA: EducationItem[] = [
   {
     qualification: "Bachelor of Engineering",
     fieldStream: "Computer Science & Information Technology (CSIT)",
     institution: "MVSR Engineering College",
-    duration: "2024 – 2028\n(Currently Pursuing)"
+    duration: "2024 â€“ 2028\n(Currently Pursuing)"
   },
   {
     qualification: "Intermediate",
     fieldStream: "MPC",
     institution: "Narayana Junior College",
-    duration: "2022 – 2024"
+    duration: "2022 â€“ 2024"
   },
   {
     qualification: "S.S.C",
@@ -41,7 +41,7 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "IEEE Cyber Ektha CTF Hackathon",
     organizer: "MVSR Engineering College & IEEE",
     venue: "MVSR Engineering College",
-    date: "5th – 6th December 2025",
+    date: "5th â€“ 6th December 2025",
     duration: "24 Hours Offline",
     type: "CTF Hackathon",
     result: "4th Place",
@@ -58,13 +58,13 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "IEEE TKR Hackconquest 2.0",
     organizer: "TKR Engineering College & IEEE",
     venue: "TKR Engineering College",
-    date: "27th – 28th February 2026",
+    date: "27th â€“ 28th February 2026",
     duration: "24 Hours Offline",
     type: "Offline Hackathon",
     result: "Team Participation",
     awardRank: "Participant",
     description: "A 24-hour offline hackathon conducted at TKR Engineering College. Built the DeepSafe project, collaborating on high-speed ideation, software architecture design, and rapid sprint prototyping.",
-    projectOrFocus: "DeepSafe — AI-Powered Media Analysis System",
+    projectOrFocus: "DeepSafe â€” AI-Powered Media Analysis System",
     projectId: "proj-deepsafe",
     projectName: "DeepSafe",
     projectRole: "Frontend dev",
@@ -91,7 +91,7 @@ const COMPETITION_ENTRIES: Competition[] = [
     result: "Team Participation",
     awardRank: "Participant",
     description: "An online hackathon organised by QuizCred with WebTantra and CyberSudarshan. Engineered the Localoop platform, solving competitive problem statements for seamless community-government interaction.",
-    projectOrFocus: "Localoop — Citizen & Governance Connecting Platform",
+    projectOrFocus: "Localoop â€” Citizen & Governance Connecting Platform",
     projectId: "proj-localoop",
     projectName: "Localoop",
     projectRole: "Full Stack dev",
@@ -106,13 +106,13 @@ const COMPETITION_ENTRIES: Competition[] = [
     organizer: "Vivriti Capital & Yuvaan, IIT Hyderabad",
     teamName: "Digital Piece",
     venue: "Online",
-    date: "18th Feb – 22nd March 2026",
+    date: "18th Feb â€“ 22nd March 2026",
     duration: "Month-long Hackathon",
     type: "Online Hackathon",
     result: "National Participant",
     awardRank: "Participant",
     description: "A competitive national-level AI/ML hackathon by Vivriti Capital, organised with Yuvaan at IIT Hyderabad. Built CredShield AI, an AI loan lending risk analysis prototype that assesses credit risk for applicants.",
-    projectOrFocus: "CredShield AI — AI Loan Lending Risk Analysis",
+    projectOrFocus: "CredShield AI â€” AI Loan Lending Risk Analysis",
     projectId: "proj-loan-risk",
     projectName: "CredShield AI",
     projectRole: "Full Stack dev",
@@ -126,14 +126,14 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "GFG Hackfest",
     organizer: "GeeksForGeeks (GFG)",
     venue: "GFG Institution, Madhapur",
-    date: "10th – 17th March 2026",
+    date: "10th â€“ 17th March 2026",
     duration: "1-Week Hackfest (Onsite Finale)",
     type: "Offline Hackathon",
     result: "1st Prize",
     isWinner: true,
     awardRank: "1st",
-    description: "A college-level hackathon for MVSR Engineering College students, organised by GeeksforGeeks at its Madhapur centre. Engineered TruthNova — a comprehensive fake news detection and analysis system. Submitted and defended live on 17th March, securing 1st Prize.",
-    projectOrFocus: "TruthNova — Fake News Detection & Analysis System (1st Prize)",
+    description: "A college-level hackathon for MVSR Engineering College students, organised by GeeksforGeeks at its Madhapur centre. Engineered TruthNova â€” a comprehensive fake news detection and analysis system. Submitted and defended live on 17th March, securing 1st Prize.",
+    projectOrFocus: "TruthNova â€” Fake News Detection & Analysis System (1st Prize)",
     projectId: "proj-truthnova",
     projectName: "TruthNova",
     projectRole: "Frontend dev",
@@ -148,13 +148,13 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "Forge Inspira 2026",
     organizer: "Forge Alumnus & IIT Hyderabad",
     venue: "IIT Hyderabad",
-    date: "27th – 29th March 2026",
+    date: "27th â€“ 29th March 2026",
     duration: "24 Hours Offline",
     type: "Offline Hackathon",
     result: "Team Participation",
     awardRank: "Participant",
-    description: "An intensive 24-hour offline hackathon hosted at IIT Hyderabad by Forge Alumnus as part of Forge Inspira 2026. Developed OrbitHire — a full-stack platform tailored for job seekers to connect with employers.",
-    projectOrFocus: "OrbitHire — Job Seeker & Employer Connection Platform",
+    description: "An intensive 24-hour offline hackathon hosted at IIT Hyderabad by Forge Alumnus as part of Forge Inspira 2026. Developed OrbitHire â€” a full-stack platform tailored for job seekers to connect with employers.",
+    projectOrFocus: "OrbitHire â€” Job Seeker & Employer Connection Platform",
     projectId: "proj-orbithire",
     projectName: "OrbitHire",
     projectRole: "Frontend dev",
@@ -168,7 +168,7 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "MYBHARAT Budget Quest 2026",
     organizer: "Ministry of Youth Affairs / MyBharat, Govt. of India",
     venue: "Kanha Shanti Vanam, Hyderabad",
-    date: "12th – 13th April 2026",
+    date: "12th â€“ 13th April 2026",
     duration: "National Multi-Round Summit",
     teamName: "Individual Representation",
     type: "National Competition",
@@ -186,13 +186,13 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "Aethronix Hackathon (Samavarthan 2k26)",
     organizer: "MVSR Engineering College",
     venue: "MVSR Engineering College",
-    date: "17th – 18th April 2026",
+    date: "17th â€“ 18th April 2026",
     duration: "24 Hours Offline",
     type: "Offline Hackathon",
     result: "Team Participation",
     awardRank: "Participant",
-    description: "A 24-hour offline hackathon organized as part of the Samavarthan 2k26 national technical symposium at MVSR Engineering College. Developed PathPilot AI — an intelligent career guidance system.",
-    projectOrFocus: "PathPilot AI — Career Guidance & Roadmap Platform",
+    description: "A 24-hour offline hackathon organized as part of the Samavarthan 2k26 national technical symposium at MVSR Engineering College. Developed PathPilot AI â€” an intelligent career guidance system.",
+    projectOrFocus: "PathPilot AI â€” Career Guidance & Roadmap Platform",
     projectId: "proj-pathpilot",
     projectName: "PathPilot AI",
     projectRole: "Backend dev",
@@ -205,7 +205,7 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "Secleaf Q2 CTF 2026",
     organizer: "Secleaf",
     venue: "International / Online",
-    date: "23rd – 24th May 2026",
+    date: "23rd â€“ 24th May 2026",
     duration: "24 Hours",
     teamName: "Ctrl Alt Defeat",
     type: "CTF Hackathon",
@@ -367,7 +367,7 @@ export const PROJECTS_DATA: Project[] = [
   }
 ];
 
-export type SkillGroup = "Languages" | "Web" | "Backend" | "Data" | "Foundations" | "Security" | "Tools";
+export type SkillGroup = "Languages" | "Web" | "Backend" | "Data" | "Foundations" | "Tools";
 
 export const SKILL_GROUP_COLORS: Record<SkillGroup, string> = {
   Languages: "#00F0FF",
@@ -375,7 +375,6 @@ export const SKILL_GROUP_COLORS: Record<SkillGroup, string> = {
   Backend: "#34D399",
   Data: "#FBBF24",
   Foundations: "#F472B6",
-  Security: "#F87171",
   Tools: "#94A3B8",
 };
 
@@ -386,8 +385,7 @@ export type SkillEvidence =
   | { kind: "site"; label: string };
 
 export interface Skill {
-  /** Two-letter tile symbol, periodic-table style */
-  symbol: string;
+  icon: SkillIconName;
   name: string;
   group: SkillGroup;
   summary: string;
@@ -396,49 +394,42 @@ export interface Skill {
 
 export const SKILLS: Skill[] = [
   {
-    symbol: "C",
+    icon: "c",
     name: "C",
     group: "Languages",
     summary: "Low-level programming, memory management and pointer arithmetic.",
     usedIn: [],
   },
   {
-    symbol: "Py",
+    icon: "python",
     name: "Python",
     group: "Languages",
     summary: "Scripting, algorithmic solutions and modular programs.",
     usedIn: [],
   },
   {
-    symbol: "Ja",
+    icon: "java",
     name: "Java",
     group: "Languages",
     summary: "Object-oriented programming with classes and the standard library.",
     usedIn: [],
   },
   {
-    symbol: "Ts",
-    name: "TypeScript",
-    group: "Languages",
-    summary: "Typed JavaScript across a React frontend and a Node server.",
-    usedIn: [{ kind: "site", label: "This portfolio, front to back" }],
-  },
-  {
-    symbol: "Ht",
+    icon: "html",
     name: "HTML",
     group: "Web",
     summary: "Semantic structure, the DOM and accessible markup.",
     usedIn: [{ kind: "site", label: "This portfolio" }],
   },
   {
-    symbol: "Cs",
+    icon: "css",
     name: "CSS",
     group: "Web",
     summary: "Responsive layouts, 3D transforms and motion.",
     usedIn: [{ kind: "site", label: "This portfolio, including the flipbook" }],
   },
   {
-    symbol: "Re",
+    icon: "react",
     name: "React",
     group: "Web",
     summary: "Component-driven interfaces with hooks and state.",
@@ -448,21 +439,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    symbol: "Tw",
-    name: "Tailwind CSS",
-    group: "Web",
-    summary: "Utility-first styling for fast, consistent UI.",
-    usedIn: [{ kind: "site", label: "This portfolio" }],
-  },
-  {
-    symbol: "Cv",
-    name: "Canvas API",
-    group: "Web",
-    summary: "Real-time 2D rendering: the particle engine behind this site.",
-    usedIn: [{ kind: "site", label: "The particle engine on this page" }],
-  },
-  {
-    symbol: "Nd",
+    icon: "nodejs",
     name: "Node.js",
     group: "Backend",
     summary: "Server-side JavaScript for APIs and recommendation logic.",
@@ -472,45 +449,28 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    symbol: "Ex",
-    name: "Express",
-    group: "Backend",
-    summary: "HTTP routing and middleware for small, focused APIs.",
-    usedIn: [{ kind: "site", label: "This portfolio's visitor-alert API" }],
-  },
-  {
-    symbol: "Sq",
+    icon: "sql",
     name: "SQL",
     group: "Data",
     summary: "Queries, joins, aggregations and indexing.",
     usedIn: [],
   },
   {
-    symbol: "Db",
+    icon: "rdbms",
     name: "RDBMS",
     group: "Data",
     summary: "Relational models, normalisation and integrity rules.",
     usedIn: [],
   },
   {
-    symbol: "Ds",
+    icon: "dsa",
     name: "DSA",
     group: "Foundations",
     summary: "Data structures, complexity analysis and algorithmic problem solving.",
     usedIn: [],
   },
   {
-    symbol: "Sc",
-    name: "Security & CTF",
-    group: "Security",
-    summary: "Reverse engineering, web exploitation and cryptography under time pressure.",
-    usedIn: [
-      { kind: "event", id: "comp-1" },
-      { kind: "event", id: "comp-9" },
-    ],
-  },
-  {
-    symbol: "Gt",
+    icon: "git",
     name: "Git & GitHub",
     group: "Tools",
     summary: "Version control and collaboration during hackathon sprints.",
@@ -520,11 +480,5 @@ export const SKILLS: Skill[] = [
       { kind: "project", id: "proj-localoop" },
     ],
   },
-  {
-    symbol: "Ml",
-    name: "MATLAB",
-    group: "Tools",
-    summary: "Numerical scripting and graphics with trigonometric transforms.",
-    usedIn: [{ kind: "project", id: "proj-clock" }],
-  },
+
 ];

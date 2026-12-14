@@ -17,6 +17,8 @@ export interface Project {
   screenshots?: string[];
 }
 
+export type SkillIconName = string;
+
 export interface SkillCategory {
   title: string;
   skills: {
@@ -62,4 +64,5 @@ export interface EducationItem {
   institution: string;
   duration: string;
 }
+
 

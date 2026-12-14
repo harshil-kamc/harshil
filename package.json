@@ -28,11 +28,13 @@
     "react-pageflip": "^2.0.3",
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.1.14",
+    "three": "^0.180.0",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.3"
   },
   "devDependencies": {
+    "@types/three": "^0.180.0",
     "autoprefixer": "^10.4.21"
   }
 }

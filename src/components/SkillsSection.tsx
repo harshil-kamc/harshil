@@ -356,12 +356,15 @@ function SkillGlobe({ nodes, selected, related, highlightGroup, onSelect }: Skil
   );
 }
 
-// Periodic-table style tile: atomic number, symbol, name
+function skillLogoSrc(icon: string) {
+  return `/skills/${icon}.svg`;
+}
+
 function ElementTile({ node, active, large = false }: { node: SkillNode; active?: boolean; large?: boolean }) {
   return (
     <span
-      className={`relative block rounded-xl border transition-transform duration-300 ease-out ${
-        large ? "w-[88px] h-[88px] sm:w-24 sm:h-24" : "w-10 h-10 sm:w-[62px] sm:h-[62px] group-hover:scale-110"
+      className={`relative flex items-center justify-center rounded-xl border transition-transform duration-300 ease-out ${
+        large ? "w-[88px] h-[88px] sm:w-24 sm:h-24 p-3" : "w-10 h-10 sm:w-[62px] sm:h-[62px] p-2 sm:p-3 group-hover:scale-110"
       }`}
       style={{
         borderColor: active ? node.color : `${node.color}55`,
@@ -371,24 +374,17 @@ function ElementTile({ node, active, large = false }: { node: SkillNode; active?
           : `0 10px 20px -10px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.06)`,
       }}
     >
-      <span className={`absolute font-mono text-white/45 tabular-nums ${large ? "top-1.5 left-2 text-[10px]" : "top-0.5 left-1 sm:top-1 sm:left-1.5 text-[7px] sm:text-[8px]"}`}>
-        {node.index}
-      </span>
-      <span
-        className={`absolute inset-0 flex items-center justify-center font-semibold tracking-tight ${
-          large ? "text-[34px] sm:text-[38px] -mt-1" : "text-[15px] sm:text-[22px] -mt-0.5"
-        }`}
-        style={{ color: node.color }}
-      >
-        {node.symbol}
-      </span>
-      <span
-        className={`absolute inset-x-1 text-center uppercase tracking-[0.06em] text-white/60 truncate ${
-          large ? "bottom-2 text-[9.5px]" : "hidden sm:block bottom-1 text-[7.5px]"
-        }`}
-      >
-        {node.name}
-      </span>
+      <img
+        src={skillLogoSrc(node.icon)}
+        alt={node.name}
+        className="w-full h-full object-contain pointer-events-none select-none"
+        loading="lazy"
+        draggable={false}
+        onError={(e) => {
+          // fallback: hide broken image; tile remains as colored badge
+          (e.currentTarget as HTMLImageElement).style.display = "none";
+        }}
+      />
     </span>
   );
 }
@@ -497,8 +493,8 @@ export function SkillsSection() {
                         onClick={() => select(j)}
                         className="inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-[12.5px] text-zinc-300 hover:text-white hover:border-white/25 transition-colors cursor-pointer"
                       >
-                        <span className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-semibold" style={{ color: nodes[j].color, backgroundColor: `${nodes[j].color}1F` }}>
-                          {nodes[j].symbol}
+                        <span className="w-5 h-5 rounded-md flex items-center justify-center overflow-hidden p-0.5" style={{ backgroundColor: `${nodes[j].color}1F` }}>
+                          <img src={skillLogoSrc(nodes[j].icon)} alt="" className="w-full h-full object-contain" loading="lazy" draggable={false} />
                         </span>
                         {nodes[j].name}
                       </button>
