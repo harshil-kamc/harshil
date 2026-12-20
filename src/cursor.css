@@ -4,27 +4,31 @@
   --cursor-pointer: url("/cursor-con.png") 0 0, pointer;
 }
 
-html,
-body {
-  cursor: var(--cursor-default);
-}
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: var(--cursor-default);
+  }
 
-*,
-*::before,
-*::after {
-  cursor: var(--cursor-default);
-}
+  *,
+  *::before,
+  *::after {
+    cursor: var(--cursor-default);
+  }
 
-a,
-button,
-[role="button"],
-input[type="submit"],
-input[type="button"],
-select,
-.cursor-pointer {
-  cursor: var(--cursor-pointer) !important;
-}
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  select,
+  .cursor-pointer {
+    cursor: var(--cursor-pointer) !important;
+  }
 
-input[type="text"], input[type="email"], textarea {
-  cursor: text !important;
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    cursor: text !important;
+  }
 }

@@ -12,17 +12,17 @@ export function Footer() {
         <p>© {new Date().getFullYear()} Harshil Kamchetty. All rights reserved.</p>
 
         <div className="flex items-center gap-4">
-          <a href={HARSHIL_BIO.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-white transition-colors">
+          <a href={HARSHIL_BIO.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full hover:text-white transition-colors">
             <Github className="w-4 h-4" />
           </a>
-          <a href={HARSHIL_BIO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors">
+          <a href={HARSHIL_BIO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full hover:text-white transition-colors">
             <Linkedin className="w-4 h-4" />
           </a>
           <button
             onClick={scrollToTop}
             aria-label="Back to Top"
             title="Back to Top"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-all hover:scale-110 cursor-pointer"
+            className="w-11 h-11 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-all hover:scale-110 cursor-pointer"
           >
             <ArrowUp className="w-3.5 h-3.5 text-[#00F0FF]" />
           </button>

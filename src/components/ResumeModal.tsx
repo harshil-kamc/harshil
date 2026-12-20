@@ -112,7 +112,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       aria-label="Résumé viewer"
     >
       <div
-        className="relative flex flex-col w-full max-w-3xl max-h-[92vh] bg-zinc-950/90 border border-white/10 rounded-3xl shadow-2xl text-white backdrop-blur-md overflow-hidden"
+        className="relative flex flex-col w-full max-w-3xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[92dvh] bg-zinc-950/90 border border-white/10 rounded-3xl shadow-2xl text-white backdrop-blur-md overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -129,7 +129,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <a
                 href={RESUME_URL}
                 download={DOWNLOAD_NAME}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#00F0FF] text-zinc-950 text-sm font-semibold hover:bg-[#38BDF8] transition-colors"
+                className="flex items-center gap-2 px-4 py-2 min-h-11 rounded-full bg-[#00F0FF] text-zinc-950 text-sm font-semibold hover:bg-[#38BDF8] transition-colors"
               >
                 <Download className="w-4 h-4" />
                 <span className="hidden sm:inline">Download PDF</span>
@@ -137,8 +137,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             )}
             <button
               onClick={onClose}
-              aria-label="Close résumé"
-              className="p-2 rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
+              aria-label="Close rAcsumAc"
+              className="p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

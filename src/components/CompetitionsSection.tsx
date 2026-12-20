@@ -50,7 +50,7 @@ export function CompetitionsSection() {
       <h2 id="competitions-heading" className="sr-only">Competitions and hackathons</h2>
       <div className="pt-8" />
       {/* Particle Canvas Viewing Window for "COMPETITIONS" */}
-      <div className="h-84 min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
+      <div className="h-44 sm:h-84 min-h-[11rem] sm:min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
 
       <Reveal>
       {/* View Switcher & Action Header */}
@@ -264,18 +264,18 @@ export function CompetitionsSection() {
       {selectedCompetition && (
         <div
           id="competition-detail-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={() => setSelectedCompetition(null)}
         >
           <div
-            className="bg-zinc-950/90 border border-zinc-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[90vh] overflow-y-auto backdrop-blur-md"
+            className="bg-zinc-950/90 border border-zinc-800 rounded-3xl max-w-2xl w-full p-5 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain backdrop-blur-md"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               id="close-competition-modal-btn"
               onClick={() => setSelectedCompetition(null)}
-              className="absolute top-6 right-6 p-2 rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -418,7 +418,7 @@ export function CompetitionsSection() {
                 <a
                   href="#projects"
                   onClick={() => setSelectedCompetition(null)}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs transition-all shrink-0 shadow-lg shadow-[#00F0FF]/25 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-11 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs transition-all shrink-0 shadow-lg shadow-[#00F0FF]/25 cursor-pointer"
                 >
                   <span>View in Projects</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -470,7 +470,7 @@ export function CompetitionsSection() {
                 href={selectedCompetition.certificateUrl || COMPETITION_CERTIFICATES_DRIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs shadow-lg shadow-[#00F0FF]/25 transition-all shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-11 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs shadow-lg shadow-[#00F0FF]/25 transition-all shrink-0 cursor-pointer"
               >
                 <FolderOpen className="w-4 h-4" />
                 <span>{isSingleCertificate(selectedCompetition) ? "View certificate" : "Open folder"}</span>

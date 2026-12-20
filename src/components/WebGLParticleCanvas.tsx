@@ -53,6 +53,7 @@ export function WebGLParticleCanvas({
   imageParticleCount = 160,
   holdOnLast = false,
   restartKey,
+  formationPulse = 0,
   onEngineFailure,
 }: WebGLParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -60,6 +61,7 @@ export function WebGLParticleCanvas({
   const wordIndexRef = useRef(0);
   const loadIdRef = useRef(0);
   const lastProcessedKeyRef = useRef("");
+  const lastMagnetPulseRef = useRef(formationPulse);
   const lastColorIndexRef = useRef(-1);
   const perfLevelRef = useRef(0);
   const liteRef = useRef(false);
@@ -279,6 +281,13 @@ export function WebGLParticleCanvas({
     }
     triggerSequenceItem(activeWordRef.current);
   };
+
+  // A new section arms a short magnetic pull while its particles form
+  useEffect(() => {
+    if (formationPulse === lastMagnetPulseRef.current) return;
+    lastMagnetPulseRef.current = formationPulse;
+    fieldRef.current?.beginScrollMagnet(window.innerHeight / 2);
+  }, [formationPulse]);
 
   // Re-trigger particle morph when props change
   useEffect(() => {
@@ -534,12 +543,18 @@ export function WebGLParticleCanvas({
       field.pointer.hover = false;
     };
 
-    // Fast scrolling stirs the particles into a swarm
+    // Fast scrolling stirs the particles; during formation it also moves the magnetic pull
     let lastScrollY = window.scrollY;
     const handleScroll = () => {
-      const dy = Math.abs(window.scrollY - lastScrollY);
-      lastScrollY = window.scrollY;
+      const scrollY = window.scrollY;
+      const signedDy = scrollY - lastScrollY;
+      const dy = Math.abs(signedDy);
+      lastScrollY = scrollY;
       field.agitate(dy / 140);
+      if (field.magnetActive) {
+        const offset = Math.max(-window.innerHeight * 0.22, Math.min(window.innerHeight * 0.22, signedDy * 6));
+        field.setScrollMagnet(window.innerHeight / 2 + offset, Math.min(1, 0.35 + dy / 240));
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
 

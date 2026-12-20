@@ -45,6 +45,7 @@ function PortfolioApp() {
     hasSeenIntro() ? "done" : "playing"
   );
   const [activeSection, setActiveSection] = useState<string>("hero");
+  const [formationPulse, setFormationPulse] = useState(0);
   const [isPlaygroundOpen, setIsPlaygroundOpen] = useState<boolean>(false);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [customSequence, setCustomSequence] = useState<string[] | null>(null);
@@ -91,6 +92,7 @@ function PortfolioApp() {
           if (scrollPosition >= top && scrollPosition < top + height) {
             if (activeSection !== id) {
               setActiveSection(id);
+              setFormationPulse((pulse) => pulse + 1);
 
               // Update particle canvas word based on section
               switch (id) {
@@ -164,7 +166,7 @@ function PortfolioApp() {
   const introRevealed = introState !== "playing";
 
   return (
-    <div className="relative min-h-screen bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
+    <div className="relative min-h-[100dvh] overflow-x-hidden bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
       {introRevealed && (
         <>
           {/* Background Interactive Particle Canvas */}
@@ -182,11 +184,12 @@ function PortfolioApp() {
             imageParticleCount={imageParticleCount}
             holdOnLast={activeSection === "hero" && !customSequence && particleMode === "text"}
             restartKey={activeSection === "hero" ? "hero" : activeSection}
+            formationPulse={formationPulse}
           />
 
           {/* Override Banner if Custom Text Sequence or Image Mode Active */}
           {(customSequence || particleMode === "image") && (
-            <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 bg-[#0891B2]/25 backdrop-blur-md border border-[#00F0FF]/40 px-4 py-1.5 rounded-full text-xs font-mono text-[#38BDF8] flex items-center gap-3 shadow-2xl">
+            <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 bg-[#0891B2]/25 backdrop-blur-md border border-[#00F0FF]/40 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono text-[#38BDF8] flex items-center gap-3 shadow-2xl max-w-[calc(100vw-2rem)]">
               {particleMode === "image" ? (
                 <span>Image Particle Mode Active</span>
               ) : (
@@ -194,7 +197,7 @@ function PortfolioApp() {
               )}
               <button
                 onClick={handleResetCustom}
-                className="underline hover:text-white font-bold cursor-pointer"
+                className="underline hover:text-white font-bold cursor-pointer shrink-0 min-h-11 px-1"
               >
                 Reset Scroll Mode
               </button>
@@ -203,11 +206,11 @@ function PortfolioApp() {
 
           {/* Error notification if image load or CORS fails */}
           {imageErrorMessage && (
-            <div className="fixed top-32 left-1/2 -translate-x-1/2 z-40 bg-rose-950/40 backdrop-blur-md border border-rose-500/40 px-4 py-2 rounded-2xl text-xs text-rose-300 shadow-2xl flex items-center gap-3 max-w-md">
-              <span>{imageErrorMessage}</span>
+            <div className="fixed top-32 left-1/2 -translate-x-1/2 z-40 bg-rose-950/40 backdrop-blur-md border border-rose-500/40 px-4 py-2 rounded-2xl text-xs text-rose-300 shadow-2xl flex items-center gap-3 w-[calc(100vw-2rem)] max-w-md">
+              <span className="min-w-0 flex-1">{imageErrorMessage}</span>
               <button
                 onClick={() => setImageErrorMessage(null)}
-                className="font-bold underline text-white cursor-pointer"
+                className="font-bold underline text-white cursor-pointer shrink-0 min-h-11 px-2"
               >
                 Dismiss
               </button>

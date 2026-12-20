@@ -1,0 +1,205 @@
+.chroma-grid {
+  --cg-columns: 1;
+  --cg-min-card-width: 280px;
+  --cg-gap: 14px;
+  --cg-radius: 18px;
+  --cg-grayscale: 0.2;
+  --cg-dim: 0.05;
+  display: grid;
+  grid-template-columns: repeat(var(--cg-columns), minmax(0, 1fr));
+  gap: var(--cg-gap);
+  width: 100%;
+}
+
+@media (max-width: 420px) {
+  .chroma-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chroma-grid--frame {
+  padding: 0;
+}
+
+.chroma-grid__card {
+  min-width: 0;
+}
+
+.chroma-grid__card-hit {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: rgba(12, 12, 14, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--cg-radius);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chroma-grid--light .chroma-grid__card-hit {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.chroma-grid__card-hit:hover,
+.chroma-grid__card-hit:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(0, 240, 255, 0.12);
+}
+
+.chroma-grid__card-hit:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+.chroma-grid__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #09090b;
+}
+
+.chroma-grid__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(var(--cg-grayscale)) saturate(0.9) brightness(calc(1 - var(--cg-dim)));
+  transform: scale(1);
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.chroma-grid__card-hit:hover .chroma-grid__image,
+.chroma-grid__card-hit:focus-visible .chroma-grid__image,
+.chroma-grid__card-hit:active .chroma-grid__image {
+  filter: grayscale(0) saturate(1) brightness(1);
+  transform: scale(1.02);
+}
+
+.chroma-grid__media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.08) 100%);
+  pointer-events: none;
+}
+
+.chroma-grid__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #00f0ff;
+  font-size: 11px;
+  line-height: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  backdrop-filter: blur(8px);
+}
+
+.chroma-grid__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 16px;
+  min-width: 0;
+}
+
+.chroma-grid__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chroma-grid__title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #f5f5f5;
+  letter-spacing: -0.01em;
+}
+
+.chroma-grid--light .chroma-grid__title {
+  color: #111827;
+}
+
+.chroma-grid__role {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #a1a1aa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.chroma-grid__description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c4c4cc;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chroma-grid--light .chroma-grid__description {
+  color: #4b5563;
+}
+
+.chroma-grid__meta {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #67e8f9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.chroma-grid__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chroma-grid__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(8, 145, 178, 0.14);
+  border: 1px solid rgba(8, 145, 178, 0.24);
+  color: #bae6fd;
+  font-size: 10px;
+  line-height: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.chroma-grid__cta {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #00f0ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chroma-grid__card-hit,
+  .chroma-grid__image {
+    transition: none;
+  }
+}

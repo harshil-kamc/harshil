@@ -164,6 +164,8 @@ export interface ParticleCanvasManagerProps {
   imageParticleCount?: number;
   holdOnLast?: boolean;
   restartKey?: string | number;
+  /** Incremented when scroll enters a new section, to arm the magnetic formation pull. */
+  formationPulse?: number;
 }
 
 export function LegacyParticleCanvas({
@@ -181,6 +183,7 @@ export function LegacyParticleCanvas({
   imageParticleCount = 160,
   holdOnLast = false,
   restartKey,
+  formationPulse = 0,
 }: ParticleCanvasManagerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationRef = useRef<number | undefined>(undefined);
@@ -200,6 +203,8 @@ export function LegacyParticleCanvas({
   const formationStateRef = useRef<"forming" | "holding">("forming");
   const settledTimeRef = useRef<number>(0);
   const formingStartTimeRef = useRef<number>(0);
+  const scrollMagnetRef = useRef({ y: 0, strength: 0 });
+  const lastMagnetPulseRef = useRef(formationPulse);
 
   // FPS monitoring & performance adaptation refs & state
   const fpsRef = useRef<number>(60);
@@ -575,6 +580,14 @@ export function LegacyParticleCanvas({
     }
   };
 
+  // A new section arms a short magnetic pull while its particles form
+  useEffect(() => {
+    if (formationPulse === lastMagnetPulseRef.current) return;
+    lastMagnetPulseRef.current = formationPulse;
+    scrollMagnetRef.current.y = window.innerHeight / 2;
+    scrollMagnetRef.current.strength = 1;
+  }, [formationPulse]);
+
   // Re-trigger particle morph when props change
   useEffect(() => {
     activeWordRef.current = currentWord;
@@ -673,8 +686,17 @@ export function LegacyParticleCanvas({
       let activeCount = 0;
       let settledCount = 0;
 
+      const magnet = scrollMagnetRef.current;
       for (let i = particles.length - 1; i >= 0; i--) {
         const particle = particles[i]!;
+        if (magnet.strength > 0.01 && formationStateRef.current === "forming" && !particle.isKilled) {
+          const magnetDy = magnet.y - particle.pos.y;
+          if (Math.abs(magnetDy) < 360) {
+            const falloff = 1 - Math.abs(magnetDy) / 360;
+            particle.vel.y += magnetDy * 0.0022 * magnet.strength * falloff;
+            particle.vel.x += (canvas.width / 2 - particle.pos.x) * 0.0004 * magnet.strength * falloff;
+          }
+        }
         particle.move();
         particle.draw(ctx, drawAsPoints);
 
@@ -697,6 +719,8 @@ export function LegacyParticleCanvas({
           }
         }
       }
+
+      if (magnet.strength > 0.01) magnet.strength *= 0.94;
 
       // Fast mouse interaction without Math.sqrt or object allocations
       if (mouseRef.current.isPressed && interactiveMode) {
@@ -794,6 +818,18 @@ export function LegacyParticleCanvas({
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
+    let lastMagnetScrollY = window.scrollY;
+    const handleMagnetScroll = () => {
+      const dy = window.scrollY - lastMagnetScrollY;
+      lastMagnetScrollY = window.scrollY;
+      const magnet = scrollMagnetRef.current;
+      if (magnet.strength <= 0.01) return;
+      const offset = Math.max(-window.innerHeight * 0.22, Math.min(window.innerHeight * 0.22, dy * 6));
+      magnet.y = window.innerHeight / 2 + offset;
+      magnet.strength = Math.min(1, magnet.strength + Math.abs(dy) / 600);
+    };
+    window.addEventListener("scroll", handleMagnetScroll, { passive: true });
+
     const isHeroViewport = () => {
       const heroEl = document.getElementById("hero");
       if (heroEl) {
@@ -879,6 +915,7 @@ export function LegacyParticleCanvas({
       window.removeEventListener("mousemove", handleWindowMouseMove, { capture: true });
       window.removeEventListener("mouseup", handleWindowMouseUp, { capture: true });
       window.removeEventListener("blur", handleBlur);
+      window.removeEventListener("scroll", handleMagnetScroll);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       document.removeEventListener("fullscreenchange", handleResize);

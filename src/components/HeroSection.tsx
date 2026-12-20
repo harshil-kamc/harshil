@@ -12,14 +12,14 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between items-center text-center px-4 pt-28 pb-12 z-10 pointer-events-none touch-pan-y"
+      className="relative min-h-[100dvh] flex flex-col justify-between items-center text-center px-4 pt-24 sm:pt-28 pb-10 sm:pb-12 z-10 pointer-events-none touch-pan-y overflow-x-clip"
     >
       <Reveal enter={false} className="my-auto max-w-4xl mx-auto space-y-6 pointer-events-auto">
-        <div className="h-140" />
+        <div className="h-[28svh] sm:h-140" />
 
         {/* Hero Title Overlay */}
         <div className="space-y-3">
-          <h1 className="sr-only">Harshil Kamchetty, developer and CSIT student in Hyderabad</h1>
+          <h1 className="sr-only">Harshil Kamchetty | CSIT Student &amp; Developer</h1>
           <div
             style={{
               background: "transparent",
@@ -70,7 +70,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
         </div>
 
         {/* Tagline Box */}
-        <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-300/90 leading-relaxed p-4 sm:p-6 rounded-3xl">
+        <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-300/90 leading-relaxed p-3 sm:p-6 rounded-3xl">
           {HARSHIL_BIO.tagline}
         </p>
 
@@ -83,7 +83,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             rel="noreferrer"
             aria-label="GitHub Profile"
             title="GitHub"
-            className="social-glow [--glow:rgba(255,255,255,0.45)] w-9 h-9 sm:w-10 sm:h-10 text-zinc-100 hover:text-white cursor-pointer inline-flex items-center justify-center"
+            className="social-glow [--glow:rgba(255,255,255,0.45)] w-11 h-11 sm:w-10 sm:h-10 text-zinc-100 hover:text-white cursor-pointer inline-flex items-center justify-center"
           >
             <svg
               className="w-8 h-8 sm:w-9 sm:h-9 fill-current"
@@ -104,7 +104,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             rel="noreferrer"
             aria-label="LinkedIn Profile"
             title="LinkedIn"
-            className="social-glow [--glow:rgba(56,140,230,0.75)] w-9 h-9 sm:w-10 sm:h-10 text-[#1D7FE0] hover:text-[#38BDF8] cursor-pointer inline-flex items-center justify-center"
+            className="social-glow [--glow:rgba(56,140,230,0.75)] w-11 h-11 sm:w-10 sm:h-10 text-[#1D7FE0] hover:text-[#38BDF8] cursor-pointer inline-flex items-center justify-center"
           >
             <svg
               className="w-8 h-8 sm:w-9 sm:h-9 fill-current"
@@ -121,7 +121,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             rel="noreferrer"
             aria-label="WhatsApp Message"
             title="WhatsApp"
-            className="social-glow [--glow:rgba(37,211,102,0.7)] w-9 h-9 sm:w-10 sm:h-10 text-[#25D366] hover:text-[#4ADE80] cursor-pointer inline-flex items-center justify-center"
+            className="social-glow [--glow:rgba(37,211,102,0.7)] w-11 h-11 sm:w-10 sm:h-10 text-[#25D366] hover:text-[#4ADE80] cursor-pointer inline-flex items-center justify-center"
           >
             <svg
               className="w-6 h-6 sm:w-7 sm:h-7 fill-current"
@@ -136,7 +136,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
             href={`mailto:${HARSHIL_BIO.email}`}
             aria-label="Direct Email"
             title="Gmail / Email"
-            className="social-glow [--glow:rgba(234,67,53,0.65)] w-9 h-9 sm:w-10 sm:h-10 cursor-pointer inline-flex items-center justify-center"
+            className="social-glow [--glow:rgba(234,67,53,0.65)] w-11 h-11 sm:w-10 sm:h-10 cursor-pointer inline-flex items-center justify-center"
           >
             <svg
               className="w-6.5 h-6.5 sm:w-7.5 sm:h-7.5"
@@ -155,7 +155,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button
             onClick={onOpenPlayground}
-            className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-950/60 hover:bg-[#0891B2]/20 border border-[#00F0FF]/30 hover:border-[#00F0FF] text-white font-medium text-sm backdrop-blur-sm transition-all shadow-[0_0_20px_rgba(0,240,255,0.15)] hover:shadow-[0_0_25px_rgba(0,240,255,0.35)] hover:scale-105 cursor-pointer"
+            className="flex items-center gap-2 px-5 sm:px-6 py-3 min-h-11 rounded-full bg-zinc-950/60 hover:bg-[#0891B2]/20 border border-[#00F0FF]/30 hover:border-[#00F0FF] text-white font-medium text-sm backdrop-blur-sm transition-all shadow-[0_0_20px_rgba(0,240,255,0.15)] hover:shadow-[0_0_25px_rgba(0,240,255,0.35)] hover:scale-105 cursor-pointer"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-magic text-[#00F0FF]" viewBox="0 0 16 16">
               <path d="M9.5 2.672a.5.5 0 1 0 1 0V.843a.5.5 0 0 0-1 0zm4.5.035A.5.5 0 0 0 13.293 2L12 3.293a.5.5 0 1 0 .707.707zM7.293 4A.5.5 0 1 0 8 3.293L6.707 2A.5.5 0 0 0 6 2.707zm-.621 2.5a.5.5 0 1 0 0-1H4.843a.5.5 0 1 0 0 1zm8.485 0a.5.5 0 1 0 0-1h-1.829a.5.5 0 0 0 0 1zM13.293 10A.5.5 0 1 0 14 9.293L12.707 8a.5.5 0 1 0-.707.707zM9.5 11.157a.5.5 0 0 0 1 0V9.328a.5.5 0 0 0-1 0zm1.854-5.097a.5.5 0 0 0 0-.706l-.708-.708a.5.5 0 0 0-.707 0L8.646 5.94a.5.5 0 0 0 0 .707l.708.708a.5.5 0 0 0 .707 0l1.293-1.293Zm-3 3a.5.5 0 0 0 0-.706l-.708-.708a.5.5 0 0 0-.707 0L.646 13.94a.5.5 0 0 0 0 .707l.708.708a.5.5 0 0 0 .707 0z"/>
@@ -165,7 +165,7 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
 
           <button
             onClick={onOpenResume}
-            className="flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-950/60 hover:bg-white/10 border border-white/20 hover:border-white/60 text-white font-medium text-sm backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
+            className="flex items-center gap-2 px-5 sm:px-6 py-3 min-h-11 rounded-full bg-zinc-950/60 hover:bg-white/10 border border-white/20 hover:border-white/60 text-white font-medium text-sm backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
           >
             <FileText className="w-4 h-4 text-[#00F0FF]" />
             View Resume

@@ -13,11 +13,28 @@ import {
   Images,
 } from "lucide-react";
 import { Reveal } from "./ScrollMotion";
+import { ChromaGrid, type ChromaItem } from "./ChromaGrid";
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeScreenshotIndex, setActiveScreenshotIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return false;
+    return window.matchMedia("(max-width: 767px)").matches;
+  });
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    if (media.addEventListener) {
+      media.addEventListener("change", update);
+      return () => media.removeEventListener("change", update);
+    }
+    media.addListener(update);
+    return () => media.removeListener(update);
+  }, []);
 
   const handleOpenProject = (proj: Project) => {
     setSelectedProject(proj);
@@ -64,6 +81,23 @@ export function ProjectsSection() {
 
   const activeProject = PROJECTS_DATA[activeProjectIndex] || PROJECTS_DATA[0];
 
+  const chromaItems: ChromaItem[] = useMemo(() => {
+    return PROJECTS_DATA.map((proj) => ({
+      id: proj.id,
+      title: proj.title,
+      description: proj.description,
+      image:
+        proj.imageUrl ||
+        "https://images.unsplash.com/photo-1633419461186-7d40a38105ec?auto=format&fit=crop&w=800&q=80",
+      category: proj.category,
+      role: proj.role,
+      meta: proj.metrics || proj.hackathonName,
+      tags: proj.tags,
+      href: proj.demoUrl && proj.demoUrl !== "#" ? proj.demoUrl : undefined,
+      github: proj.githubUrl && proj.githubUrl !== "#" ? proj.githubUrl : undefined,
+    }));
+  }, []);
+
   const handleSlideClick = (_slide: CoverflowSlide, index: number) => {
     const proj = PROJECTS_DATA[index];
     if (proj) {
@@ -75,97 +109,119 @@ export function ProjectsSection() {
     <section id="projects" aria-labelledby="projects-heading" className="pt-24 pb-8 px-4 sm:px-6 max-w-7xl mx-auto relative font-sans z-10">
       <h2 id="projects-heading" className="sr-only">Projects</h2>
       {/* Top Section Header */}
-      <div className="h-80 min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
+      <div className="h-44 sm:h-80 min-h-[11rem] sm:min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
 
       <Reveal>
-      {/* 3D Coverflow Carousel Showcase */}
-      <div className="relative w-full max-w-5xl mx-auto py-2">
-        <CoverflowCarousel
-          slides={coverflowSlides}
-          cardWidth="clamp(240px, 30vw, 360px)"
-          rotate={42}
-          depth={0.7}
-          perspective={3}
-          falloff={0.6}
-          fade={0.15}
-          gap={0.06}
-          loop={true}
-          showCaption={false}
-          showNavigation={true}
-          showPagination={false}
-          onSlideClick={handleSlideClick}
-          onActiveChange={(idx) => setActiveProjectIndex(idx)}
-        />
-      </div>
-
-      {/* Active Project Highlight Banner & Action Bar */}
-      {activeProject && (
-        <div className="max-w-2xl mx-auto mt-6 p-6 rounded-3xl bg-zinc-950/70 border border-white/15 backdrop-blur-md text-center space-y-4 shadow-2xl animate-in fade-in duration-300">
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-[#00F0FF]">
-              {activeProject.category}
-            </span>
-            {activeProject.role && (
-              <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">
-                {activeProject.role}
-              </span>
-            )}
-            {activeProject.hackathonName && (
-              <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#0891B2]/25 border border-[#00F0FF]/30 text-[#38BDF8] flex items-center gap-1">
-                <Trophy className="w-3 h-3 text-[#00F0FF]" />
-                {activeProject.hackathonName}
-              </span>
-            )}
-            {activeProject.metrics && (
-              <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400">
-                {activeProject.metrics}
-              </span>
-            )}
-          </div>
-
-          <div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {activeProject.title}
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl mx-auto line-clamp-2">
-              {activeProject.description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              onClick={() => handleOpenProject(activeProject)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs font-mono transition-all shadow-lg shadow-[#00F0FF]/25 hover:scale-105 cursor-pointer"
-            >
-              <Maximize2 className="w-4 h-4" />
-              <span>Inspect Project Details</span>
-            </button>
-
-            {activeProject.demoUrl && activeProject.demoUrl !== "#" && (
-              <a
-                href={activeProject.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs font-mono transition-all hover:scale-105"
-              >
-                <ExternalLink className="w-3.5 h-3.5 text-[#00F0FF]" />
-                <span>Live Site</span>
-              </a>
-            )}
-
-            {activeProject.githubUrl && activeProject.githubUrl !== "#" && (
-              <a
-                href={activeProject.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-zinc-300 hover:text-white font-semibold text-xs font-mono transition-all hover:scale-105"
-              >
-                <Code2 className="w-3.5 h-3.5 text-[#00F0FF]" />
-                <span>GitHub Repo</span>
-              </a>
-            )}
-          </div>
+      {isMobile ? (
+        <div className="w-full max-w-2xl mx-auto py-2">
+          <ChromaGrid
+            items={chromaItems}
+            columns={1}
+            minCardWidth={280}
+            grayscale={0.2}
+            dim={0.05}
+            gap={14}
+            cardRadius={18}
+            theme="dark"
+            frame={true}
+            onItemClick={(item) => {
+              const proj = PROJECTS_DATA.find((p) => p.id === item.id);
+              if (proj) handleOpenProject(proj);
+            }}
+          />
         </div>
+      ) : (
+        <>
+          {/* 3D Coverflow Carousel Showcase */}
+          <div className="relative w-full max-w-5xl mx-auto py-2">
+            <CoverflowCarousel
+              slides={coverflowSlides}
+              cardWidth="clamp(240px, 30vw, 360px)"
+              rotate={42}
+              depth={0.7}
+              perspective={3}
+              falloff={0.6}
+              fade={0.15}
+              gap={0.06}
+              loop={true}
+              showCaption={false}
+              showNavigation={true}
+              showPagination={false}
+              onSlideClick={handleSlideClick}
+              onActiveChange={(idx) => setActiveProjectIndex(idx)}
+            />
+          </div>
+
+          {/* Active Project Highlight Banner & Action Bar */}
+          {activeProject && (
+            <div className="max-w-2xl mx-auto mt-6 p-6 rounded-3xl bg-zinc-950/70 border border-white/15 backdrop-blur-md text-center space-y-4 shadow-2xl animate-in fade-in duration-300">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#0891B2]/20 border border-[#0891B2]/30 text-[#00F0FF]">
+                  {activeProject.category}
+                </span>
+                {activeProject.role && (
+                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">
+                    {activeProject.role}
+                  </span>
+                )}
+                {activeProject.hackathonName && (
+                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#0891B2]/25 border border-[#00F0FF]/30 text-[#38BDF8] flex items-center gap-1">
+                    <Trophy className="w-3 h-3 text-[#00F0FF]" />
+                    {activeProject.hackathonName}
+                  </span>
+                )}
+                {activeProject.metrics && (
+                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400">
+                    {activeProject.metrics}
+                  </span>
+                )}
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  {activeProject.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl mx-auto line-clamp-2">
+                  {activeProject.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button
+                  onClick={() => handleOpenProject(activeProject)}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs font-mono transition-all shadow-lg shadow-[#00F0FF]/25 hover:scale-105 cursor-pointer"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                  <span>Inspect Project Details</span>
+                </button>
+
+                {activeProject.demoUrl && activeProject.demoUrl !== "#" && (
+                  <a
+                    href={activeProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs font-mono transition-all hover:scale-105"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-[#00F0FF]" />
+                    <span>Live Site</span>
+                  </a>
+                )}
+
+                {activeProject.githubUrl && activeProject.githubUrl !== "#" && (
+                  <a
+                    href={activeProject.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-zinc-300 hover:text-white font-semibold text-xs font-mono transition-all hover:scale-105"
+                  >
+                    <Code2 className="w-3.5 h-3.5 text-[#00F0FF]" />
+                    <span>GitHub Repo</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       </Reveal>
@@ -174,17 +230,17 @@ export function ProjectsSection() {
       {selectedProject && (
         <div
           id="project-detail-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="bg-zinc-950/95 border border-white/15 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[90vh] overflow-y-auto backdrop-blur-xl"
+            className="bg-zinc-950/95 border border-white/15 rounded-3xl max-w-2xl w-full p-5 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain backdrop-blur-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               id="close-project-modal-btn"
               onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 p-2 rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -228,7 +284,7 @@ export function ProjectsSection() {
                             prev === 0 ? selectedProject.screenshots!.length - 1 : prev - 1
                           );
                         }}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/65 hover:bg-black/90 border border-white/20 text-white transition-all cursor-pointer hover:scale-110"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-black/65 hover:bg-black/90 border border-white/20 text-white transition-all cursor-pointer hover:scale-110"
                         aria-label="Previous screenshot"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -241,7 +297,7 @@ export function ProjectsSection() {
                             prev === selectedProject.screenshots!.length - 1 ? 0 : prev + 1
                           );
                         }}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/65 hover:bg-black/90 border border-white/20 text-white transition-all cursor-pointer hover:scale-110"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-black/65 hover:bg-black/90 border border-white/20 text-white transition-all cursor-pointer hover:scale-110"
                         aria-label="Next screenshot"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -334,7 +390,7 @@ export function ProjectsSection() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold text-xs transition-all hover:scale-105"
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 min-h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold text-xs transition-all hover:scale-105"
                   >
                     <Code2 className="w-4 h-4 text-[#00F0FF]" />
                     GitHub Repository
@@ -346,7 +402,7 @@ export function ProjectsSection() {
                     href={selectedProject.demoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#0284C7] hover:from-[#38BDF8] hover:to-[#0369A1] text-zinc-950 font-bold text-xs transition-all shadow-lg shadow-[#00F0FF]/25 hover:scale-105"
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 min-h-11 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#0284C7] hover:from-[#38BDF8] hover:to-[#0369A1] text-zinc-950 font-bold text-xs transition-all shadow-lg shadow-[#00F0FF]/25 hover:scale-105"
                   >
                     <ExternalLink className="w-4 h-4" />
                     View Live Site
@@ -356,7 +412,7 @@ export function ProjectsSection() {
 
               <button
                 onClick={() => setSelectedProject(null)}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 min-h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-xs font-medium transition-colors cursor-pointer"
               >
                 Close
               </button>

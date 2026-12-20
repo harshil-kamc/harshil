@@ -141,6 +141,8 @@ export class ParticleField {
 
   /** Curved, swirling paths: kicked on every morph and by fast scrolling, then decays */
   private swirl = 0;
+  /** Short magnetic pull that gathers particles into a new section's word */
+  private scrollMagnet = { y: 0, strength: 0 };
   private tilt = { x: 0, y: 0 };
   private tiltTarget = { x: 0, y: 0 };
   private asleep = false;
@@ -279,6 +281,24 @@ export class ParticleField {
     this.wake();
   }
 
+  get magnetActive() {
+    return this.scrollMagnet.strength > 0.01;
+  }
+
+  beginScrollMagnet(y: number) {
+    if (!this.motion) return;
+    this.scrollMagnet.y = y;
+    this.scrollMagnet.strength = 1;
+    this.wake();
+  }
+
+  setScrollMagnet(y: number, strength: number) {
+    if (!this.motion) return;
+    this.scrollMagnet.y = y;
+    this.scrollMagnet.strength = Math.max(this.scrollMagnet.strength, Math.min(1, strength));
+    this.wake();
+  }
+
   morph(next: MorphTarget) {
     this.grow(next.count);
     this.additive = next.additive;
@@ -351,13 +371,14 @@ export class ParticleField {
   /** Advance the simulation by real elapsed time, in fixed 60Hz steps */
   update(elapsedMs: number, now: number): FieldStats {
     const pointerActive = this.pointer.pressed || (this.pointer.hover && now - this.pointer.movedAt < 400);
-    if (pointerActive || this.pendingBursts.length) this.wake();
+    const magnetActive = this.magnetActive;
+    if (pointerActive || this.pendingBursts.length || magnetActive) this.wake();
 
     // Particles at rest: skip the physics. Spin and tilt happen in the shader, so a spinning or
     // tilting shape is still redrawn, but a still word costs nothing until something wakes it.
     if (this.asleep) {
       // If the pointer is interacting, resume simulation instead of staying frozen in the asleep render path.
-      if (pointerActive || this.pendingBursts.length) {
+      if (pointerActive || this.pendingBursts.length || magnetActive) {
         this.asleep = false;
         this.needsDraw = true;
       } else {
@@ -405,6 +426,8 @@ export class ParticleField {
     const fieldR = pressed ? 140 : 90;
     const fieldR2 = fieldR * fieldR;
     const useField = pressed || hover;
+    const magnetY = this.scrollMagnet.y;
+    const magnetStrength = this.scrollMagnet.strength;
     const bursts = this.pendingBursts;
     this.pendingBursts = [];
 
@@ -451,6 +474,15 @@ export class ParticleField {
         vel[ix] = vx * ca - vy * sa + Math.cos(pos[iy] * 0.011 - t) * swirl * 0.05;
         vel[iy] = vx * sa + vy * ca + Math.sin(pos[ix] * 0.011 + t) * swirl * 0.05;
         vel[iz] += Math.sin((pos[ix] + pos[iy]) * 0.007 + t) * swirl * 0.05;
+      }
+
+      if (magnetStrength > 0.01 && i < this.active) {
+        const magnetDy = magnetY - pos[iy];
+        if (Math.abs(magnetDy) < 360) {
+          const falloff = 1 - Math.abs(magnetDy) / 360;
+          vel[iy] += magnetDy * 0.0022 * magnetStrength * falloff;
+          vel[ix] += (this.width / 2 - pos[ix]) * 0.0004 * magnetStrength * falloff;
+        }
       }
 
       if (useField && i < this.active) {
@@ -521,6 +553,7 @@ export class ParticleField {
     }
     this.count = n;
     this.needsDraw = true;
+    if (this.scrollMagnet.strength > 0.01) this.scrollMagnet.strength *= 0.94;
 
     // Fall asleep once the shape has settled and nothing else is moving it
     const still =
@@ -528,6 +561,7 @@ export class ParticleField {
       settled === n &&
       energy / Math.max(1, n) < 0.02 &&
       swirl === 0 &&
+      !this.magnetActive &&
       !this.colorsDirty &&
       !this.spinDirty &&
       !pointerActive;

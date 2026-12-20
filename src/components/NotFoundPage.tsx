@@ -14,7 +14,7 @@ const LABELS = [
 
 export function NotFoundPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0a0a0a]">
+    <main className="relative min-h-[100dvh] overflow-hidden bg-[#0a0a0a]">
       <div className="absolute inset-0">
         <Cubes
           gridSize={GRID_SIZE}

@@ -125,11 +125,11 @@ export function PlaygroundModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-zinc-950/85 border border-white/10 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[90vh] overflow-y-auto custom-scrollbar backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="bg-zinc-950/85 border border-white/10 rounded-3xl max-w-lg w-full p-5 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain custom-scrollbar backdrop-blur-md">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all"
         >
           <X className="w-5 h-5" />
         </button>
@@ -153,7 +153,7 @@ export function PlaygroundModal({
           <button
             type="button"
             onClick={() => setActiveTab("text")}
-            className={`flex items-center justify-center gap-2 py-2.5 rounded-full transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 py-2.5 min-h-11 rounded-full transition-all cursor-pointer ${
               activeTab === "text"
                 ? "bg-[#00F0FF] text-zinc-950 font-bold shadow-md shadow-[#00F0FF]/25"
                 : "text-zinc-400 hover:text-white"
@@ -165,7 +165,7 @@ export function PlaygroundModal({
           <button
             type="button"
             onClick={() => setActiveTab("image")}
-            className={`flex items-center justify-center gap-2 py-2.5 rounded-full transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 py-2.5 min-h-11 rounded-full transition-all cursor-pointer ${
               activeTab === "image"
                 ? "bg-[#00F0FF] text-zinc-950 font-bold shadow-md shadow-[#00F0FF]/25"
                 : "text-zinc-400 hover:text-white"
@@ -223,13 +223,13 @@ export function PlaygroundModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-full text-xs text-zinc-400 hover:text-white cursor-pointer"
+                className="px-4 py-2 min-h-11 rounded-full text-xs text-zinc-400 hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs transition-colors shadow-lg shadow-[#00F0FF]/25 cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 min-h-11 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs transition-colors shadow-lg shadow-[#00F0FF]/25 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" /> Apply Text Sequence
               </button>
@@ -362,7 +362,7 @@ export function PlaygroundModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-2 rounded-full bg-zinc-900 text-xs text-zinc-300 hover:text-white cursor-pointer"
+                className="px-5 py-2 min-h-11 rounded-full bg-zinc-900 text-xs text-zinc-300 hover:text-white cursor-pointer"
               >
                 Close
               </button>

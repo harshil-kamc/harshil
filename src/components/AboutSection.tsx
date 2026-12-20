@@ -7,7 +7,7 @@ export function AboutSection() {
     <section id="about" aria-labelledby="about-heading" className="relative pt-4 pb-28 px-4 z-10">
       <h2 id="about-heading" className="sr-only">About me</h2>
       {/* Spacing above About Section for particle word "ABOUT" to form in clear view */}
-      <div className="h-80 min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
+      <div className="h-44 sm:h-80 min-h-[11rem] sm:min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
 
       <Reveal className="max-w-5xl mx-auto space-y-12">
        

@@ -411,7 +411,7 @@ export function SkillsSection() {
       <h2 id="skills-heading" className="sr-only">Skills</h2>
       <div className="pt-8" />
       {/* Particle Canvas Viewing Window for "SKILLS" */}
-      <div className="h-80 min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
+      <div className="h-44 sm:h-80 min-h-[11rem] sm:min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
 
       <Reveal className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 lg:gap-12 items-center">
         <SkillGlobe nodes={nodes} selected={selected} related={related} highlightGroup={highlightGroup} onSelect={select} />
