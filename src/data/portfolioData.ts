@@ -238,7 +238,7 @@ export const HARSHIL_BIO = {
   linkedin: "https://in.linkedin.com/in/harshil-kamchetty-170a473bb",
   careerObjective: "Motivated and detail-oriented student pursuing a Engineering Degree with strong academic performance and a passion for Computer Science field. Eager to apply theoretical knowledge to real-world challenges, contribute to team success, and develop professional skills in a dynamic work environment.",
   stats: [
-    { label: "Projects Built", value: "7" },
+    { label: "Projects Built", value: "11" },
     { label: "Competitions & Hackathons", value: "9" },
     { label: "1st Prize & State Win", value: "2" },
     { label: "Projects Built at Hackathons", value: "6" },
@@ -251,11 +251,77 @@ export const DEFAULT_PARTICLE_IMAGES = [
 
 export const PROJECTS_DATA: Project[] = [
   {
+    id: "proj-multi-ai",
+    title: "Multi AI",
+    role: "Frontend Developer",
+    description: "Multiple AI chatbots on a single dashboard with simultaneous responses to one user prompt.",
+    longDescription: "A 3-credit academic theme project built in the 2nd year of B.Tech. Multi AI brings multiple AI chatbots together on a single dashboard, broadcasting one user prompt to all of them at once and displaying their simultaneous responses side by side for quick comparison.",
+    category: "AI & Tools",
+    tags: ["Multi-LLM", "Chatbots", "Dashboard", "React", "Academic Project"],
+    featured: true,
+    metrics: "B.Tech 2nd Year • 3 Credits",
+    imageUrl: "/projects/multi-ai1.png",
+    screenshots: [
+      "/projects/multi-ai1.png",
+      "/projects/multi-ai2.png",
+      "/projects/multi-ai3.png",
+      "/projects/multi-ai4.png",
+      "/projects/multi-ai5.png",
+      "/projects/multi-ai6.png"
+    ]
+  },
+  {
+    id: "proj-student-life-rpg",
+    title: "Student Life RPG",
+    role: "2D Game Developer",
+    description: "An interactive 2D college campus life simulation and role-playing game set in MVSR Engineering College.",
+    longDescription: "A browser-based 2D campus simulation and role-playing game modelling a student's academic life inside a virtual MVSR Engineering College campus. Play through a 12-day semester cycle following a weekly timetable, manage energy, hunger, water, preparation, social and fitness levels, talk to named NPCs, and take part in milestones like mid-term exams, a cricket match, fest night and semester finals. Includes an in-game economy, backpack and locker inventory, attendance tracking, CGPA calculation and browser persistence. Built with HTML5 Canvas, CSS3 and modular JavaScript.",
+    category: "Web & Interactive",
+    tags: ["HTML5 Canvas", "JavaScript", "2D Game", "Campus Simulation", "localStorage"],
+    featured: true,
+    metrics: "MVSR Campus Simulation",
+    demoUrl: "https://mvsrrpg.vercel.app",
+    imageUrl: "/projects/student-life-rpg1.png",
+    screenshots: [
+      "/projects/student-life-rpg1.png",
+      "/projects/student-life-rpg2.png",
+      "/projects/student-life-rpg3.png"
+    ]
+  },
+  {
+    id: "proj-missionathon",
+    title: "Missionathon Website",
+    role: "Technical Coordinator",
+    description: "Public and operational website for Missionathon 2026, a 24-hour national hackathon at MVSR Engineering College.",
+    longDescription: "Built the public-facing website for Missionathon 2026 (24-Hour National Hackathon, Sangamam 2K26) at MVSR Engineering College while serving as Technical Coordinator. The site handles event details, publicity and coordination for participants.",
+    category: "Web & Interactive",
+    tags: ["Event Website", "Frontend", "Hackathon", "Technical Coordinator", "Sangamam 2K26"],
+    featured: false,
+    metrics: "Technical Coordinator",
+    demoUrl: "https://missionathon.vercel.app",
+    imageUrl: "/projects/missionathon.png",
+    screenshots: [
+      "/projects/missionathon.png"
+    ]
+  },
+  {
+    id: "proj-intelliquery",
+    title: "IntelliQuery",
+    role: "Frontend Developer",
+    description: "Conversational Business Intelligence dashboard using Google Gemini to turn natural-language questions into SQL queries and charts.",
+    longDescription: "A conversational Business Intelligence dashboard powered by Google Gemini that translates natural-language questions into SQL queries and visual charts, making data exploration accessible without writing queries manually.",
+    category: "AI & Tools",
+    tags: ["Google Gemini", "Conversational BI", "SQL Generation", "Data Visualization", "Frontend"],
+    featured: false,
+    metrics: "Conversational BI",
+    imageUrl: "/projects/intelli-query.jpg"
+  },
+  {
     id: "proj-deepsafe",
     title: "DeepSafe",
     role: "Frontend dev",
-    description: "An AI-powered system designed to identify and analyze synthetic media to combat misinformation online.",
-    longDescription: "An AI-powered system designed to identify and analyze synthetic media to combat misinformation online. Built during the IEEE TKR Hackconquest 24-hr hackathon, focusing on real-time spatial and facial forgery detection interface workflows.",
+    description: "Forensic-grade synthetic media detection platform analyzing neural entropy, video temporal and acoustic spectral signals.",
+    longDescription: "A forensic-grade synthetic media detection platform analyzing neural entropy, video temporal and acoustic spectral signals to combat misinformation online. Built during the IEEE TKR Hackconquest 24-hr hackathon, focusing on real-time spatial and facial forgery detection interface workflows.",
     category: "Full Stack",
     tags: ["React", "AI Detection", "Frontend", "Synthetic Media", "TKR Hackconquest"],
     featured: true,
@@ -264,7 +330,10 @@ export const PROJECTS_DATA: Project[] = [
     demoUrl: "https://deepsafe-dp.netlify.app/",
     hackathonName: "IEEE TKR Hackconquest",
     hackathonId: "comp-2",
-    imageUrl: "https://i.ibb.co/YBcT9Bw8/IMG-20260906-WA0009.jpg"
+    imageUrl: "/projects/deepsafe.jpg",
+    screenshots: [
+      "/projects/deepsafe.jpg"
+    ]
   },
   {
     id: "proj-pathpilot",
@@ -280,7 +349,10 @@ export const PROJECTS_DATA: Project[] = [
     demoUrl: "https://pathpilot-ai-ixzl.onrender.com/#",
     hackathonName: "Aethronix Hackathon (Samavarthan 2k26)",
     hackathonId: "comp-8",
-    imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+    imageUrl: "/projects/pathpilot-ai.jpg",
+    screenshots: [
+      "/projects/pathpilot-ai.jpg"
+    ]
   },
   {
     id: "proj-localoop",
@@ -295,8 +367,10 @@ export const PROJECTS_DATA: Project[] = [
     githubUrl: "https://github.com/harshil-kamc/LocaLoop",
     hackathonName: "CodeSangram Online Hackathon",
     hackathonId: "comp-3",
-    imageUrl: "https://i.ibb.co/qL8bww5T/IMG-20260912-WA0003.jpg",
+    imageUrl: "/projects/localoop1.jpg",
     screenshots: [
+      "/projects/localoop1.jpg",
+      "/projects/localoop2.jpg",
       "https://i.ibb.co/qL8bww5T/IMG-20260912-WA0003.jpg",
       "https://i.ibb.co/TMVFz1z4/IMG-20260912-WA0010.jpg",
       "https://i.ibb.co/bgcmDZBX/IMG-20260912-WA0009.jpg",
