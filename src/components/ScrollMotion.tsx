@@ -77,10 +77,10 @@ export function Reveal({ children, className, enter = true }: RevealProps) {
       }
       const opacity = Math.min(0.15 + 0.85 * inT, 1 - 0.8 * outT);
       const y = (1 - inT) * 110 - outT * 80;
-      const scale = (0.92 + 0.08 * inT) * (1 - 0.06 * outT);
-      const rotateX = (1 - inT) * 16 - outT * 8;
       el.style.opacity = String(opacity);
-      el.style.transform = `perspective(1600px) translateY(${y}px) scale(${scale}) rotateX(${rotateX}deg)`;
+      el.style.transform = window.innerWidth < 768 || height > vh * 1.6
+        ? `translate3d(0, ${y}px, 0)`
+        : `perspective(1600px) translateY(${y}px) scale(${(0.92 + 0.08 * inT) * (1 - 0.06 * outT)}) rotateX(${(1 - inT) * 16 - outT * 8}deg)`;
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(apply);

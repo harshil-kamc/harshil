@@ -74,11 +74,12 @@ const foilText: React.CSSProperties = {
 // Page size per viewport. The book is remounted when the bucket changes,
 // because react-pageflip only reads its dimensions on mount.
 const getBookSize = (viewportWidth: number) => {
-  if (viewportWidth >= 1280) return { width: 460, height: 640 };
-  if (viewportWidth >= 1024) return { width: 420, height: 590 };
-  if (viewportWidth >= 768) return { width: 350, height: 510 };
-  if (viewportWidth >= 480) return { width: 335, height: 520 };
-  return { width: 310, height: 500 };
+  const cap = Math.max(240, viewportWidth - 40);
+  if (viewportWidth >= 1280) return { width: Math.min(460, cap), height: 640 };
+  if (viewportWidth >= 1024) return { width: Math.min(420, cap), height: 590 };
+  if (viewportWidth >= 768) return { width: Math.min(350, cap), height: 510 };
+  if (viewportWidth >= 480) return { width: Math.min(335, cap), height: 520 };
+  return { width: Math.min(310, cap), height: 500 };
 };
 
 // Cross-fading photo plate for competitions with several event photos
@@ -592,7 +593,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
               width={bookSize.width}
               height={bookSize.height}
               size="fixed"
-              minWidth={290}
+              minWidth={240}
               maxWidth={480}
               minHeight={450}
               maxHeight={680}

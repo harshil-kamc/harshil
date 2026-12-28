@@ -844,6 +844,7 @@ export function LegacyParticleCanvas({
 
     const handleWindowMouseDown = (e: MouseEvent) => {
       if (!interactiveMode || !isHeroViewport()) return;
+      if (window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 768) return;
 
       if (e.button === 0) {
         const canvas = canvasRef.current;

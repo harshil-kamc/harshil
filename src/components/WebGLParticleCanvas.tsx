@@ -479,12 +479,15 @@ export function WebGLParticleCanvas({
     let dragThrottle = 0;
     let pressId = -1;
     const canInteract = () => interactiveRef.current;
+    const isMobileOrCoarse = () =>
+      Boolean(window.matchMedia?.("(pointer: coarse)").matches) || window.innerWidth < 768;
 
     // Mouse: a hover field anywhere, press-to-scatter and click shockwaves in the hero.
-    // Touch (hero only): drag sideways to scatter, tap for a shockwave; vertical swipes still scroll.
+    // Touch on mobile: no scatter or tap burst, so scrolling stays clean.
     const handleMove = (e: PointerEvent) => {
       if (!canInteract()) return;
       if (e.pointerType !== "mouse") {
+        if (isMobileOrCoarse()) return;
         if (field.pointer.pressed && e.pointerId === pressId) {
           field.pointer.x = e.clientX;
           field.pointer.y = e.clientY;
@@ -511,6 +514,7 @@ export function WebGLParticleCanvas({
     };
     const handleDown = (e: PointerEvent) => {
       if (e.button !== 0 || !canInteract() || !isHeroViewport()) return;
+      if (e.pointerType !== "mouse" && isMobileOrCoarse()) return;
       pressId = e.pointerId;
       field.pointer.x = e.clientX;
       field.pointer.y = e.clientY;
@@ -522,11 +526,12 @@ export function WebGLParticleCanvas({
     const handleUp = (e: PointerEvent) => {
       if (e.button !== 0 || !field.pointer.pressed || e.pointerId !== pressId) return;
       const held = Date.now() - pressStart;
-      const tapSlop = e.pointerType === "mouse" ? 6 : 12;
-      if (held < 250 && Math.hypot(e.clientX - pressX, e.clientY - pressY) < tapSlop) {
+      const isMouse = e.pointerType === "mouse";
+      const tapSlop = isMouse ? 6 : 12;
+      if (isMouse && held < 250 && Math.hypot(e.clientX - pressX, e.clientY - pressY) < tapSlop) {
         field.burst(e.clientX, e.clientY);
         registerParticleInteraction("burst");
-      } else if (held > 400) {
+      } else if (isMouse && held > 400) {
         registerParticleInteraction("drag", held);
       }
       field.pointer.pressed = false;

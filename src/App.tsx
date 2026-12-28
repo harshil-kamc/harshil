@@ -166,7 +166,7 @@ function PortfolioApp() {
   const introRevealed = introState !== "playing";
 
   return (
-    <div className="relative min-h-[100dvh] overflow-x-hidden bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
+    <div className="relative min-h-[100dvh] overflow-x-clip bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
       {introRevealed && (
         <>
           {/* Background Interactive Particle Canvas */}

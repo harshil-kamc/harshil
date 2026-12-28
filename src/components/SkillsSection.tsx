@@ -539,7 +539,7 @@ export function SkillsSection() {
                         onFocus={() => setHighlightGroup(group)}
                         onBlur={() => setHighlightGroup(null)}
                         onClick={() => select(members[0].index - 1)}
-                        className="w-full flex items-center gap-2.5 py-1.5 text-left text-[13.5px] text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                        className="w-full min-h-[44px] flex items-center gap-2.5 py-2 text-left text-[13.5px] text-zinc-300 hover:text-white transition-colors cursor-pointer"
                       >
                         <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: SKILL_GROUP_COLORS[group] }} />
                         <span className="flex-1">{group}</span>

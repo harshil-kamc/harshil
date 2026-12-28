@@ -1,9 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://harshil.is-a.dev/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/og-image.jpg</image:loc>
+      <image:title>Harshil Kamchetty — Developer Portfolio</image:title>
+      <image:caption>Harshil Kamchetty, CSIT student and developer at MVSR Engineering College, Hyderabad — portfolio preview image.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/monochrome-noir-portrait.png</image:loc>
+      <image:title>Harshil Kamchetty — Portrait</image:title>
+      <image:caption>Monochrome portrait of Harshil Kamchetty, developer and CSIT student at MVSR Engineering College.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/multi-ai1.png</image:loc>
+      <image:title>Multi AI — Harshil Kamchetty</image:title>
+      <image:caption>Multi AI dashboard by Harshil Kamchetty: multiple AI chatbots responding simultaneously to one prompt, a 3-credit B.Tech 2nd-year academic project.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/multi-ai2.png</image:loc>
+      <image:title>Multi AI screenshot 2 — Harshil Kamchetty</image:title>
+      <image:caption>Multi AI multi-chatbot dashboard screenshot by Harshil Kamchetty.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/multi-ai3.png</image:loc>
+      <image:title>Multi AI screenshot 3 — Harshil Kamchetty</image:title>
+      <image:caption>Multi AI multi-chatbot dashboard screenshot by Harshil Kamchetty.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/multi-ai4.png</image:loc>
+      <image:title>Multi AI screenshot 4 — Harshil Kamchetty</image:title>
+      <image:caption>Multi AI multi-chatbot dashboard screenshot by Harshil Kamchetty.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/multi-ai5.png</image:loc>
+      <image:title>Multi AI screenshot 5 — Harshil Kamchetty</image:title>
+      <image:caption>Multi AI multi-chatbot dashboard screenshot by Harshil Kamchetty.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/multi-ai6.png</image:loc>
+      <image:title>Multi AI screenshot 6 — Harshil Kamchetty</image:title>
+      <image:caption>Multi AI multi-chatbot dashboard screenshot by Harshil Kamchetty.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/student-life-rpg1.png</image:loc>
+      <image:title>Student Life RPG — Harshil Kamchetty</image:title>
+      <image:caption>Student Life RPG by Harshil Kamchetty: a 2D college campus life simulation and role-playing game set in MVSR Engineering College, built with HTML5 Canvas and JavaScript.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/student-life-rpg2.png</image:loc>
+      <image:title>Student Life RPG screenshot 2 — Harshil Kamchetty</image:title>
+      <image:caption>Gameplay screenshot of Student Life RPG, a 2D MVSR campus simulation by Harshil Kamchetty.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/student-life-rpg3.png</image:loc>
+      <image:title>Student Life RPG screenshot 3 — Harshil Kamchetty</image:title>
+      <image:caption>Gameplay screenshot of Student Life RPG, a 2D MVSR campus simulation by Harshil Kamchetty.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/missionathon.png</image:loc>
+      <image:title>Missionathon 2026 Website — Harshil Kamchetty</image:title>
+      <image:caption>Public website for Missionathon 2026 (24-hour national hackathon, Sangamam 2K26) built by Technical Coordinator Harshil Kamchetty at MVSR Engineering College.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/intelli-query.jpg</image:loc>
+      <image:title>IntelliQuery — Harshil Kamchetty</image:title>
+      <image:caption>IntelliQuery by Harshil Kamchetty: conversational Business Intelligence dashboard using Google Gemini to convert natural-language questions into SQL queries and charts.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/deepsafe.jpg</image:loc>
+      <image:title>DeepSafe — Harshil Kamchetty</image:title>
+      <image:caption>DeepSafe by Harshil Kamchetty: forensic-grade synthetic media detection platform analyzing neural entropy, video temporal and acoustic spectral signals.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/pathpilot-ai.jpg</image:loc>
+      <image:title>PathPilot AI — Harshil Kamchetty</image:title>
+      <image:caption>PathPilot AI by Harshil Kamchetty: AI-powered career guidance platform providing personalized career recommendations.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/localoop1.jpg</image:loc>
+      <image:title>Localoop — Harshil Kamchetty</image:title>
+      <image:caption>Localoop by Harshil Kamchetty: full-stack civic issue-reporting platform connecting citizens and local government officials.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/projects/localoop2.jpg</image:loc>
+      <image:title>Localoop screenshot 2 — Harshil Kamchetty</image:title>
+      <image:caption>Localoop civic platform screenshot by Harshil Kamchetty.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/favicon.svg</image:loc>
+      <image:title>Harshil Kamchetty — Favicon</image:title>
+      <image:caption>Favicon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/favicon-96x96.png</image:loc>
+      <image:title>Harshil Kamchetty — Site Icon 96x96</image:title>
+      <image:caption>Site icon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/apple-touch-icon.png</image:loc>
+      <image:title>Harshil Kamchetty — Apple Touch Icon</image:title>
+      <image:caption>Apple touch icon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/android-chrome-512x512.png</image:loc>
+      <image:title>Harshil Kamchetty — App Icon 512x512</image:title>
+      <image:caption>Web app icon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/web-app-manifest-192x192.png</image:loc>
+      <image:title>Harshil Kamchetty — Web App Icon 192x192</image:title>
+      <image:caption>Web app icon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/web-app-manifest-512x512.png</image:loc>
+      <image:title>Harshil Kamchetty — Web App Icon 512x512</image:title>
+      <image:caption>Web app icon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/logo.png</image:loc>
+      <image:title>Harshil Kamchetty — Logo</image:title>
+      <image:caption>Logo icon for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://harshil.is-a.dev/favicon.ico</image:loc>
+      <image:title>Harshil Kamchetty — Favicon ICO</image:title>
+      <image:caption>Favicon ICO for Harshil Kamchetty's developer portfolio.</image:caption>
+    </image:image>
   </url>
 </urlset>
