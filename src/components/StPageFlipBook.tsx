@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Competition } from "../types/portfolio";
 import {
-  COMPETITIONS_LIST,
+  COMPETITIONS_LIST, ANNOUNCEMENTS,
   COMPETITION_CERTIFICATES_DRIVE_URL,
   HARSHIL_BIO,
   PROJECTS_DATA,
@@ -40,7 +40,7 @@ export interface StPageFlipBookHandle {
 // Front cover, contents, one page per competition, back cover (an even count, so the back cover closes the book)
 const CONTENTS_PAGE_INDEX = 1;
 const FIRST_ENTRY_PAGE_INDEX = 2;
-const PAGE_COUNT = COMPETITIONS_LIST.length + 3;
+const PAGE_COUNT = COMPETITIONS_LIST.length + 4;
 
 const isPodium = (comp: Competition) => comp.awardRank === "1st" || comp.awardRank === "Winner";
 const PODIUM_COUNT = COMPETITIONS_LIST.filter(isPodium).length;
@@ -75,7 +75,7 @@ const foilText: React.CSSProperties = {
 // because react-pageflip only reads its dimensions on mount.
 const getBookSize = (viewportWidth: number) => {
   const cap = Math.max(240, viewportWidth - 40);
-  if (viewportWidth >= 1280) return { width: Math.min(460, cap), height: 640 };
+  if (viewportWidth >= 1280 && (typeof window === "undefined" || window.innerHeight >= 930)) return { width: Math.min(460, cap), height: 640 };
   if (viewportWidth >= 1024) return { width: Math.min(420, cap), height: 590 };
   if (viewportWidth >= 768) return { width: Math.min(350, cap), height: 510 };
   if (viewportWidth >= 480) return { width: Math.min(335, cap), height: 520 };
@@ -98,10 +98,10 @@ export function PhotoSlideshow({ images, alt }: { images: string[]; alt: string 
       {images.map((url, idx) => (
         <img
           key={url}
-          src={url}
+          src={url} loading="lazy" decoding="async"
           alt={`${alt} photo ${idx + 1}`}
           referrerPolicy="no-referrer"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+          className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ease-out ${
             idx === currentIndex ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -460,7 +460,10 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
 
     const flipNext = useCallback(() => bookRef.current?.pageFlip?.()?.flipNext(), []);
     const flipPrev = useCallback(() => bookRef.current?.pageFlip?.()?.flipPrev(), []);
-    const goToPage = useCallback((index: number) => bookRef.current?.pageFlip?.()?.flip(index), []);
+    const goToPage = useCallback((index: number) => {
+      bookRef.current?.pageFlip?.()?.turnToPage(index);
+      containerRef.current?.querySelector(".stpageflip-book-shadow")?.scrollIntoView({ block: "nearest" });
+    }, []);
     const resetBook = useCallback(() => bookRef.current?.pageFlip?.()?.turnToPage(0), []);
 
     useImperativeHandle(ref, () => ({
@@ -529,6 +532,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
       "Cover",
       "Contents",
       ...COMPETITIONS_LIST.map((comp) => comp.title),
+      "Announcements",
       "Certificates",
     ];
 
@@ -557,6 +561,9 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
         <style
           dangerouslySetInnerHTML={{
             __html: `
+              /* PageFlip checks the direct event target to recognise interactive controls. */
+              .stpageflip-book-shadow button *,
+              .stpageflip-book-shadow a * { pointer-events: none; }
               .stpageflip-book-shadow,
               .stpageflip-book-shadow div:not([data-round]),
               .stpageflip-book-shadow canvas {
@@ -621,7 +628,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
 
                 <div className="relative z-10 flex items-baseline justify-between">
                   <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.28em]" style={foilText}>
-                    Competition Record
+                    Event archive
                   </span>
                   <span className="text-[10px] font-mono font-semibold tracking-[0.2em] tabular-nums" style={foilText}>
                     {FIRST_YEAR}–{LAST_YEAR.slice(2)}
@@ -647,7 +654,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
                     className={`${compact ? "mt-6 text-[34px]" : "mt-8 text-[46px]"} font-medium leading-[0.98] tracking-[-0.02em]`}
                     style={{ ...SERIF, ...foilText }}
                   >
-                    Competitions
+                    Events
                     <span className="block italic font-light">&amp; Hackathons</span>
                   </p>
 
@@ -697,7 +704,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
                   <span className="italic font-light">{PODIUM_COUNT} on the podium</span>
                 </h3>
 
-                <ol className={`${compact ? "mt-3" : "mt-5"} flex-1 min-h-0`}>
+                <ol className={`${compact ? "mt-3" : "mt-5"} flex-1 min-h-0 overflow-y-auto`}>
                   {COMPETITIONS_LIST.map((comp, i) => (
                     <li key={comp.id}>
                       <button
@@ -706,7 +713,7 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
                           e.stopPropagation();
                           goToPage(FIRST_ENTRY_PAGE_INDEX + i);
                         }}
-                        className={`group w-full flex items-baseline gap-3 ${compact ? "py-[5px]" : "py-[7px]"} border-b border-[#1C1B19]/10 text-left cursor-pointer`}
+                        className={`group w-full flex items-baseline gap-3 ${compact ? "py-[3px]" : "py-[6px]"} border-b border-[#1C1B19]/10 text-left cursor-pointer`}
                       >
                         <span className="w-9 shrink-0 text-[10px] font-mono uppercase tracking-[0.08em] text-[#8A8478]">{monthOf(comp)} {yearOf(comp).slice(2)}</span>
                         <span className="flex-1 min-w-0 truncate text-[13px] font-medium text-[#1C1B19] group-hover:text-[#0E7490] transition-colors">
@@ -745,6 +752,23 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
                 />
               ))}
 
+              <BookPage className="px-6 py-6">
+                <RunningHead left="Announcements" right="Community" />
+                <h3 className="my-5 text-2xl text-zinc-950" style={SERIF}>Beyond competitions</h3>
+                {ANNOUNCEMENTS.map(item => (
+                  <div key={item.title} className="flex flex-1 min-h-0 items-center gap-3 border-t border-black/15">
+                    <a href={item.images[0]} target="_blank" rel="noreferrer" className="w-[38%]">
+                      <img loading="lazy" src={item.images[0]} alt={item.title} className="max-h-40 w-full object-contain" />
+                    </a>
+                    <div className="flex-1 text-zinc-900 text-sm">
+                      <h4 className="font-semibold">{item.title}</h4>
+                      <p className="my-2 text-xs">{item.role}</p>
+                      <a href={item.postUrl} target="_blank" rel="noreferrer" className="text-teal-800 underline">Read post ↗</a>
+                    </div>
+                  </div>
+                ))}
+                <PageFooter pageIndex={PAGE_COUNT-2} isLeftPage={false}>Announcements</PageFooter>
+              </BookPage>
               {/* BACK COVER: certificate archive */}
               <BookPage density="hard" className={compact ? "pr-11 pl-7 py-7" : "pr-14 pl-10 py-10"}>
                 <ClothCover spine="right" />
@@ -763,12 +787,12 @@ export const StPageFlipBook = forwardRef<StPageFlipBookHandle, StPageFlipBookPro
                     className={`${compact ? "text-[30px]" : "text-[38px]"} font-medium leading-[1.02] tracking-[-0.02em]`}
                     style={{ ...SERIF, ...foilText }}
                   >
-                    Every certificate,
-                    <span className="block italic font-light">in one place</span>
+                    Certificates
+                    <span className="block italic font-light">& records</span>
                   </h3>
                   <div className={`${compact ? "mt-4 w-14" : "mt-6 w-20"} h-px`} style={{ backgroundImage: FOIL_GRADIENT }} />
                   <p className="mt-5 text-[12.5px] leading-relaxed text-[#C9C2B2]/80 max-w-[30ch] text-balance">
-                    Participation and award certificates for all {COMPETITIONS_LIST.length} events, kept in a Google Drive folder.
+                    Browse my certificate folder or open an event’s details to see its photos and available certificate.
                   </p>
                   <a
                     href={COMPETITION_CERTIFICATES_DRIVE_URL}

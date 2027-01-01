@@ -1,3 +1,4 @@
+import { useStartup } from "./utils/useStartup";
 import { currentProject } from "./utils/projectSeo";
 ﻿import { useState, useEffect, useCallback } from "react";
 import { ParticleCanvasManager } from "./components/ParticleCanvasManager";
@@ -37,7 +38,7 @@ const HERO_SEQUENCE = [
 // Sections whose particle word alternates with a 3D shape (GPU engine only; the 2D engine shows the word)
 const SECTION_SEQUENCES: Record<string, string[]> = {
   hero: HERO_SEQUENCE,
-  competitions: ["COMPETITIONS", "SHAPE:trophy"],
+  competitions: ["SHAPE:trophy", "RECOGNITION"],
   skills: ["SKILLS"],
 };
 
@@ -63,7 +64,7 @@ function PortfolioApp() {
   }, []);
 
   useEffect(() => {
-    if (introState !== "playing") return;
+    if (introState !== "revealing") return;
     try {
       sessionStorage.setItem(INTRO_SESSION_KEY, "1");
     } catch {}
@@ -106,7 +107,7 @@ function PortfolioApp() {
                   setCurrentWord("ABOUT");
                   break;
                 case "competitions":
-                  setCurrentWord("COMPETITIONS");
+                  setCurrentWord("RECOGNITION");
                   break;
                 case "projects":
                   setCurrentWord("PROJECTS");
@@ -168,17 +169,17 @@ function PortfolioApp() {
   };
 
   const introVisible = introState !== "done";
-  const introRevealed = introState !== "playing";
+  const playing = introState === "playing";
+  const startup = useStartup(playing);
 
   return (
     <div className="relative min-h-[100dvh] overflow-x-clip bg-black text-[#F5F5F5] selection:bg-[#00F0FF] selection:text-zinc-950 font-sans">
-      {introRevealed && (
-        <>
+      <div inert={playing} className="contents">
           {/* Background Interactive Particle Canvas */}
           <ParticleCanvasManager
             currentWord={currentWord}
             wordSequence={customSequence || SECTION_SEQUENCES[activeSection]}
-            autoCycle={!!(customSequence || SECTION_SEQUENCES[activeSection])}
+            autoCycle={!playing && !!(customSequence || SECTION_SEQUENCES[activeSection])}
             cycleInterval={260}
             interactiveMode={true}
             mode={particleMode}
@@ -230,7 +231,7 @@ function PortfolioApp() {
             />
             <AboutSection />
             <ProjectsSection />
-            <ExperienceSection />
+            <ExperienceSection onReady={startup.badgeReady} />
             <SkillsSection />
             <CompetitionsSection />
             <ContactSection />
@@ -255,14 +256,13 @@ function PortfolioApp() {
 
           {/* Read-only RÃ©sumÃ© Viewer */}
           <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />
-        </>
-      )}
+      </div>
 
       {introVisible && (
         <div style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
           <DotCount
             mark="Ready"
-            duration={2.4}
+            progress={startup.progress}
             color="#00F0FF"
             ground="#0a0a0f"
             weight={700}

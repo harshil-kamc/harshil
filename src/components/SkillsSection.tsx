@@ -168,7 +168,12 @@ function SkillGlobe({ nodes, selected, related, highlightGroup, onSelect }: Skil
 
     const viewObserver = new IntersectionObserver(([entry]) => {
       inView.current = entry.isIntersecting;
-    });
+      if (entry.isIntersecting && !frame) frame = requestAnimationFrame(tick);
+      else if (!entry.isIntersecting) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }, { rootMargin: "180px" });
     viewObserver.observe(stage);
 
     // Wireframe rings on the unit sphere, sampled once
@@ -191,8 +196,9 @@ function SkillGlobe({ nodes, selected, related, highlightGroup, onSelect }: Skil
 
     let frame = 0;
     const tick = () => {
-      frame = requestAnimationFrame(tick);
+      frame = 0;
       if (!inView.current) return;
+      frame = requestAnimationFrame(tick);
       const { selected: sel, related: rel, highlightGroup: group, reduceMotion: still } = live.current;
 
       if (!drag.current.active) {
@@ -274,7 +280,6 @@ function SkillGlobe({ nodes, selected, related, highlightGroup, onSelect }: Skil
         el.style.pointerEvents = p.z < -0.35 ? "none" : "auto";
       });
     };
-    frame = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(frame);
@@ -381,7 +386,7 @@ function ElementTile({ node, active, large = false }: { node: SkillNode; active?
         src={skillLogoSrc(node.icon)}
         alt={node.name}
         className="w-full h-full object-contain pointer-events-none select-none"
-        loading="lazy"
+        decoding="async"
         draggable={false}
         onError={(e) => {
           // fallback: hide broken image; tile remains as colored badge
@@ -497,7 +502,7 @@ export function SkillsSection() {
                         className="inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-[12.5px] text-zinc-300 hover:text-white hover:border-white/25 transition-colors cursor-pointer"
                       >
                         <span className="w-5 h-5 rounded-md flex items-center justify-center overflow-hidden p-0.5" style={{ backgroundColor: `${nodes[j].color}1F` }}>
-                          <img src={skillLogoSrc(nodes[j].icon)} alt="" className="w-full h-full object-contain" loading="lazy" draggable={false} />
+                          <img src={skillLogoSrc(nodes[j].icon)} alt="" className="w-full h-full object-contain" decoding="async" draggable={false} />
                         </span>
                         {nodes[j].name}
                       </button>

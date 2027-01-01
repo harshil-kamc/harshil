@@ -4,6 +4,10 @@ import { PROJECTS_DATA as projects } from "../src/data/portfolioData";
 import { origin, projectPath, metadata, localImages } from "../src/utils/projectSeo";
 import type { Project } from "../src/types/portfolio";
 
+// Preserve the full-size PNG for search and use a smaller texture in the particle field.
+await sharp("public/monochrome-noir-portrait.png").resize({ width: 720, withoutEnlargement: true })
+  .webp({ quality: 88 }).toFile("dist/portrait-particles.webp");
+
 const template = await readFile("dist/index.html", "utf8");
 const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");

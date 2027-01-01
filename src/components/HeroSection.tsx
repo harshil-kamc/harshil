@@ -1,7 +1,7 @@
-﻿import { HARSHIL_BIO } from "../data/portfolioData";
+import { HARSHIL_BIO } from "../data/portfolioData";
 import { ArrowDown, FileText, Sparkles } from "lucide-react";
 import { Reveal } from "./ScrollMotion";
-import { RefractedText } from './refracted-text';
+
 
 interface HeroSectionProps {
   onOpenPlayground: () => void;
@@ -31,38 +31,26 @@ export function HeroSection({ onOpenPlayground, onOpenResume }: HeroSectionProps
               transform: "translateX(-50%)",
             }}
           >
-            <RefractedText
-              text={"HARSHIL KAMCHETTY"}
-              theme={"dark"}
-              topColor={"auto"}
-              bottomColor={"auto"}
-              beamColor={"auto"}
-              spectrumWarmColor={"auto"}
-              spectrumMiddleColor={"auto"}
-              spectrumCoolColor={"auto"}
-              reveal={false}
-              stagger={0.55}
-              liftDuration={1.35}
-              ease={"power4.out"}
-              beamFollowsLift={false}
-              animateBeam={true}
-              openingDuration={2.1}
-              duration={10.5}
-              intensity={1}
-              dispersion={1}
-              colorIntensity={1}
-              beamPosition={0.5}
-              fixedBeam={false}
-              paused={false}
-              cursorMovesBeam={false}
-              fontSize={"300px"}
-              fontFamily={"'Space Grotesk', 'Arial Black', sans-serif"}
-              fontWeight={900}
-              letterSpacing={"normal"}
-              extraBold={2.25}
-              fontHeight={80}
-              cornerRounding={1}
-            />
+            <svg viewBox="0 0 1000 88" aria-hidden="true" className="block w-full">
+              <defs>
+                <linearGradient id="hero-silver" x2="0" y2="1">
+                  <stop stopColor="#ffffff" />
+                  <stop offset=".46" stopColor="#dce7ff" />
+                  <stop offset=".54" stopColor="#a1b0ce" />
+                  <stop offset="1" stopColor="#f4f8ff" />
+                </linearGradient>
+                <linearGradient id="hero-glint" gradientUnits="userSpaceOnUse" x1="-180" x2="0" y1="0" y2="45">
+                  <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1250 0;1250 0" keyTimes="0;.38;1" dur="7s" repeatCount="indefinite" />\n                  <stop stopColor="#71edff" stopOpacity="0" />
+                  <stop offset=".52" stopColor="white" />
+                  <stop offset="1" stopColor="#bc9aff" stopOpacity="0" />
+                </linearGradient>
+                <text id="hero-letters" x="500" y="75" textAnchor="middle"
+                  fontFamily="'Space Grotesk', Arial, sans-serif" fontSize="90" fontWeight="700"
+                  textLength="990" lengthAdjust="spacingAndGlyphs">HARSHIL KAMCHETTY</text>
+              </defs>
+              <use href="#hero-letters" fill="url(#hero-silver) white" />
+              <use href="#hero-letters" fill="url(#hero-glint) transparent" className="motion-reduce:hidden" />
+            </svg>
           </div>
           <p className="text-lg sm:text-2xl font-medium text-[#00F0FF] tracking-wide font-mono drop-shadow-[0_0_15px_rgba(0,240,255,0.3)]">
             {HARSHIL_BIO.role}

@@ -50,7 +50,7 @@
             },
             "sameAs": [
               "https://github.com/harshil-kamc",
-              "https://in.linkedin.com/in/harshil-kamchetty-170a473bb"
+              "https://www.linkedin.com/in/harshil-kamchetty/"
             ],
             "knowsAbout": [
               "Web development",
@@ -83,13 +83,15 @@
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- Fonts load in parallel with the app (an @import in the CSS was only discovered after the CSS arrived),
-         so the particle intro can form in the real typeface straight away -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="/experience-card-front.svg" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="/experience-card-back.svg" />
     <style>
-      html, body { background: #000; margin: 0; }
+      html, body { background: #0a0a0f; color: #f5f5f5; margin: 0; }
+      /* Keep the static fallback readable if the app bundle fails to start. */
+      @media (scripting: enabled) {
+        #root > main { animation: show-fallback 0s 4s backwards; }
+        @keyframes show-fallback { from { visibility: hidden; } to { visibility: visible; } }
+      }
     </style>
   </head>
     <body>
@@ -105,7 +107,7 @@
           <ul>
             <li>Portfolio: <a href="https://harshil.is-a.dev">https://harshil.is-a.dev</a></li>
             <li>GitHub: <a href="https://github.com/harshil-kamc">https://github.com/harshil-kamc</a></li>
-            <li>LinkedIn: <a href="https://in.linkedin.com/in/harshil-kamchetty-170a473bb">https://in.linkedin.com/in/harshil-kamchetty-170a473bb</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/harshil-kamchetty/">https://www.linkedin.com/in/harshil-kamchetty/</a></li>
           </ul>
         </header>
 
@@ -121,10 +123,10 @@
         <section>
           <h2>Experience &amp; Leadership</h2>
           <ul>
-            <li><strong>Student Software Developer Intern</strong> — Hyderabad City Security Council (HCSC) (Nov 2026 – Present). Developing a Training Dashboard for the Police Training Centre, Hyderabad City Police.</li>
+            <li><strong>Student Developer Intern</strong> — Hyderabad City Security Council (HCSC) (Nov 2026 – Present). Developing a Training Dashboard for the Police Training Centre, Hyderabad City Police.</li>
             <li><strong>Campus Ambassador Lead</strong> — Novathon Hackathon 2027, MVSR Engineering College.</li>
             <li><strong>Technical Coordinator</strong> — MISSIONATHON 2026 (24-Hour National Hackathon, Sangamam 2K26), MVSR Engineering College (built event operational/publicity websites and conducted a GitHub workshop).</li>
-            <li><strong>NSS Volunteer</strong> — NSS Digital Media Group, MVSR Engineering College.</li>
+            <li><strong>NSS Volunteer</strong> — NSS Unit, MVSR Engineering College (Dec 2025 – Present). Digital media, posters and event coordination.</li>
             <li><strong>Volunteer</strong> — Aarohan 2K26 under Samavarthan 2K26, MVSR Engineering College.</li>
             <li><strong>MYBharat Volunteer / Member</strong> — Youth-focused leadership and community initiatives.</li>
           </ul>

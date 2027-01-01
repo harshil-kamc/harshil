@@ -1,17 +1,17 @@
-﻿import { Project, SkillCategory, EducationItem, Competition, SkillIconName } from "../types/portfolio";
+import { Project, SkillCategory, EducationItem, Competition, SkillIconName } from "../types/portfolio";
 
 export const EDUCATION_DATA: EducationItem[] = [
   {
     qualification: "Bachelor of Engineering",
     fieldStream: "Computer Science & Information Technology (CSIT)",
     institution: "MVSR Engineering College",
-    duration: "2024 â€“ 2028\n(Currently Pursuing)"
+    duration: "2024 – 2028\n(Currently Pursuing)"
   },
   {
     qualification: "Intermediate",
     fieldStream: "MPC",
     institution: "Narayana Junior College",
-    duration: "2022 â€“ 2024"
+    duration: "2022 – 2024"
   },
   {
     qualification: "S.S.C",
@@ -38,10 +38,10 @@ const COMPETITION_ENTRIES: Competition[] = [
   {
     id: "comp-1",
     startDate: "2025-12-05",
-    title: "IEEE Cyber Ektha CTF Hackathon",
+    title: "CYBER EKATHON 2025",
     organizer: "MVSR Engineering College & IEEE",
     venue: "MVSR Engineering College",
-    date: "5th â€“ 6th December 2025",
+    date: "5th – 6th December 2025",
     duration: "24 Hours Offline",
     type: "CTF Hackathon",
     result: "4th Place",
@@ -50,7 +50,11 @@ const COMPETITION_ENTRIES: Competition[] = [
     description: "A 24-hour Capture The Flag (CTF) cybersecurity hackathon conducted at MVSR Engineering College with IEEE. Tackled reverse engineering, web exploitation, network forensics and cryptography challenges as team Digital Piece, finishing 4th.",
     projectOrFocus: "Reverse Engineering, Web Exploitation & Cryptography",
     certificateUrl: "https://drive.google.com/file/d/15VaArUe63LCN3V8rYNDbmTbmMgtcf5BE/view?usp=drive_link",
-    tags: ["4th Place", "CTF", "Cybersecurity", "24hr Hackathon", "IEEE"]
+    tags: ["4th Place", "CTF", "Cybersecurity", "24hr Hackathon", "IEEE"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7500187722893156352/",
+    certificateImage: "/events/cyber-ekathon-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/cyber-ekathon-1.jpg", "/events/cyber-ekathon-2.jpg"]
   },
   {
     id: "comp-2",
@@ -58,25 +62,22 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "IEEE TKR Hackconquest 2.0",
     organizer: "TKR Engineering College & IEEE",
     venue: "TKR Engineering College",
-    date: "27th â€“ 28th February 2026",
+    date: "27th – 28th February 2026",
     duration: "24 Hours Offline",
     type: "Offline Hackathon",
     result: "Team Participation",
     awardRank: "Participant",
     description: "A 24-hour offline hackathon conducted at TKR Engineering College. Built the DeepSafe project, collaborating on high-speed ideation, software architecture design, and rapid sprint prototyping.",
-    projectOrFocus: "DeepSafe â€” AI-Powered Media Analysis System",
+    projectOrFocus: "DeepSafe — AI-Powered Media Analysis System",
     projectId: "proj-deepsafe",
     projectName: "DeepSafe",
     projectRole: "Frontend dev",
     certificateUrl: "https://drive.google.com/file/d/1XyQZIW7M9b_6idwH1eGQdj4cMZjalrdu/view?usp=drive_link",
-    certificateImage: "https://i.ibb.co/hntps62/IMG-20260308-220536.jpg",
     tags: ["Offline Hackathon", "24hr Sprint", "IEEE", "DeepSafe"],
-    images: [
-      "https://i.ibb.co/RTB7MpXD/1788708407972-1.jpg",
-      "https://i.ibb.co/DHmDMh3F/1788708414500.jpg",
-      "https://i.ibb.co/N6Mbmb6x/1788708412392.jpg",
-      "https://i.ibb.co/Rpn1zjRV/1000023362.jpg"
-    ]
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7502386871684214784/",
+    certificateImage: "/events/hackconquest-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/hackconquest-1.jpg", "/events/hackconquest-2.jpg", "/events/hackconquest-3.jpg", "/events/hackconquest-4.jpg", "/events/hackconquest-5.jpg"]
   },
   {
     id: "comp-3",
@@ -91,13 +92,16 @@ const COMPETITION_ENTRIES: Competition[] = [
     result: "Team Participation",
     awardRank: "Participant",
     description: "An online hackathon organised by QuizCred with WebTantra and CyberSudarshan. Engineered the Localoop platform, solving competitive problem statements for seamless community-government interaction.",
-    projectOrFocus: "Localoop â€” Citizen & Governance Connecting Platform",
+    projectOrFocus: "Localoop — Citizen & Governance Connecting Platform",
     projectId: "proj-localoop",
     projectName: "Localoop",
     projectRole: "Full Stack dev",
     certificateUrl: "https://i.ibb.co/xSVFhzDj/98fc5781-f563-4257-a3a7-d4a2c6f03190.jpg",
-    certificateImage: "https://i.ibb.co/xSVFhzDj/98fc5781-f563-4257-a3a7-d4a2c6f03190.jpg",
-    tags: ["Online Hackathon", "Unstop", "Quizcred", "Localoop"]
+    tags: ["Online Hackathon", "Unstop", "Quizcred", "Localoop"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7505277375778021376/",
+    certificateImage: "/events/codesangram-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/codesangram-1.jpg"]
   },
   {
     id: "comp-4",
@@ -106,19 +110,22 @@ const COMPETITION_ENTRIES: Competition[] = [
     organizer: "Vivriti Capital & Yuvaan, IIT Hyderabad",
     teamName: "Digital Piece",
     venue: "Online",
-    date: "18th Feb â€“ 22nd March 2026",
+    date: "18th Feb – 22nd March 2026",
     duration: "Month-long Hackathon",
     type: "Online Hackathon",
     result: "National Participant",
     awardRank: "Participant",
     description: "A competitive national-level AI/ML hackathon by Vivriti Capital, organised with Yuvaan at IIT Hyderabad. Built CredShield AI, an AI loan lending risk analysis prototype that assesses credit risk for applicants.",
-    projectOrFocus: "CredShield AI â€” AI Loan Lending Risk Analysis",
+    projectOrFocus: "CredShield AI — AI Loan Lending Risk Analysis",
     projectId: "proj-loan-risk",
     projectName: "CredShield AI",
     projectRole: "Full Stack dev",
     certificateUrl: "https://i.ibb.co/BVzmVZ7g/a18d241e-6d7f-4309-b8e9-0fede28c64c4.jpg",
-    certificateImage: "https://i.ibb.co/BVzmVZ7g/a18d241e-6d7f-4309-b8e9-0fede28c64c4.jpg",
-    tags: ["AI/ML", "Vivriti Capital", "Yuvaan", "Unstop", "Data Science"]
+    tags: ["AI/ML", "Vivriti Capital", "Yuvaan", "Unstop", "Data Science"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7506553573015703552/",
+    certificateImage: "/events/national-ai-ml-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/national-ai-ml-1.jpg"]
   },
   {
     id: "comp-5",
@@ -126,21 +133,23 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "GFG Hackfest",
     organizer: "GeeksForGeeks (GFG)",
     venue: "GFG Institution, Madhapur",
-    date: "10th â€“ 17th March 2026",
+    date: "10th – 17th March 2026",
     duration: "1-Week Hackfest (Onsite Finale)",
     type: "Offline Hackathon",
-    result: "1st Prize",
+    result: "1st Place · MVSR round",
     isWinner: true,
     awardRank: "1st",
-    description: "A college-level hackathon for MVSR Engineering College students, organised by GeeksforGeeks at its Madhapur centre. Engineered TruthNova â€” a comprehensive fake news detection and analysis system. Submitted and defended live on 17th March, securing 1st Prize.",
-    projectOrFocus: "TruthNova â€” Fake News Detection & Analysis System (1st Prize)",
-    projectId: "proj-truthnova",
-    projectName: "TruthNova",
+    description: "Team Digital Piece won the MVSR college round with IntelliQuery. I built the initial interface for asking questions about CSV data and reviewing charts and SQL results. We advanced to the inter-college round, where we built TruthNova.",
+    projectOrFocus: "IntelliQuery · MVSR round",
+    projectId: "proj-intelliquery",
+    projectName: "IntelliQuery",
     projectRole: "Frontend dev",
     certificateUrl: "https://i.ibb.co/7JBqG6PS/2577ea0e03f220549358076b732e79ae.png",
-    certificateImage: "https://i.ibb.co/7JBqG6PS/2577ea0e03f220549358076b732e79ae.png",
+    tags: ["1st Prize", "GeeksForGeeks", "GFG Madhapur", "IntelliQuery", "TruthNova"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7509114685414268928/",
+    certificateImage: "/events/gfg-hackfest-certificate.jpg",
     certificateKind: "participation",
-    tags: ["1st Prize", "GeeksForGeeks", "GFG Madhapur", "TruthNova"]
+    images: ["/events/gfg-hackfest-1.jpg", "/events/gfg-hackfest-2.jpg", "/events/gfg-hackfest-3.jpg", "/events/gfg-hackfest-4.jpg"]
   },
   {
     id: "comp-6",
@@ -148,19 +157,22 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "Forge Inspira 2026",
     organizer: "Forge Alumnus & IIT Hyderabad",
     venue: "IIT Hyderabad",
-    date: "27th â€“ 29th March 2026",
+    date: "27th – 29th March 2026",
     duration: "24 Hours Offline",
     type: "Offline Hackathon",
     result: "Team Participation",
     awardRank: "Participant",
-    description: "An intensive 24-hour offline hackathon hosted at IIT Hyderabad by Forge Alumnus as part of Forge Inspira 2026. Developed OrbitHire â€” a full-stack platform tailored for job seekers to connect with employers.",
-    projectOrFocus: "OrbitHire â€” Job Seeker & Employer Connection Platform",
+    description: "An intensive 24-hour offline hackathon hosted at IIT Hyderabad by Forge Alumnus as part of Forge Inspira 2026. Developed OrbitHire — a full-stack platform tailored for job seekers to connect with employers.",
+    projectOrFocus: "OrbitHire — Job Seeker & Employer Connection Platform",
     projectId: "proj-orbithire",
     projectName: "OrbitHire",
     projectRole: "Frontend dev",
     certificateUrl: "https://i.ibb.co/4ZBcv1Xn/Hackathon-Certificate-Kamchetty-Harshil-1.png",
-    certificateImage: "https://i.ibb.co/4ZBcv1Xn/Hackathon-Certificate-Kamchetty-Harshil-1.png",
-    tags: ["IIT Hyderabad", "Forge Inspira", "OrbitHire", "24hr Hackathon"]
+    tags: ["IIT Hyderabad", "Forge Inspira", "OrbitHire", "24hr Hackathon"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7512082221491691521/",
+    certificateImage: "/events/forge-inspira-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/forge-inspira-1.jpg", "/events/forge-inspira-2.jpg", "/events/forge-inspira-3.jpg", "/events/forge-inspira-4.jpg"]
   },
   {
     id: "comp-7",
@@ -168,54 +180,154 @@ const COMPETITION_ENTRIES: Competition[] = [
     title: "MYBHARAT Budget Quest 2026",
     organizer: "Ministry of Youth Affairs / MyBharat, Govt. of India",
     venue: "Kanha Shanti Vanam, Hyderabad",
-    date: "12th â€“ 13th April 2026",
+    date: "12th – 13th April 2026",
     duration: "National Multi-Round Summit",
     teamName: "Individual Representation",
     type: "National Competition",
     result: "Telangana State Winner",
     isWinner: true,
     awardRank: "Winner",
-    description: "A nationwide competitive event with over 12 Lakh (1.2+ Million) participants across India. Participated and won across both the national budget quiz and policy essay rounds, emerging as a Telangana State Winner, one of about 500 state winners nationwide. Attended the prestigious Budget Quest program held at Kanha Shanti Vanam on 12-13th April.",
+    description: "After an NSS quiz and an essay on digital innovation, I was selected as a Telangana state winner. I attended the Southern Zone programme at Kanha Shanti Vanam for two days of policy and youth discussions.",
     projectOrFocus: "National Budget Policy Essay & Grand Quiz Rounds",
-    certificateUrl: "https://drive.google.com/drive/folders/1kW6fo5xuhR7x9GVtyD-cKEr3H2yylgPt",
-    tags: ["State Winner", "MyBharat", "National Honor", "12+ Lakh Participants", "Govt of India"]
+    tags: ["State Winner", "MyBharat", "National Honor", "12+ Lakh Participants", "Govt of India"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7514701275872178176/",
+    certificateImage: "/events/budget-quest-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/budget-quest-1.jpg", "/events/budget-quest-2.jpg", "/events/budget-quest-3.jpg", "/events/budget-quest-4.jpg", "/events/budget-quest-5.jpg", "/events/budget-quest-6.jpg"],
+    certificateUrl: "/events/budget-quest-certificate.jpg"
   },
   {
     id: "comp-8",
     startDate: "2026-04-17",
-    title: "Aethronix Hackathon (Samavarthan 2k26)",
+    title: "Aethronix & Aarohan 2K26",
     organizer: "MVSR Engineering College",
     venue: "MVSR Engineering College",
-    date: "17th â€“ 18th April 2026",
+    date: "17th – 18th April 2026",
     duration: "24 Hours Offline",
     type: "Offline Hackathon",
     result: "Team Participation",
     awardRank: "Participant",
-    description: "A 24-hour offline hackathon organized as part of the Samavarthan 2k26 national technical symposium at MVSR Engineering College. Developed PathPilot AI â€” an intelligent career guidance system.",
-    projectOrFocus: "PathPilot AI â€” Career Guidance & Roadmap Platform",
+    description: "I led Digital Piece and worked on the backend of PathPilot AI during the 24-hour Aethronix hackathon. I also volunteered at Aarohan, helping the CSE department run its festival activities.",
+    projectOrFocus: "PathPilot AI — Career Guidance & Roadmap Platform",
     projectId: "proj-pathpilot",
     projectName: "PathPilot AI",
-    projectRole: "Backend dev",
-    certificateUrl: "https://drive.google.com/drive/folders/1kW6fo5xuhR7x9GVtyD-cKEr3H2yylgPt",
-    tags: ["24hr Hackathon", "MVSR College", "PathPilot AI", "Samavarthan 2k26"]
+    projectRole: "Team lead & backend",
+    tags: ["24hr Hackathon", "MVSR College", "PathPilot AI", "Samavarthan 2k26"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7510043791186145280/",
+    certificateImage: "/events/aethronix-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/aethronix-1.jpg", "/events/aethronix-2.jpg"],
+    certificateUrl: "/events/aethronix-certificate.jpg"
   },
   {
     id: "comp-9",
     startDate: "2026-05-23",
-    title: "Secleaf Q2 CTF 2026",
-    organizer: "Secleaf",
+    title: "SecLeaf Q2 CTF 2026",
+    organizer: "SecLeaf",
     venue: "International / Online",
-    date: "23rd â€“ 24th May 2026",
+    date: "23rd – 24th May 2026",
     duration: "24 Hours",
     teamName: "Ctrl Alt Defeat",
     type: "CTF Hackathon",
-    result: "International CTF Participant",
+    result: "90th place · 3,955 points",
     awardRank: "Participant",
-    description: "A 24-hour international online CTF cybersecurity hackathon conducted by Secleaf. Competed in team Ctrl Alt Defeat, cracking challenges in cryptography, binary exploitation, web security, and network defenses.",
+    description: "I captained Ctrl Alt Defeat in this international CTF. We solved 21 challenges and placed 90th with 3,955 points.",
     projectOrFocus: "International Cybersecurity & CTF Exploitation",
     certificateUrl: "https://i.ibb.co/LhrgLd6R/SLQ2-0763.png",
-    certificateImage: "https://i.ibb.co/LhrgLd6R/SLQ2-0763.png",
-    tags: ["International CTF", "Secleaf", "Cybersecurity", "Ctrl Alt Defeat", "24hr CTF"]
+    tags: ["International CTF", "SecLeaf", "Cybersecurity", "Ctrl Alt Defeat", "24hr CTF"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7510541969694044160/",
+    certificateImage: "/events/secleaf-certificate.jpg",
+    certificateKind: "participation",
+    images: ["/events/secleaf-1.jpg"]
+  },
+  {
+    "id": "comp-10",
+    "title": "PromptWars 2026",
+    "startDate": "2026-09-05",
+    "date": "5 September 2026",
+    "organizer": "MVSR Engineering College, Google for Developers & Hack2skill",
+    "venue": "MVSR Engineering College",
+    "type": "Offline Hackathon",
+    "result": "Individual participant",
+    "description": "I used AI to plan, code, debug and refine a working prototype. Everyone started with the same brief. Two rounds of automated evaluation determined which prototypes advanced to the final review.",
+    "projectOrFocus": "AI-assisted prototyping",
+    "tags": [
+      "PromptWars",
+      "AI",
+      "Vibe coding"
+    ],
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7511289530902097921/",
+    "certificateImage": "/events/promptwars-certificate.jpg",
+    "certificateKind": "participation",
+    "images": [
+      "/events/promptwars-1.jpg",
+      "/events/promptwars-2.jpg",
+      "/events/promptwars-3.jpg",
+      "/events/promptwars-4.jpg",
+      "/events/promptwars-5.jpg"
+    ],
+    "certificateUrl": "/events/promptwars-certificate.jpg"
+  },
+  {
+    "id": "comp-11",
+    "title": "AWS Future Builders Connect",
+    "startDate": "2026-09-17",
+    "date": "17 September 2026",
+    "organizer": "AWS Builder Center",
+    "venue": "HITEX Exhibition Center, Hyderabad",
+    "type": "Community Event",
+    "result": "Attendee",
+    "description": "I joined building-block challenges, played a Tetris-style game and met other builders. My favourite moment was getting a live quiz question right on stage.",
+    "projectOrFocus": "Builder community & live quiz",
+    "tags": [
+      "AWS",
+      "Hyderabad",
+      "Community"
+    ],
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7518005619640176640/",
+    "images": [
+      "/events/aws-builders-1.jpg",
+      "/events/aws-builders-2.jpg",
+      "/events/aws-builders-3.jpg",
+      "/events/aws-builders-4.jpg",
+      "/events/aws-builders-5.jpg",
+      "/events/aws-builders-6.jpg"
+    ],
+    "videoUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7519414631304728576/"
+  },
+  {
+    "id": "comp-12",
+    "title": "Missionathon 2026",
+    "startDate": "2026-10-16",
+    "date": "16–17 October 2026",
+    "organizer": "Sangamam 2K26 · Shikhara",
+    "venue": "MVSR Engineering College",
+    "type": "Organizing",
+    "result": "Technical Coordinator",
+    "description": "I built the public and operational websites, coordinated problem releases and ran a GitHub workshop for participants in the cybersecurity and AI/ML tracks.",
+    "projectOrFocus": "Technical coordination",
+    "tags": [
+      "GitHub",
+      "AI/ML",
+      "Cybersecurity"
+    ],
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7525773076903632897/",
+    "certificateImage": "/events/missionathon-certificate.jpg",
+    "certificateKind": "organizing",
+    "images": [
+      "/events/missionathon-1.jpg",
+      "/events/missionathon-2.jpg",
+      "/events/missionathon-3.jpg",
+      "/events/missionathon-4.jpg",
+      "/events/missionathon-5.jpg",
+      "/events/missionathon-6.jpg",
+      "/events/missionathon-7.jpg"
+    ],
+    "projectName": "Missionathon Website",
+    "projectId": "proj-missionathon",
+    "projectRole": "Technical Coordinator",
+    "duration": "24 hours",
+    "certificateUrl": "/events/missionathon-certificate.jpg"
   }
 ];
 
@@ -223,6 +335,25 @@ const COMPETITION_ENTRIES: Competition[] = [
 export const COMPETITIONS_LIST: Competition[] = [...COMPETITION_ENTRIES].sort((a, b) =>
   a.startDate.localeCompare(b.startDate)
 );
+
+export const ANNOUNCEMENTS = [
+  {
+    "title": "Cerebras Cafe Compute",
+    "role": "Attendance announcement",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7530168708107890688/",
+    "images": [
+      "/events/cerebras-1.jpg"
+    ]
+  },
+  {
+    "title": "Novathon 2027",
+    "role": "Campus Ambassador Lead",
+    "postUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7536058519759020034/",
+    "images": [
+      "/events/novathon-1.jpg"
+    ]
+  }
+];
 
 export const HARSHIL_BIO = {
   name: "Harshil",
@@ -232,21 +363,21 @@ export const HARSHIL_BIO = {
   aboutText: `I am a CSIT student at MVSR Engineering College in Hyderabad, with a deep fascination for interactive graphics, full-stack systems, and elegant user interfaces. I love taking complex technical challenges and turning them into intuitive, visually fluid digital experiences.`,
   whatsapp: "916304654185", // Used only for the wa.me link; number is not displayed
   email: "Harshilkamc@gmail.com",
-  portfolioUrl: "https://harshil-kamc.github.io/Portfolio/",
-  education: "B.E. in CSIT (MVSR Engineering College)",
+  portfolioUrl: "https://harshil.is-a.dev/",
+  education: "B.E. in Computer Science and Information Technology · MVSR Engineering College · 2024–present",
   github: "https://github.com/harshil-kamc",
-  linkedin: "https://in.linkedin.com/in/harshil-kamchetty-170a473bb",
+  linkedin: "https://www.linkedin.com/in/harshil-kamchetty/",
   careerObjective: "Motivated and detail-oriented student pursuing a Engineering Degree with strong academic performance and a passion for Computer Science field. Eager to apply theoretical knowledge to real-world challenges, contribute to team success, and develop professional skills in a dynamic work environment.",
   stats: [
     { label: "Projects Built", get value() { return String(PROJECTS_DATA.length); } },
-    { label: "Competitions & Hackathons", value: "9" },
+    { label: "Events & Hackathons", value: "12" },
     { label: "1st Prize & State Win", value: "2" },
-    { label: "Projects Built at Hackathons", value: "6" },
+    { label: "Projects Built at Hackathons", value: "7" },
   ]
 };
 
 export const DEFAULT_PARTICLE_IMAGES = [
-  "/monochrome-noir-portrait.png",
+  import.meta.env?.PROD ? "/portrait-particles.webp" : "/monochrome-noir-portrait.png",
 ];
 
 export const PROJECTS_DATA: Project[] = [
@@ -255,11 +386,11 @@ export const PROJECTS_DATA: Project[] = [
     title: "Multi AI",
     role: "Frontend Developer",
     description: "Multiple AI chatbots on a single dashboard with simultaneous responses to one user prompt.",
-    longDescription: "A 3-credit academic theme project built in the 2nd year of B.Tech. Multi AI brings multiple AI chatbots together on a single dashboard, broadcasting one user prompt to all of them at once and displaying their simultaneous responses side by side for quick comparison.",
+    longDescription: "A 3-credit academic theme project built in the second year of my B.E. at MVSR Engineering College. Multi AI brings multiple AI chatbots together on a single dashboard, broadcasting one user prompt to all of them at once and displaying their simultaneous responses side by side for quick comparison.",
     category: "AI & Tools",
     tags: ["Multi-LLM", "Chatbots", "Dashboard", "React", "Academic Project"],
     featured: true,
-    metrics: "B.Tech 2nd Year • 3 Credits",
+    metrics: "B.E. 2nd Year • 3 Credits",
     imageUrl: "/projects/multi-ai1.png",
     screenshots: [
       "/projects/multi-ai1.png",
@@ -291,9 +422,9 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "proj-missionathon",
     title: "Missionathon Website",
-    role: "Technical Coordinator",
+    role: "Technical Coordinator & Web Developer",
     description: "Public and operational website for Missionathon 2026, a 24-hour national hackathon at MVSR Engineering College.",
-    longDescription: "Built the public-facing website for Missionathon 2026 (24-Hour National Hackathon, Sangamam 2K26) at MVSR Engineering College while serving as Technical Coordinator. The site handles event details, publicity and coordination for participants.",
+    longDescription: "I built and managed the public and operational websites for Missionathon 2026 at MVSR Engineering College. During the 24-hour hackathon, I coordinated problem statement releases for the cybersecurity and AI/ML tracks and ran a GitHub workshop for participants.",
     category: "Web & Interactive",
     tags: ["Event Website", "Frontend", "Hackathon", "Technical Coordinator", "Sangamam 2K26"],
     featured: false,
@@ -313,7 +444,11 @@ export const PROJECTS_DATA: Project[] = [
     category: "AI & Tools",
     tags: ["Google Gemini", "Conversational BI", "SQL Generation", "Data Visualization", "Frontend"],
     featured: false,
-    metrics: "Conversational BI",
+    metrics: "1st Place · MVSR round",
+    hackathonName: "GFG Hackfest",
+    hackathonId: "comp-5",
+    githubUrl: "https://github.com/harshil-kamc/Intelli-query",
+    demoUrl: "https://intelli-query-dp.vercel.app/",
     imageUrl: "/projects/intelli-query.jpg"
   },
   {
@@ -338,15 +473,15 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "proj-pathpilot",
     title: "PathPilot AI",
-    role: "Backend dev",
+    role: "Team Lead & Backend Developer",
     description: "An intelligent career guidance system providing personalized roadmaps for students and professionals.",
     longDescription: "An intelligent career guidance system providing personalized roadmaps for students and professionals. Developed during the Aethronix Hackathon (Samavarthan 2k26) at MVSR College, powering backend roadmap engines, data models, and adaptive recommendation APIs.",
     category: "AI & Tools",
-    tags: ["Node.js", "AI Roadmaps", "Backend", "Career Guidance", "Samavarthan 2k26"],
+    tags: ["Node.js", "Express.js", "AI Roadmaps", "Backend", "Career Guidance", "Samavarthan 2k26"],
     featured: true,
     metrics: "Aethronix Hackathon",
     githubUrl: "https://github.com/harshil-kamc/pathpilot-ai",
-    demoUrl: "https://pathpilot-ai-ixzl.onrender.com/#",
+    demoUrl: "https://pathpilot-ai-ixzl.onrender.com/",
     hackathonName: "Aethronix Hackathon (Samavarthan 2k26)",
     hackathonId: "comp-8",
     imageUrl: "/projects/pathpilot-ai.jpg",
@@ -364,6 +499,7 @@ export const PROJECTS_DATA: Project[] = [
     tags: ["Full Stack", "Civic Tech", "Local Governance", "Community", "CodeSangram"],
     featured: true,
     metrics: "CodeSangram Hackathon",
+    demoUrl: "https://localoop.onrender.com/",
     githubUrl: "https://github.com/harshil-kamc/LocaLoop",
     hackathonName: "CodeSangram Online Hackathon",
     hackathonId: "comp-3",
@@ -386,12 +522,12 @@ export const PROJECTS_DATA: Project[] = [
     title: "TruthNova",
     role: "Frontend dev",
     description: "Comprehensive Fake news detection and analysis system built to ensure information integrity.",
-    longDescription: "Comprehensive Fake news detection and analysis system built to ensure information integrity. Developed during the GeeksForGeeks Hackfest at GFG Madhapur, successfully solving the official GFG problem statement to win 1st Prize.",
+    longDescription: "A fake news detection and analysis system built for the inter-college round of GFG Hackfest after our team qualified with IntelliQuery.",
     category: "AI & Tools",
-    tags: ["Frontend", "NLP", "Fake News Detection", "1st Prize", "GFG Hackfest"],
+    tags: ["Frontend", "NLP", "Fake News Detection", "GFG Hackfest"],
     featured: true,
-    metrics: "1st Prize Winner",
-    hackathonName: "GFG Hackfest (1st Prize Winner)",
+    metrics: "Inter-college round",
+    hackathonName: "GFG Hackfest",
     hackathonId: "comp-5",
     imageUrl: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80"
   },
@@ -503,7 +639,7 @@ export const SKILLS: Skill[] = [
     icon: "nodejs",
     name: "Node.js",
     group: "Backend",
-    summary: "Server-side JavaScript for APIs and recommendation logic.",
+    summary: "Node.js and Express.js for APIs and recommendation logic.",
     usedIn: [
       { kind: "project", id: "proj-pathpilot" },
       { kind: "site", label: "This portfolio's server" },
@@ -514,13 +650,13 @@ export const SKILLS: Skill[] = [
     name: "SQL",
     group: "Data",
     summary: "Queries, joins, aggregations and indexing.",
-    usedIn: [],
+    usedIn: [{ kind: "project", id: "proj-intelliquery" }],
   },
   {
     icon: "rdbms",
     name: "RDBMS",
     group: "Data",
-    summary: "Relational models, normalisation and integrity rules.",
+    summary: "PostgreSQL, relational models, normalisation and integrity rules.",
     usedIn: [],
   },
   {

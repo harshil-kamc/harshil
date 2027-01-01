@@ -335,6 +335,7 @@ export function CoverflowCarousel({
                 <img
                   src={slide.src} srcSet={responsiveSources(slide.src)} sizes="(max-width: 768px) 90vw, 500px"
                   alt={slide.alt}
+                  loading={slide.src.startsWith("/") ? "eager" : "lazy"} decoding="async"
                   draggable={false}
                   className="h-full w-full select-none object-cover transition-transform duration-300 group-hover:scale-105"
                 />

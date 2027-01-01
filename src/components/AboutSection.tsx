@@ -10,14 +10,14 @@ export function AboutSection() {
       <div className="h-44 sm:h-80 min-h-[11rem] sm:min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
 
       <Reveal className="max-w-5xl mx-auto space-y-12">
-       
+
 
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Bio Overview Card */}
           <div className="md:col-span-7 bg-zinc-950/40 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden group">
             <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#0891B2]/15 rounded-full blur-3xl pointer-events-none group-hover:bg-[#00F0FF]/15 transition-all duration-500" />
-            
+
             <div className="space-y-4">
               <h3 className="text-xl font-bold text-[#F5F5F5] flex items-center gap-2">
                 <Code className="w-5 h-5 text-[#00F0FF]" />
@@ -51,7 +51,7 @@ export function AboutSection() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#00F0FF]" />
-                <span>Built 6 projects at hackathons, across frontend and backend roles</span>
+                <span>I’ve volunteered with MVSR’s NSS unit since December 2025, designing posters and helping coordinate events.</span>
               </div>
             </div>
           </div>

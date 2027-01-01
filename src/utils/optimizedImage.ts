@@ -6,7 +6,7 @@ import type { SyntheticEvent } from "react";
  * preview needs. Pair with `fallbackToOriginal` so the original still loads if the CDN fails.
  */
 export const optimizedImage = (url: string, width: number) =>
-  `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${width}&output=webp&q=80`;
+  url.startsWith("/") ? url : `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${width}&output=webp&q=80`;
 
 /** onError handler: swap to the original image once */
 export const fallbackToOriginal = (original: string) => (e: SyntheticEvent<HTMLImageElement>) => {

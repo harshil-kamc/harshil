@@ -1,6 +1,6 @@
 import { currentProject, projectPath, metadata, responsiveSources } from "../utils/projectSeo";
 import { useState, useMemo, useEffect } from "react";
-import { PROJECTS_DATA } from "../data/portfolioData";
+import { COMPETITIONS_LIST, PROJECTS_DATA } from "../data/portfolioData";
 import { Project } from "../types/portfolio";
 import { CoverflowCarousel, CoverflowSlide } from "./ui/coverflow-carousel";
 import {
@@ -116,6 +116,9 @@ export function ProjectsSection() {
     }));
   }, []);
 
+  const event = selectedProject && COMPETITIONS_LIST.find(item =>
+    item.id === selectedProject.hackathonId || item.projectId === selectedProject.id
+  );
   const activeProject = PROJECTS_DATA[activeProjectIndex] || PROJECTS_DATA[0];
 
   const chromaItems: ChromaItem[] = useMemo(() => {
@@ -424,6 +427,14 @@ export function ProjectsSection() {
                     #{t}
                   </span>
                 ))}
+                {event && (
+                  <div className="flex flex-wrap gap-4 text-xs font-medium text-cyan-300">
+                    {event.postUrl && <a href={event.postUrl} target="_blank" rel="noreferrer">{event.title} · LinkedIn ↗</a>}
+                    {event.certificateImage && selectedProject.id !== "proj-truthnova" && (
+                      <a href={event.certificateImage} target="_blank" rel="noreferrer">Event certificate ↗</a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 

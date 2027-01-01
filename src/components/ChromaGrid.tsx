@@ -70,7 +70,7 @@ export function ChromaGrid({
               <img
                 src={item.image} srcSet={responsiveSources(item.image)} sizes="(max-width: 768px) 90vw, 500px"
                 alt={item.title}
-                loading="lazy"
+                loading={item.image.startsWith("/") ? "eager" : "lazy"}
                 decoding="async"
                 className="chroma-grid__image"
               />

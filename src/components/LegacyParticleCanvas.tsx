@@ -215,6 +215,8 @@ export function LegacyParticleCanvas({
   const perfStepOffsetRef = useRef<number>(0);
   const [fpsDisplay, setFpsDisplay] = useState<number>(60);
 
+  const autoCycleRef = useRef(autoCycle);
+  autoCycleRef.current = autoCycle;
   const activeWordRef = useRef(currentWord);
   const wordSequenceRef = useRef(wordSequence);
   wordSequenceRef.current = wordSequence;
@@ -685,7 +687,7 @@ export function LegacyParticleCanvas({
       }
 
       // Update UI FPS display twice per second (prevents React re-renders during 60fps loop)
-      if (now - lastFpsUpdateRef.current > 500) {
+      if (import.meta.env.DEV && now - lastFpsUpdateRef.current > 500) {
         lastFpsUpdateRef.current = now;
         setFpsDisplay(Math.round(fpsRef.current));
       }
@@ -786,7 +788,7 @@ export function LegacyParticleCanvas({
         } else {
           const holdDuration = Math.max(1800, Math.min(3000, cycleInterval * 8));
           if (
-            autoCycle &&
+            autoCycleRef.current &&
             !imageLoadingRef.current &&
             modeRef.current === "text" &&
             wordSequenceRef.current &&
@@ -933,7 +935,7 @@ export function LegacyParticleCanvas({
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       document.removeEventListener("fullscreenchange", handleResize);
     };
-  }, [cycleInterval, autoCycle, interactiveMode]);
+  }, [cycleInterval, interactiveMode]);
 
   return (
     <div className="fixed inset-0 pointer-events-auto z-0 overflow-hidden bg-[#0a0a0f]">

@@ -173,7 +173,7 @@ export function WebGLParticleCanvas({
         });
         f.morph(target);
         showingShapeRef.current = false;
-        setParticleCount(target.count);
+        if (import.meta.env.DEV) setParticleCount(target.count);
         startForming();
       })
       .catch((err: Error) => {
@@ -237,7 +237,7 @@ export function WebGLParticleCanvas({
     field.morph(target);
     firstMorphRef.current = false;
     showingShapeRef.current = false;
-    setParticleCount(target.count);
+    if (import.meta.env.DEV) setParticleCount(target.count);
     startForming();
   };
 
@@ -252,7 +252,7 @@ export function WebGLParticleCanvas({
     const target = buildShape(shapeNameOf(item), Math.round(budget() * 0.55), field.width, field.height);
     field.morph(target);
     showingShapeRef.current = true;
-    setParticleCount(target.count);
+    if (import.meta.env.DEV) setParticleCount(target.count);
     startForming();
   };
 
@@ -317,16 +317,17 @@ export function WebGLParticleCanvas({
     const enterLite = (reason: string) => {
       if (liteRef.current) return;
       liteRef.current = true;
-      setLite(true);
+      if (import.meta.env.DEV) setLite(true);
       if (import.meta.env.DEV) console.info(`[particles] Lite mode: ${reason}`);
       field.pointer.pressed = false;
       field.pointer.hover = false;
       applyMotionPreference();
+      sizeToWindow();
       retriggerCurrent();
     };
     if (prefersLite()) {
       liteRef.current = true;
-      setLite(true);
+      if (import.meta.env.DEV) setLite(true);
     }
     applyMotionPreference();
     reducedMotion?.addEventListener?.("change", applyMotionPreference);
@@ -337,7 +338,12 @@ export function WebGLParticleCanvas({
         if (!battery.charging && battery.level <= 0.2) enterLite("low battery");
       })
       .catch(() => {});
-    const sizeToWindow = () => field.resize(window.innerWidth, window.innerHeight, Math.min(window.devicePixelRatio || 1, 2));
+    const sizeToWindow = () => {
+      const { innerWidth: w, innerHeight: h } = window;
+      const maxPixels = liteRef.current ? 1200000 : 3000000;
+      const scale = Math.min(window.devicePixelRatio || 1, liteRef.current ? 1 : 2, Math.sqrt(maxPixels / (w * h)));
+      field.resize(w, h, scale);
+    };
     sizeToWindow();
 
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;

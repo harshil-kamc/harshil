@@ -722,6 +722,7 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  onReady,
   className = '',
   style
 }) => {
@@ -764,6 +765,7 @@ const Lanyard = ({
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch {
+      onReady?.(false);
       return undefined;
     }
     renderer.setClearColor(0x000000, 0);
@@ -874,7 +876,7 @@ const Lanyard = ({
     let raf = 0;
     let last = performance.now();
     let time = 0;
-    let visible = true;
+    let visible = false;
     let alive = true;
     let placed = false;
     let hovering = false;
@@ -885,8 +887,8 @@ const Lanyard = ({
     const paintFaces = () => {
       const s = settingsRef.current;
       const color = parseColor(s.cardColor, [1, 1, 1]);
-      const width = FACE_WIDTH;
-      const height = Math.round((FACE_WIDTH * layout.height) / layout.width);
+      const width = window.matchMedia("(pointer: coarse)").matches ? 640 : FACE_WIDTH;
+      const height = Math.round((width * layout.height) / layout.width);
       if (frontCanvas.width !== width || frontCanvas.height !== height) {
         frontCanvas.width = width;
         frontCanvas.height = height;
@@ -974,11 +976,19 @@ const Lanyard = ({
           loadImage(imageCache, s.strapImage)
         ]).then(([front, back, strap]) => {
           if (!alive || token !== imageToken) return;
+          if (!front || !back) {
+            onReady?.(false);
+            return;
+          }
           images.front = front;
           images.back = back;
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          // Upload both textures and draw a complete frame before dropping the static card.
+          renderer.initTexture(backTexture);
+          render();
+          onReady?.(true);
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
@@ -1143,11 +1153,11 @@ const Lanyard = ({
       }
       render();
       const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
-      if (visible && !resting) raf = requestAnimationFrame(tick);
+      if (visible && !document.hidden && !resting) raf = requestAnimationFrame(tick);
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || document.hidden || !visible || !alive) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -1246,10 +1256,10 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, view.width < 390 ? 1.5 : 2));
       renderer.setSize(view.width, view.height, false);
       apply();
-      render();
+      if (images.front) render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1257,10 +1267,13 @@ const Lanyard = ({
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start();
-    });
+    }, { rootMargin: "500px" });
     intersectionObserver.observe(container);
     const onVisibility = () => {
-      if (!document.hidden) start();
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else start();
     };
     document.addEventListener('visibilitychange', onVisibility);
 

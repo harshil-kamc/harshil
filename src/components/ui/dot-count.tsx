@@ -36,10 +36,10 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /** A transition's length, in seconds, and how far its left-to-right sweep spreads the dots' starts. */
-const MOVE = 0.4,
-  SWEEP = 0.13;
+const MOVE = 0.29,
+  SWEEP = 0.09;
 /** How long the opening takes, in milliseconds. */
-const REVEAL = 1250;
+const REVEAL = 800;
 
 /** The count's stops on the way to 100: a few, uneven like a real load, so each number has time to read. */
 function stops() {
@@ -67,7 +67,8 @@ export function DotCount({ mark = "Ready", duration = 2.6, progress, color = "#f
   useEffect(() => {
     const el = box.current!;
     const cv = canvas.current!;
-    const ctx = cv.getContext("2d")!;
+    const ctx = cv.getContext("2d");
+    if (!ctx) { done.current?.(); return; }
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const html = document.documentElement;
     const overflow = html.style.overflow;
@@ -112,7 +113,7 @@ export function DotCount({ mark = "Ready", duration = 2.6, progress, color = "#f
       const r = el.getBoundingClientRect();
       w = Math.max(1, r.width);
       h = Math.max(1, r.height);
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       const m = Math.min(w, h);
@@ -281,7 +282,7 @@ export function DotCount({ mark = "Ready", duration = 2.6, progress, color = "#f
     /** Every dot on its own eased tween, from where it started to where it's going. */
     const step = (now: number) => {
       for (const d of dots) {
-        const t = Math.max(0, Math.min(1, (now - d.t0) / 1000 / MOVE));
+        const t = reduced ? 1 : Math.max(0, Math.min(1, (now - d.t0) / 1000 / MOVE));
         const e = easeInOut(t);
         d.x = d.sx + (d.tx - d.sx) * e;
         d.y = d.sy + (d.ty - d.sy) * e;
@@ -291,7 +292,7 @@ export function DotCount({ mark = "Ready", duration = 2.6, progress, color = "#f
     };
 
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       const settled = now - moveAt > (MOVE + SWEEP) * 1000;
       if (phase === "count") {
@@ -301,30 +302,30 @@ export function DotCount({ mark = "Ready", duration = 2.6, progress, color = "#f
         const gap = Math.max((MOVE + SWEEP) * 1000 + 90, (duration * 1000) / (plan.length - 1));
         if (real == null && shown === plan[planAt] && planAt < plan.length - 1 && now - moveAt > gap) planAt++;
         const want = real != null ? Math.max(0, Math.min(100, Math.round(real))) : plan[planAt];
-        pct += (want - pct) * (1 - Math.exp(-dt * 6));
+        pct = reduced ? want : pct + (want - pct) * (1 - Math.exp(-dt * 12));
         // A new number only once the last has landed and read for a beat.
-        if (want !== shown && now - moveAt > (MOVE + SWEEP) * 1000 + 90) {
+        if (want !== shown && (reduced || now - moveAt > (MOVE + SWEEP) * 1000 + 90)) {
           shown = want;
           morph(points(String(want), false), now);
           setValue(want);
         }
-        if (shown === 100 && pct > 99.5 && settled && now - moveAt > (MOVE + SWEEP) * 1000 + 260) {
+        if (shown === 100 && pct > 99.5 && (reduced || (settled && now - moveAt > (MOVE + SWEEP) * 1000 + 65))) {
           phase = "mark";
           phaseAt = now;
           pct = 100;
           morph(points(mark, true), now);
         }
-      } else if (phase === "mark" && now - phaseAt > (MOVE + SWEEP) * 1000 + 600) {
+      } else if (phase === "mark" && now - phaseAt > (reduced ? 100 : (MOVE + SWEEP) * 1000 + 180)) {
         phase = "reveal";
         phaseAt = now;
         // From here the canvas draws the screen, with the opening cut out of it.
         el.style.background = "transparent";
         opening.current?.();
         if (reduced) {
-          el.style.transition = "opacity 0.4s ease";
+          el.style.transition = "opacity 0.15s ease";
           el.style.opacity = "0";
         }
-      } else if (phase === "reveal" && now - phaseAt > (reduced ? 450 : REVEAL + 50)) {
+      } else if (phase === "reveal" && now - phaseAt > (reduced ? 165 : REVEAL + 50)) {
         html.style.overflow = overflow;
         setGone(true);
         done.current?.();
@@ -343,8 +344,7 @@ export function DotCount({ mark = "Ready", duration = 2.6, progress, color = "#f
       if (reduced) frame(last);
       else raf = requestAnimationFrame(frame);
     };
-    if (document.fonts?.status === "loaded") go();
-    else document.fonts?.ready.then(go);
+    go();
     const ro = new ResizeObserver(() => {
       size();
       if (shown >= 0) morph(points(phase === "count" ? String(shown) : mark, phase !== "count"), performance.now());

@@ -1,503 +1,76 @@
-import { lazy, Suspense, useState } from "react";
-import {
-  Trophy,
-  Award,
-  ExternalLink,
-  Calendar,
-  ChevronRight,
-  Sparkles,
-  Users,
-  Zap,
-  X,
-  FileCheck,
-  FolderOpen,
-  MapPin,
-  Target,
-  BookOpen,
-  LayoutGrid,
-  Search,
-} from "lucide-react";
-import {
-  COMPETITIONS_LIST,
-  COMPETITION_CERTIFICATES_DRIVE_URL,
-} from "../data/portfolioData";
-import { Competition } from "../types/portfolio";
-import { fallbackToOriginal, optimizedImage } from "../utils/optimizedImage";
-// The flipbook and its page-flip library load separately, so they don't hold up the first screen
-const StPageFlipBook = lazy(() => import("./StPageFlipBook").then((m) => ({ default: m.StPageFlipBook })));
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, BookOpen, X } from "lucide-react";
+import { COMPETITIONS_LIST } from "../data/portfolioData";
+import type { Competition } from "../types/portfolio";
 import { Reveal } from "./ScrollMotion";
 
-// A certificate link to one file, rather than the shared folder
-const isSingleCertificate = (comp: Competition) =>
-  Boolean(comp.certificateUrl) && comp.certificateUrl !== COMPETITION_CERTIFICATES_DRIVE_URL;
+const EventArchive = lazy(() => import("./EventArchive").catch(() => ({
+  default: () => <p role="alert" className="text-center py-12">The archive couldn’t load. Refresh the page to try again.</p>,
+})));
 
-export function CompetitionsSection() {
-  const [viewMode, setViewMode] = useState<"flipbook" | "grid">("flipbook");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCompetition, setSelectedCompetition] = useState<Competition | null>(null);
+const highlights = COMPETITIONS_LIST.filter(event =>
+  event.awardRank === "Winner" || event.awardRank === "1st" || event.awardRank === "4th"
+).sort((a,b) => b.startDate.localeCompare(a.startDate));
 
-  const filteredCompetitions = COMPETITIONS_LIST.filter((item) => {
-    const matchesSearch =
-      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.organizer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesSearch;
-  });
-
+function ArchiveDialog({ initial, close }: { initial: Competition | null; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      document.body.style.overflow = overflow;
+    };
+  }, []);
   return (
-    <section id="competitions" aria-labelledby="competitions-heading" className="py-24 px-4 sm:px-6 max-w-7xl mx-auto relative font-sans z-10 overflow-x-clip">
-      <h2 id="competitions-heading" className="sr-only">Competitions and hackathons</h2>
-      <div className="pt-8" />
-      {/* Particle Canvas Viewing Window for "COMPETITIONS" */}
-      <div className="h-44 sm:h-84 min-h-[11rem] sm:min-h-[17.5rem] w-full pointer-events-none" aria-hidden="true" />
-
-      <Reveal>
-      {/* View Switcher & Action Header */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
-        <div className="flex items-center gap-2 bg-zinc-950/70 p-1.5 rounded-full border border-white/10 backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => setViewMode("flipbook")}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-              viewMode === "flipbook"
-                ? "bg-[#00F0FF] text-zinc-950 shadow-md shadow-[#00F0FF]/30"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Flipbook</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("grid")}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-              viewMode === "grid"
-                ? "bg-[#00F0FF] text-zinc-950 shadow-md shadow-[#00F0FF]/30"
-                : "text-zinc-400 hover:text-white"
-            }`}
-          >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>All {COMPETITIONS_LIST.length} as cards</span>
-          </button>
-        </div>
-
-        <a
-          href={COMPETITION_CERTIFICATES_DRIVE_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[#00F0FF] text-xs font-mono transition-all hover:scale-105"
-        >
-          <FolderOpen className="w-3.5 h-3.5 text-[#00F0FF]" />
-          <span>Certificates</span>
-          <ExternalLink className="w-3 h-3 opacity-70" />
-        </a>
+    <dialog ref={ref} aria-labelledby="archive-heading" onCancel={e => { if (e.target === e.currentTarget) close(); }}
+      className="m-auto w-screen h-dvh max-w-none max-h-none open:flex open:flex-col overflow-hidden overscroll-contain bg-[#090b10] text-white backdrop:bg-black/90">
+      <header className="shrink-0 z-30 flex justify-between items-center px-4 sm:px-8 py-3 mb-4 bg-[#090b10]/95 border-b border-white/10">
+        <h2 id="archive-heading" className="font-semibold text-xl">Competition archive</h2>
+        <button type="button" aria-label="Close archive" className="rounded-full p-3 hover:bg-white/10 cursor-pointer" onClick={close}><X size={20}/></button>
+      </header>
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <Suspense fallback={<p role="status" className="text-center py-12 text-cyan-300">Opening archive…</p>}>
+        <EventArchive initial={initial}/>
+      </Suspense>
       </div>
-
-      {/* View Mode 1: Interactive StPageFlip 3D Book */}
-      {viewMode === "flipbook" && (
-        <div className="animate-in fade-in duration-300">
-          <div className="relative w-full overflow-visible flex flex-col items-center justify-center">
-            <Suspense fallback={<div className="w-full min-h-[600px] lg:min-h-[760px]" aria-hidden="true" />}>
-              <StPageFlipBook
-                onCompetitionSelect={(compData) => {
-                  if (compData) setSelectedCompetition(compData);
-                }}
-              />
-            </Suspense>
-          </div>
-        </div>
-      )}
-
-      {/* View Mode 2: Competitions Grid */}
-      {viewMode === "grid" && (
-        <div className="space-y-6 animate-in fade-in duration-300">
-          {/* Search Bar */}
-          <div className="max-w-md mx-auto relative">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search hackathons, organizers, or topics..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-zinc-950/70 border border-white/10 text-white placeholder-zinc-500 text-xs font-mono focus:outline-none focus:border-[#00F0FF]/50 transition-colors backdrop-blur-md"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCompetitions.map((comp, index) => {
-              const isWinner = comp.isWinner;
-              const isFirstPlace = comp.awardRank === "1st";
-
-              return (
-                <div
-                  key={comp.id}
-                  onClick={() => setSelectedCompetition(comp)}
-                  className={`group cursor-pointer bg-zinc-950/40 backdrop-blur-sm border rounded-3xl p-6 space-y-5 shadow-2xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between hover:scale-[1.01] ${
-                    isFirstPlace
-                      ? "border-[#00F0FF]/40 hover:border-[#00F0FF] shadow-[#00F0FF]/10 hover:bg-[#0891B2]/[0.08]"
-                      : isWinner
-                      ? "border-[#0891B2]/40 hover:border-[#38BDF8] hover:bg-[#0891B2]/[0.05]"
-                      : "border-white/10 hover:border-[#00F0FF]/30 hover:bg-white/[0.04]"
-                  }`}
-                >
-                  {/* Background Glow */}
-                  {isWinner && (
-                    <div className="absolute -top-16 -right-16 w-32 h-32 bg-[#0891B2]/20 rounded-full blur-2xl pointer-events-none group-hover:bg-[#00F0FF]/20 transition-all" />
-                  )}
-
-                  <div className="space-y-4 relative z-10">
-                    {/* Top Badges Row */}
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      {isFirstPlace ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0891B2]/25 border border-[#00F0FF]/40 text-[#00F0FF] text-xs font-bold font-mono">
-                          <Trophy className="w-3.5 h-3.5 text-[#00F0FF]" />
-                          {comp.result}
-                        </span>
-                      ) : isWinner ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0891B2]/20 border border-[#0891B2]/40 text-[#38BDF8] text-xs font-bold font-mono">
-                          <Award className="w-3.5 h-3.5 text-[#38BDF8]" />
-                          {comp.result}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[11px] font-mono">
-                          <Zap className="w-3 h-3 text-[#00F0FF]" />
-                          {comp.result}
-                        </span>
-                      )}
-
-                      <span className="text-[10px] font-mono text-zinc-400">
-                        #{index + 1}
-                      </span>
-                    </div>
-
-                    {/* Title & Organizer */}
-                    <div>
-                      <h4 className="text-lg font-bold text-[#F5F5F5] group-hover:text-[#38BDF8] transition-colors line-clamp-2">
-                        {comp.title}
-                      </h4>
-                      <p className="text-[#00F0FF] font-medium text-xs mt-1 flex items-center gap-1.5">
-                        <Target className="w-3 h-3 shrink-0" />
-                        <span>{comp.organizer}</span>
-                      </p>
-                    </div>
-
-                    {/* Linked Project Banner */}
-                    {comp.projectName && (
-                      <div className="p-3 rounded-2xl bg-[#0891B2]/15 border border-[#0891B2]/30 flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <span className="text-[10px] text-[#38BDF8] font-mono block uppercase tracking-wider">Project built</span>
-                          <span className="text-xs font-bold text-white truncate block">{comp.projectName}</span>
-                        </div>
-                        {comp.projectRole && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#0891B2]/25 text-[#00F0FF] text-[10px] font-mono shrink-0">
-                            {comp.projectRole}
-                          </span>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Meta Details */}
-                    <div className="space-y-1.5 text-xs text-zinc-400 font-mono">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                        <span className="truncate">{comp.date}</span>
-                      </div>
-
-                      {comp.venue && (
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                          <span className="truncate">{comp.venue}</span>
-                        </div>
-                      )}
-
-                      {comp.teamName && (
-                        <div className="flex items-center gap-2">
-                          <Users className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                          <span className="text-zinc-300">{comp.teamName}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-zinc-400 text-xs line-clamp-3 leading-relaxed">
-                      {comp.description}
-                    </p>
-                  </div>
-
-                  {/* Card Footer & Certificate CTA */}
-                  <div className="pt-4 border-t border-white/5 space-y-3 relative z-10">
-                    <div className="flex flex-wrap gap-1.5">
-                      {comp.tags.slice(0, 3).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/5 text-zinc-400 text-[10px] font-mono"
-                        >
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center justify-between pt-1 text-xs">
-                      <span className="text-[#00F0FF] font-medium group-hover:underline flex items-center gap-1">
-                        Details
-                        <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                      </span>
-                      {isSingleCertificate(comp) && (
-                        <span className="flex items-center gap-1 text-[11px] text-zinc-400 font-mono bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
-                          <FileCheck className="w-3 h-3 text-[#00F0FF]" />
-                          Certificate
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      </Reveal>
-
-      {/* Detailed Modal for Competition */}
-      {selectedCompetition && (
-        <div
-          id="competition-detail-modal"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={() => setSelectedCompetition(null)}
-        >
-          <div
-            className="bg-zinc-950/90 border border-zinc-800 rounded-3xl max-w-2xl w-full p-5 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain backdrop-blur-md"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close Button */}
-            <button
-              id="close-competition-modal-btn"
-              onClick={() => setSelectedCompetition(null)}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Modal Header */}
-            <div className="space-y-3 pr-10">
-              <div className="flex items-center gap-2 flex-wrap">
-                {selectedCompetition.isWinner ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0891B2]/25 border border-[#00F0FF]/40 text-[#00F0FF] text-xs font-bold font-mono">
-                    <Trophy className="w-4 h-4 text-[#00F0FF]" />
-                    {selectedCompetition.result}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0891B2]/20 border border-[#0891B2]/40 text-[#38BDF8] text-xs font-bold font-mono">
-                    <Zap className="w-4 h-4 text-[#38BDF8]" />
-                    {selectedCompetition.result}
-                  </span>
-                )}
-                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono">
-                  {selectedCompetition.type}
-                </span>
-              </div>
-
-              <h3 className="text-2xl font-bold text-white tracking-tight">
-                {selectedCompetition.title}
-              </h3>
-              <p className="text-[#00F0FF] font-semibold text-sm">
-                {selectedCompetition.organizer}
-              </p>
-            </div>
-
-            {/* Meta Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono">
-              <div className="flex items-center gap-2.5">
-                <Calendar className="w-4 h-4 text-[#00F0FF] shrink-0" />
-                <div>
-                  <span className="block text-zinc-400 text-[10px]">DATE & DURATION</span>
-                  <span className="text-zinc-200">{selectedCompetition.date} ({selectedCompetition.duration})</span>
-                </div>
-              </div>
-
-              {selectedCompetition.venue && (
-                <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                  <div>
-                    <span className="block text-zinc-400 text-[10px]">VENUE / LOCATION</span>
-                    <span className="text-zinc-200">{selectedCompetition.venue}</span>
-                  </div>
-                </div>
-              )}
-
-              {selectedCompetition.teamName && (
-                <div className="flex items-center gap-2.5">
-                  <Users className="w-4 h-4 text-[#00F0FF] shrink-0" />
-                  <div>
-                    <span className="block text-zinc-400 text-[10px]">TEAM NAME</span>
-                    <span className="text-zinc-200 font-semibold">{selectedCompetition.teamName}</span>
-                  </div>
-                </div>
-              )}
-
-              <div className="flex items-center gap-2.5">
-                <Sparkles className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <div>
-                  <span className="block text-zinc-400 text-[10px]">FOCUS AREA</span>
-                  <span className="text-zinc-200">{selectedCompetition.projectOrFocus || "Software & Technology"}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Description */}
-            <div className="space-y-2">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-400">
-                Summary
-              </h4>
-              <p className="text-zinc-300 text-sm leading-relaxed">
-                {selectedCompetition.description}
-              </p>
-            </div>
-
-            {/* Event Photo Gallery if Available (e.g. TKR Hackconquest 2.0) */}
-            {selectedCompetition.images && selectedCompetition.images.length > 0 && (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#00F0FF] font-bold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Event photos ({selectedCompetition.images.length})</span>
-                  </h4>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {selectedCompetition.images.map((imgUrl, i) => (
-                    <a
-                      key={i}
-                      href={imgUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group relative aspect-4/3 rounded-xl overflow-hidden border border-white/10 hover:border-[#00F0FF]/50 bg-black/40 transition-all hover:scale-[1.02]"
-                    >
-                      <img
-                        src={imgUrl}
-                        alt={`${selectedCompetition.title} Photo ${i + 1}`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2">
-                        <span className="text-[9px] font-mono text-white flex items-center gap-1">
-                          <ExternalLink className="w-2.5 h-2.5 text-[#00F0FF]" />
-                          Photo #{i + 1}
-                        </span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Linked Project Card */}
-            {selectedCompetition.projectName && (
-              <div className="p-4 rounded-2xl bg-[#0891B2]/15 border border-[#0891B2]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-[#38BDF8] uppercase tracking-wide">
-                      Project built at this event
-                    </span>
-                    {selectedCompetition.projectRole && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#0891B2]/25 text-[#00F0FF] text-[10px] font-mono">
-                        Role: {selectedCompetition.projectRole}
-                      </span>
-                    )}
-                  </div>
-                  <h5 className="text-base font-bold text-white">
-                    {selectedCompetition.projectName}
-                  </h5>
-                  <p className="text-xs text-zinc-400">
-                    See the project, its code and its live demo in Projects.
-                  </p>
-                </div>
-
-                <a
-                  href="#projects"
-                  onClick={() => setSelectedCompetition(null)}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-11 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs transition-all shrink-0 shadow-lg shadow-[#00F0FF]/25 cursor-pointer"
-                >
-                  <span>View in Projects</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            )}
-
-            {/* Certificate: preview when we have the image, plus a link to the original */}
-            <div className="rounded-2xl bg-white/5 border border-[#00F0FF]/30 overflow-hidden">
-              {selectedCompetition.certificateImage && (
-                <a
-                  href={selectedCompetition.certificateImage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center min-h-[180px] sm:min-h-[260px] bg-black/40 p-3 sm:p-4 group"
-                  aria-label={`Open the full-size ${selectedCompetition.title} certificate`}
-                >
-                  <img
-                    src={optimizedImage(selectedCompetition.certificateImage, 1200)}
-                    onError={fallbackToOriginal(selectedCompetition.certificateImage)}
-                    alt={`${selectedCompetition.title} certificate`}
-                    referrerPolicy="no-referrer"
-                    className="mx-auto max-h-[340px] w-auto object-contain rounded-md shadow-lg transition-transform duration-300 group-hover:scale-[1.01]"
-                  />
-                </a>
-              )}
-            <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <FileCheck className="w-4 h-4 text-[#00F0FF]" />
-                  <span className="font-semibold text-white text-sm">
-                    {(selectedCompetition.certificateKind ??
-                      (selectedCompetition.awardRank === "Participant" ? "participation" : "award")) === "participation"
-                      ? "Participation certificate"
-                      : "Award certificate"}
-                  </span>
-                </div>
-                <p className="text-zinc-400 text-xs">
-                  {selectedCompetition.certificateImage
-                    ? "Tap the certificate to see it full size."
-                    : isSingleCertificate(selectedCompetition)
-                    ? "Opens the certificate in Google Drive."
-                    : "Opens the Google Drive folder that holds all certificates."}
-                </p>
-              </div>
-
-              <a
-                id="modal-view-certificate-btn"
-                href={selectedCompetition.certificateUrl || COMPETITION_CERTIFICATES_DRIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-11 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs shadow-lg shadow-[#00F0FF]/25 transition-all shrink-0 cursor-pointer"
-              >
-                <FolderOpen className="w-4 h-4" />
-                <span>{isSingleCertificate(selectedCompetition) ? "View certificate" : "Open folder"}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-            </div>
-
-            {/* Tags */}
-            <div className="space-y-2">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-zinc-400">Tags</h4>
-              <div className="flex flex-wrap gap-2">
-                {selectedCompetition.tags.map((tag, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-3 py-1 rounded-full bg-white/5 border border-white/5 text-zinc-300 text-xs font-mono"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
+    </dialog>
   );
 }
 
-export default CompetitionsSection;
+export function CompetitionsSection() {
+  const [archive, setArchive] = useState<{ initial: Competition | null } | null>(null);
+  return (
+    <section id="competitions" aria-labelledby="competitions-heading" className="relative z-10 mx-auto max-w-5xl px-5 py-20 sm:px-8">
+      <div className="h-[36svh] min-h-52 max-h-96 pointer-events-none" aria-hidden="true" />
+      <Reveal>
+        <div className="bg-[#0a0b10]/95 border-y border-white/15 px-4 sm:px-9 py-8">
+          <div className="flex flex-wrap gap-3 justify-between items-baseline mb-6">
+            <h2 id="competitions-heading" className="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-b from-white via-slate-400 to-white text-transparent bg-clip-text">Recognition<span className="text-cyan-300">.</span></h2>
+            <span className="font-mono uppercase text-xs text-cyan-300 tracking-widest">2025 — 2026</span>
+          </div>
+          {highlights.map(event => (
+            <button key={event.id} type="button" onClick={() => setArchive({ initial:event })}
+              className="group w-full border-t border-white/10 text-left flex gap-3 py-5 items-center cursor-pointer hover:bg-white/[.03]">
+              <span className="flex-1 grid sm:grid-cols-[45%_1fr] gap-1">
+                <strong className="text-[#e8c783]">{event.result}</strong>
+                <span>{event.title}</span>
+              </span>
+              <ArrowUpRight className="text-zinc-400 group-hover:text-cyan-300" size={18}/>
+            </button>
+          ))}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+            <button type="button" onClick={() => setArchive({initial:null})}
+              className="inline-flex gap-2 items-center px-5 py-3 bg-[#00f0ff] text-zinc-950 font-bold text-sm rounded-full cursor-pointer hover:bg-cyan-200">
+              <BookOpen size={18}/> Open my competition archive
+            </button>
+            <span className="text-sm text-zinc-400">{COMPETITIONS_LIST.length} events · Photos &amp; certificates</span>
+          </div>
+        </div>
+      </Reveal>
+      {archive && <ArchiveDialog initial={archive.initial} close={() => setArchive(null)} />}
+    </section>
+  );
+}

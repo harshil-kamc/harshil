@@ -33,12 +33,14 @@ export interface Competition {
   title: string;
   /** ISO start date (YYYY-MM-DD), used for ordering and the page date plate */
   startDate: string;
+  postUrl?: string;
+  videoUrl?: string;
   organizer: string;
   venue?: string;
   date: string;
   duration?: string;
   teamName?: string;
-  type: "Offline Hackathon" | "Online Hackathon" | "CTF Hackathon" | "National Competition";
+  type: "Offline Hackathon" | "Online Hackathon" | "CTF Hackathon" | "National Competition" | "Community Event" | "Organizing";
   result: string;
   isWinner?: boolean;
   awardRank?: "1st" | "4th" | "Winner" | "Participant";
@@ -51,7 +53,7 @@ export interface Competition {
   /** Image of the certificate, shown on the book page and in the details view */
   certificateImage?: string;
   /** What the certificate itself says, when it differs from the result (e.g. a participation certificate for a winning entry) */
-  certificateKind?: "participation" | "award";
+  certificateKind?: "participation" | "award" | "organizing";
   tags: string[];
   /** Photo shown on this competition's page in the flipbook */
   coverImage?: string;
