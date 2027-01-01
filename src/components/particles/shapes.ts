@@ -1,3 +1,4 @@
+import { paperPlane } from "./paperPlane";
 import type { MorphTarget } from "./ParticleField";
 
 /**
@@ -6,7 +7,7 @@ import type { MorphTarget } from "./ParticleField";
  * around the given screen centre. Each shape returns `spin: true` so it turns slowly.
  */
 
-export type ShapeName = "trophy" | "atom";
+export type ShapeName = "trophy" | "atom" | "plane";
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
@@ -167,6 +168,7 @@ function buildAtom(b: Builder, count: number, H: number) {
 }
 
 export function buildShape(name: ShapeName, count: number, width: number, height: number): MorphTarget {
+  if (name === "plane") return paperPlane(Math.min(count, Math.round(width * 13)), width, height);
   // Sized to sit where the section word sits, without spilling into the content below
   const H = Math.min(height * 0.38, width * 0.62, 340);
   const center: [number, number] = [width / 2, height / 2.3];

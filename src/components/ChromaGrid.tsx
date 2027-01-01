@@ -1,3 +1,4 @@
+import { responsiveSources } from "../utils/projectSeo";
 import React from "react";
 import "./ChromaGrid.css";
 
@@ -67,7 +68,7 @@ export function ChromaGrid({
           >
             <div className="chroma-grid__media">
               <img
-                src={item.image}
+                src={item.image} srcSet={responsiveSources(item.image)} sizes="(max-width: 768px) 90vw, 500px"
                 alt={item.title}
                 loading="lazy"
                 decoding="async"

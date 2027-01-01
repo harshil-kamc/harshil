@@ -1,5 +1,6 @@
 "use client";
 
+import { paperPlane } from "./particles/paperPlane";
 import { useEffect, useRef, useState } from "react";
 import { loadSafeCanvasImage, normalizeImageUrl, isLikelyImageUrl } from "../utils/imageUrlResolver";
 import { registerParticleInteraction } from "../utils/notificationTracker";
@@ -462,7 +463,18 @@ export function LegacyParticleCanvas({
     offscreenCtx.font = `700 ${fontSize}px 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
     offscreenCtx.textAlign = "center";
     offscreenCtx.textBaseline = "middle";
-    offscreenCtx.fillText(wordToDraw, canvas.width / 2, canvas.height / 2.3);
+    const plane = wordToDraw === "SHAPE:plane";
+    if (plane) {
+      const geometry = paperPlane(Math.min(canvas.width * 8, 9500), canvas.width, canvas.height);
+      const size = getAdaptiveStep();
+      for (let i = 0; i < geometry.count * 3; i += 3) {
+        const { xyz, rgb } = geometry;
+        offscreenCtx.fillStyle = "rgb(" + [rgb[i], rgb[i+1], rgb[i+2]].map(v => Math.round(v * 255)).join(",") + ")";
+        offscreenCtx.fillRect(xyz[i], xyz[i+1], size, size);
+      }
+    } else {
+      offscreenCtx.fillText(wordToDraw, canvas.width / 2, canvas.height / 2.3);
+    }
 
     let imageData;
     try {
@@ -549,9 +561,9 @@ export function LegacyParticleCanvas({
         g: particle.startColor.g + (particle.targetColor.g - particle.startColor.g) * particle.colorWeight,
         b: particle.startColor.b + (particle.targetColor.b - particle.startColor.b) * particle.colorWeight,
       };
-      particle.targetColor = randomColor;
+      particle.targetColor = plane ? { r: pixels[pixelIndex], g: pixels[pixelIndex + 1], b: pixels[pixelIndex + 2] } : randomColor;
       particle.colorWeight = 0;
-      particle.colorString = `rgb(${randomColor.r},${randomColor.g},${randomColor.b})`;
+      particle.colorString = `rgb(${particle.targetColor.r},${particle.targetColor.g},${particle.targetColor.b})`;
 
       particle.target.x = x;
       particle.target.y = y;
@@ -931,7 +943,7 @@ export function LegacyParticleCanvas({
         className="ascii-hero-backdrop pointer-events-none absolute inset-0"
         style={{ opacity: showBackdrop ? 1 : 0 }}
       />
-      <canvas ref={canvasRef} aria-hidden="true" className="relative block w-full h-full cursor-crosshair" />
+      <canvas data-particle-field="" ref={canvasRef} aria-hidden="true" className="relative block w-full h-full cursor-crosshair" />
       {/* Developer debug indicator, local dev only */}
       {import.meta.env.DEV && (
       <div className="absolute bottom-3 right-4 text-[9px] text-zinc-600/70 hover:text-zinc-400 font-mono tracking-wider pointer-events-none select-none flex items-center gap-1.5 transition-colors">

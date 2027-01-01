@@ -1,5 +1,6 @@
 "use client";
 
+import { responsiveSources } from "../../utils/projectSeo";
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -332,7 +333,7 @@ export function CoverflowCarousel({
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={slide.src}
+                  src={slide.src} srcSet={responsiveSources(slide.src)} sizes="(max-width: 768px) 90vw, 500px"
                   alt={slide.alt}
                   draggable={false}
                   className="h-full w-full select-none object-cover transition-transform duration-300 group-hover:scale-105"

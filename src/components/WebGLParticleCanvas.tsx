@@ -490,16 +490,16 @@ export function WebGLParticleCanvas({
         if (isMobileOrCoarse()) return;
         if (field.pointer.pressed && e.pointerId === pressId) {
           field.pointer.x = e.clientX;
-          field.pointer.y = e.clientY;
+          field.pointer.y = e.clientY - canvas.getBoundingClientRect().top;
           field.wake();
         }
         return;
       }
       field.pointer.x = e.clientX;
-      field.pointer.y = e.clientY;
+      field.pointer.y = e.clientY - canvas.getBoundingClientRect().top;
       field.pointer.hover = true;
       field.pointer.movedAt = performance.now();
-      field.setTiltFromPointer(e.clientX, e.clientY);
+      field.setTiltFromPointer(e.clientX, field.pointer.y);
       if (field.pointer.pressed) {
         if (!isHeroViewport()) {
           field.pointer.pressed = false;
@@ -517,7 +517,7 @@ export function WebGLParticleCanvas({
       if (e.pointerType !== "mouse" && isMobileOrCoarse()) return;
       pressId = e.pointerId;
       field.pointer.x = e.clientX;
-      field.pointer.y = e.clientY;
+      field.pointer.y = e.clientY - canvas.getBoundingClientRect().top;
       field.pointer.pressed = true;
       pressStart = Date.now();
       pressX = e.clientX;
@@ -529,7 +529,7 @@ export function WebGLParticleCanvas({
       const isMouse = e.pointerType === "mouse";
       const tapSlop = isMouse ? 6 : 12;
       if (isMouse && held < 250 && Math.hypot(e.clientX - pressX, e.clientY - pressY) < tapSlop) {
-        field.burst(e.clientX, e.clientY);
+        field.burst(e.clientX, e.clientY - canvas.getBoundingClientRect().top);
         registerParticleInteraction("burst");
       } else if (isMouse && held > 400) {
         registerParticleInteraction("drag", held);
@@ -599,7 +599,7 @@ export function WebGLParticleCanvas({
         className="ascii-hero-backdrop pointer-events-none absolute inset-0"
         style={{ opacity: showBackdrop ? 1 : 0 }}
       />
-      <canvas ref={canvasRef} aria-hidden="true" className="relative block w-full h-full cursor-crosshair" />
+      <canvas data-particle-field="" ref={canvasRef} aria-hidden="true" className="relative block w-full h-full cursor-crosshair" />
       {import.meta.env.DEV && (
         <div className="absolute bottom-3 right-4 text-[9px] text-zinc-600/70 font-mono tracking-wider pointer-events-none select-none flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]/70 inline-block"></span>

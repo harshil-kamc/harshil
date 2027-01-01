@@ -1,3 +1,4 @@
+import { currentProject } from "./utils/projectSeo";
 ﻿import { useState, useEffect, useCallback } from "react";
 import { ParticleCanvasManager } from "./components/ParticleCanvasManager";
 import { HeroSection } from "./components/HeroSection";
@@ -42,7 +43,7 @@ const SECTION_SEQUENCES: Record<string, string[]> = {
 
 function PortfolioApp() {
   const [introState, setIntroState] = useState<"playing" | "revealing" | "done">(() =>
-    hasSeenIntro() ? "done" : "playing"
+    currentProject() || hasSeenIntro() ? "done" : "playing"
   );
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [formationPulse, setFormationPulse] = useState(0);
@@ -81,15 +82,17 @@ function PortfolioApp() {
     const handleScroll = () => {
       if (customSequence || particleMode === "image") return; // Don't override if custom sequence or image mode active
 
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
+      const contact = document.getElementById("contact");
+      const atContact = contact && contact.getBoundingClientRect().top <= window.innerHeight * .62;
+      const scrollPosition = window.innerHeight / 3;
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el) {
-          const top = el.offsetTop;
+          const top = el.getBoundingClientRect().top;
           const height = el.offsetHeight;
 
-          if (scrollPosition >= top && scrollPosition < top + height) {
+          if (atContact ? id === "contact" : scrollPosition >= top && scrollPosition < top + height) {
             if (activeSection !== id) {
               setActiveSection(id);
               setFormationPulse((pulse) => pulse + 1);
@@ -115,7 +118,7 @@ function PortfolioApp() {
                   setCurrentWord("SKILLS");
                   break;
                 case "contact":
-                  setCurrentWord("CONTACT");
+                  setCurrentWord("SHAPE:plane");
                   break;
               }
             }
@@ -125,9 +128,11 @@ function PortfolioApp() {
       }
     };
 
+    handleScroll();
+    window.addEventListener("resize", handleScroll);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [activeSection, customSequence, particleMode]);
+    return () => { window.removeEventListener("scroll", handleScroll); window.removeEventListener("resize", handleScroll); };
+  }, [activeSection, customSequence, particleMode, introState]);
 
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
 
@@ -272,6 +277,6 @@ function PortfolioApp() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (path !== "/") return <NotFoundPage />;
+  if (path !== "/" && !currentProject()) return <NotFoundPage />;
   return <PortfolioApp />;
 }

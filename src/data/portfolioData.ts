@@ -238,7 +238,7 @@ export const HARSHIL_BIO = {
   linkedin: "https://in.linkedin.com/in/harshil-kamchetty-170a473bb",
   careerObjective: "Motivated and detail-oriented student pursuing a Engineering Degree with strong academic performance and a passion for Computer Science field. Eager to apply theoretical knowledge to real-world challenges, contribute to team success, and develop professional skills in a dynamic work environment.",
   stats: [
-    { label: "Projects Built", value: "11" },
+    { label: "Projects Built", get value() { return String(PROJECTS_DATA.length); } },
     { label: "Competitions & Hackathons", value: "9" },
     { label: "1st Prize & State Win", value: "2" },
     { label: "Projects Built at Hackathons", value: "6" },
@@ -425,19 +425,6 @@ export const PROJECTS_DATA: Project[] = [
     screenshots: [
       "https://i.ibb.co/TDzy8Sj5/image.png"
     ]
-  },
-  {
-    id: "proj-clock",
-    title: "Analog Clock using MATLAB",
-    role: "MATLAB Developer",
-    description: "A visually accurate and programmed analog clock interface designed purely utilizing MATLAB scripting.",
-    longDescription: "A visually accurate and programmed analog clock interface designed purely utilizing MATLAB scripting with mathematical precision, trigonometric hand rotation transforms, and real-time refresh rendering.",
-    category: "Web & Interactive",
-    tags: ["MATLAB", "Scripting", "Mathematical Simulation", "Graphics"],
-    featured: false,
-    metrics: "Mathematical Simulation",
-    isOther: true,
-    imageUrl: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80"
   }
 ];
 

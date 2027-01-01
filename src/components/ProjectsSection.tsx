@@ -1,3 +1,4 @@
+import { currentProject, projectPath, metadata, responsiveSources } from "../utils/projectSeo";
 import { useState, useMemo, useEffect } from "react";
 import { PROJECTS_DATA } from "../data/portfolioData";
 import { Project } from "../types/portfolio";
@@ -16,7 +17,7 @@ import { Reveal } from "./ScrollMotion";
 import { ChromaGrid, type ChromaItem } from "./ChromaGrid";
 
 export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(currentProject);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeScreenshotIndex, setActiveScreenshotIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(() => {
@@ -37,15 +38,51 @@ export function ProjectsSection() {
   }, []);
 
   const handleOpenProject = (proj: Project) => {
+    window.history.pushState({ portfolioModal: true }, "", projectPath(proj));
     setSelectedProject(proj);
     setActiveScreenshotIndex(0);
   };
+
+  function closeProject() {
+    if (history.state?.portfolioModal) {
+      history.back();
+    } else {
+      history.replaceState(null, "", "/");
+      setSelectedProject(null);
+      document.getElementById("projects")?.scrollIntoView({behavior: "instant"});
+    }
+  }
+
+  useEffect(() => {
+    const sync = () => {
+      setSelectedProject(currentProject());
+      setActiveScreenshotIndex(0);
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  useEffect(() => {
+    const m = metadata(selectedProject);
+    document.title = m.title;
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute("href", m.url);
+    for (const [key, value] of Object.entries({
+      "og:url": m.url, "og:title": m.title, "og:description": m.description,
+      "og:image": m.image, "og:image:alt": m.alt, description: m.description,
+      "twitter:title": m.title, "twitter:description": m.description,
+      "twitter:image": m.image, "twitter:image:alt": m.alt,
+    })) {
+      document.querySelector(`meta[property="${key}"],meta[name="${key}"]`)?.setAttribute("content", value);
+    }
+    const schema = document.getElementById("page-schema");
+    if (schema) schema.textContent = JSON.stringify(m.schema);
+  }, [selectedProject]);
 
   // Close modal on Escape key and prevent background body scrolling
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedProject(null);
+        closeProject();
       }
     };
 
@@ -66,7 +103,7 @@ export function ProjectsSection() {
       src:
         proj.imageUrl ||
         "https://images.unsplash.com/photo-1633419461186-7d40a38105ec?auto=format&fit=crop&w=800&q=80",
-      alt: proj.title,
+      alt: proj.imageUrl?.startsWith("/") ? proj.title + " — " + proj.description : proj.title,
       title: proj.title,
       subtitle: proj.role ? `${proj.role} • ${proj.category}` : proj.category,
       meta: [
@@ -187,13 +224,18 @@ export function ProjectsSection() {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  onClick={() => handleOpenProject(activeProject)}
+                <a
+                  href={projectPath(activeProject)}
+                  onClick={event => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    handleOpenProject(activeProject);
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#00F0FF] hover:bg-[#38BDF8] text-zinc-950 font-bold text-xs font-mono transition-all shadow-lg shadow-[#00F0FF]/25 hover:scale-105 cursor-pointer"
                 >
                   <Maximize2 className="w-4 h-4" />
                   <span>Inspect Project Details</span>
-                </button>
+                </a>
 
                 {activeProject.demoUrl && activeProject.demoUrl !== "#" && (
                   <a
@@ -231,7 +273,7 @@ export function ProjectsSection() {
         <div
           id="project-detail-modal"
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
-          onClick={() => setSelectedProject(null)}
+          onClick={closeProject}
         >
           <div
             className="bg-zinc-950/95 border border-white/15 rounded-3xl max-w-2xl w-full p-5 sm:p-8 space-y-6 shadow-2xl relative text-white max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain backdrop-blur-xl"
@@ -239,7 +281,8 @@ export function ProjectsSection() {
           >
             <button
               id="close-project-modal-btn"
-              onClick={() => setSelectedProject(null)}
+              aria-label="Close project details"
+              onClick={closeProject}
               className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/20 transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -255,7 +298,9 @@ export function ProjectsSection() {
                         ? selectedProject.screenshots[activeScreenshotIndex]
                         : selectedProject.imageUrl
                     }
-                    alt={selectedProject.title}
+                    srcSet={responsiveSources(selectedProject.screenshots?.[activeScreenshotIndex] || selectedProject.imageUrl)}
+                    sizes="(max-width: 680px) 95vw, 610px"
+                    alt={selectedProject.title + " — " + selectedProject.description}
                     className="w-full h-full object-contain bg-zinc-950/80"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-black/20 pointer-events-none" />
@@ -329,7 +374,7 @@ export function ProjectsSection() {
                         }`}
                       >
                         <img
-                          src={shot}
+                          src={shot} srcSet={responsiveSources(shot)} sizes="96px"
                           alt={`${selectedProject.title} screenshot ${idx + 1}`}
                           className="w-full h-full object-cover"
                         />
@@ -411,7 +456,7 @@ export function ProjectsSection() {
               </div>
 
               <button
-                onClick={() => setSelectedProject(null)}
+                onClick={closeProject}
                 className="w-full sm:w-auto px-5 py-2.5 min-h-11 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-xs font-medium transition-colors cursor-pointer"
               >
                 Close

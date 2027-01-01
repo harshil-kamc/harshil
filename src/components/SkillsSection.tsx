@@ -1,3 +1,5 @@
+import "./SkillsSection.css";
+import { projectPath } from "../utils/projectSeo";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, FolderGit2, Globe2, Move, Trophy, X } from "lucide-react";
 import {
@@ -41,7 +43,7 @@ const resolveEvidence = (item: SkillEvidence): ResolvedEvidence | null => {
       kind: "project",
       title: project.title,
       detail: [project.role, project.hackathonName].filter(Boolean).join(" · "),
-      href: "#projects",
+      href: projectPath(project),
     };
   }
   const comp = COMPETITIONS_LIST.find((c) => c.id === item.id);
@@ -329,6 +331,7 @@ function SkillGlobe({ nodes, selected, related, highlightGroup, onSelect }: Skil
           style={{ background: "radial-gradient(circle, #0A0B10 0%, #0A0B10 58%, rgba(10,11,16,0.85) 66%, rgba(10,11,16,0) 74%)" }}
           aria-hidden="true"
         />
+        <div aria-hidden="true" className="orbit"><i/><i/><i/></div>
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" />
         {nodes.map((node, i) => (
           <button
@@ -397,7 +400,7 @@ export function SkillsSection() {
   const [selected, setSelected] = useState<number | null>(null);
   const [highlightGroup, setHighlightGroup] = useState<SkillGroup | null>(null);
   const related = useMemo(() => (selected === null ? [] : relatedTo(nodes, selected)), [nodes, selected]);
-  const backedCount = nodes.filter((n) => n.evidence.length > 0).length;
+
 
   const select = useCallback((i: number) => {
     setHighlightGroup(null);
@@ -416,7 +419,7 @@ export function SkillsSection() {
       <Reveal className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 lg:gap-12 items-center">
         <SkillGlobe nodes={nodes} selected={selected} related={related} highlightGroup={highlightGroup} onSelect={select} />
 
-        <div className="relative z-10 rounded-3xl border border-white/10 bg-[#0B0C11]/90 backdrop-blur-xl p-6 sm:p-8 shadow-2xl min-h-[26rem] flex flex-col" aria-live="polite">
+        <div className="directory" style={{"--accent": node?.color ?? "#00f0ff"} as React.CSSProperties} aria-live="polite">
           {node ? (
             <>
               <div className="flex items-start gap-5">
@@ -505,49 +508,22 @@ export function SkillsSection() {
             </>
           ) : (
             <>
-              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#00F0FF]">Skills</span>
-              <h3 className="mt-2 text-[28px] sm:text-[34px] font-bold text-white tracking-tight leading-[1.1] text-balance">
-                My stack, as a periodic table
-              </h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-zinc-400">
-                Each tile is a skill. Pick one to see the projects and competitions where I used it, and what I used it with.
-              </p>
-
-              <div className="mt-6 grid grid-cols-3 gap-3">
-                {[
-                  [String(nodes.length), "Skills"],
-                  [String(GROUPS.length), "Groups"],
-                  [String(backedCount), "Backed by work"],
-                ].map(([value, label]) => (
-                  <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3">
-                    <div className="text-2xl font-bold text-white tabular-nums">{value}</div>
-                    <div className="mt-0.5 text-[11px] text-zinc-400">{label}</div>
-                  </div>
-                ))}
-              </div>
-
-              <h4 className="mt-7 text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-400">Groups</h4>
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
-                {GROUPS.map((group) => {
-                  const members = nodes.filter((n) => n.group === group);
-                  return (
-                    <li key={group}>
-                      <button
-                        type="button"
-                        onMouseEnter={() => setHighlightGroup(group)}
-                        onMouseLeave={() => setHighlightGroup(null)}
-                        onFocus={() => setHighlightGroup(group)}
-                        onBlur={() => setHighlightGroup(null)}
-                        onClick={() => select(members[0].index - 1)}
-                        className="w-full min-h-[44px] flex items-center gap-2.5 py-2 text-left text-[13.5px] text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                      >
-                        <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: SKILL_GROUP_COLORS[group] }} />
-                        <span className="flex-1">{group}</span>
-                        <span className="text-[12px] font-mono text-zinc-400 tabular-nums">{members.length}</span>
+              <div className="kicker"><i/> SKILLS <span>{nodes.length} SKILLS &nbsp; / &nbsp; {GROUPS.length} GROUPS</span></div>
+              <h3 className="metal">My tech stack<span>.</span></h3>
+              <p className="hint">Pick a skill to explore where I’ve used it.</p>
+              <ul className="categories">
+                {GROUPS.map(group => (
+                  <li key={group} style={{"--tone":SKILL_GROUP_COLORS[group]} as React.CSSProperties}>
+                    <strong>{group}</strong>
+                    <div>{nodes.filter(n=>n.group===group).map(n=>(
+                      <button key={n.name} onMouseEnter={()=>setHighlightGroup(group)}
+                        onMouseLeave={()=>setHighlightGroup(null)} onFocus={()=>setHighlightGroup(group)}
+                        onBlur={()=>setHighlightGroup(null)} onClick={()=>select(n.index-1)}>
+                        <img src={skillLogoSrc(n.icon)} alt=""/>{n.name}
                       </button>
-                    </li>
-                  );
-                })}
+                    ))}</div>
+                  </li>
+                ))}
               </ul>
             </>
           )}

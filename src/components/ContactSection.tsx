@@ -1,72 +1,75 @@
-import { useState } from "react";
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, Copy, Download, Github, Linkedin, MessageCircle } from "lucide-react";
 import { HARSHIL_BIO } from "../data/portfolioData";
-import { Reveal } from "./ScrollMotion";
+import "./ContactSection.css";
 
-const CONVERSATIONS = [
-  { id: "opportunity", label: "Talk about an opportunity", subject: "A role or opportunity" },
-  { id: "collaboration", label: "Build something together", subject: "A project collaboration" },
-  { id: "hello", label: "Just say hello", subject: "Hello" },
-] as const;
+const topics = [
+  ["Opportunity", "A role or opportunity"],
+  ["Collaboration", "Project collaboration"],
+  ["Just hello", "Hello Harshil"],
+];
+const time = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const { email, github, linkedin, whatsapp } = HARSHIL_BIO;
+const card = ["BEGIN:VCARD","VERSION:3.0","N:Kamchetty;Harshil;;;","FN:Harshil Kamchetty",
+  "EMAIL:" + email,"URL:https://harshil.is-a.dev/","END:VCARD",""].join("\r\n");
+
+function LocalTime() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <time dateTime={now.toISOString()}>{time.format(now)}</time>;
+}
 
 export function ContactSection() {
-  const [selected, setSelected] = useState<(typeof CONVERSATIONS)[number]["id"]>("opportunity");
-  const conversation = CONVERSATIONS.find((item) => item.id === selected) ?? CONVERSATIONS[0];
-  const mailto = `mailto:${HARSHIL_BIO.email}?subject=${encodeURIComponent(conversation.subject)}`;
-
+  const [topic, setTopic] = useState(0);
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    if (!status) return;
+    const id = setTimeout(() => setStatus(""), 2400);
+    return () => clearTimeout(id);
+  }, [status]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("Copied");
+    } catch {
+      const address = document.getElementById("contact-address");
+      if (address) window.getSelection()?.selectAllChildren(address);
+      setStatus("Select and copy the address");
+    }
+  }
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative z-10 px-4 py-20 sm:px-6">
-      <Reveal className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0B0C11]/90 p-6 shadow-2xl backdrop-blur-xl sm:p-10 lg:p-14">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true" />
-          <div className="relative grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-end">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00F0FF]">Contact · Open channel</p>
-              <h2 id="contact-heading" className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                Good work starts with a good conversation.
-              </h2>
-              <p className="mt-4 max-w-lg text-zinc-400">
-                Pick what brought you here. I’ll open a direct email with a relevant subject—no form, no waiting room.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={HARSHIL_BIO.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 min-h-[44px] rounded-full border border-white/10 px-4 py-2 text-sm text-zinc-300 transition hover:border-white/30 hover:text-white">
-                  <Github className="h-4 w-4" aria-hidden="true" /> GitHub
-                </a>
-                <a href={HARSHIL_BIO.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 min-h-[44px] rounded-full border border-white/10 px-4 py-2 text-sm text-zinc-300 transition hover:border-white/30 hover:text-white">
-                  <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
-                </a>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-black/30 p-4 sm:p-5">
-              <p className="px-1 text-xs font-mono uppercase tracking-[0.16em] text-zinc-500">Choose a conversation</p>
-              <div className="mt-3 space-y-2">
-                {CONVERSATIONS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={selected === item.id}
-                    onClick={() => setSelected(item.id)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition ${
-                      selected === item.id
-                        ? "border-cyan-300/40 bg-cyan-300/10 text-white"
-                        : "border-white/5 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                    <span className={`h-2 w-2 rounded-full ${selected === item.id ? "bg-[#00F0FF]" : "bg-zinc-700"}`} />
-                  </button>
-                ))}
-              </div>
-              <a href={mailto} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#00F0FF] px-5 py-3 font-semibold text-zinc-950 transition hover:bg-cyan-200">
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Start the conversation
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+    <section id="contact" aria-labelledby="contact-heading">
+      <header><b>Contact</b><span>Hyderabad, IN &nbsp; / &nbsp; <LocalTime /></span></header>
+      <div className="contact-stage">
+        <div id="plane-slot" aria-hidden="true" />
+        <div className="contact-copy">
+          <h2 id="contact-heading">Let’s talk<span>.</span></h2>
+          <div className="address-row">
+            <a id="contact-address" href={"mailto:" + email}>{email}</a>
+            <button type="button" aria-label="Copy email address" onClick={copyEmail}>
+              {status === "Copied" ? <Check size={18}/> : <Copy size={18}/>}
+            </button>
+            <output>{status}</output>
+          </div>
+          <p>What’s on your mind?</p>
+          <div role="group" aria-label="Email topic">
+            {topics.map(([label], i) => <button type="button" key={label} aria-pressed={topic === i}
+              onClick={() => setTopic(i)}>{label}</button>)}
+          </div>
+          <div className="mail-actions">
+            <a href={"mailto:" + email + "?subject=" + encodeURIComponent(topics[topic][1])}>Write an email <ArrowUpRight size={20}/></a>
+            <a download="Harshil-Kamchetty.vcf" href={"data:text/vcard;charset=utf-8," + encodeURIComponent(card)}><Download size={16}/> Save contact</a>
           </div>
         </div>
-      </Reveal>
+      </div>
+      <nav aria-label="Contact links">
+        <a href={github} target="_blank" rel="noreferrer"><Github size={17}/>GitHub</a>
+        <a href={linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/>LinkedIn</a>
+        <a href={"https://wa.me/" + whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17}/>WhatsApp</a>
+      </nav>
     </section>
   );
 }

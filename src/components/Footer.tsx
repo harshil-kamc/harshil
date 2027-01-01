@@ -1,5 +1,4 @@
-import { ArrowUp, Github, Linkedin } from "lucide-react";
-import { HARSHIL_BIO } from "../data/portfolioData";
+import { ArrowUp } from "lucide-react";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -12,12 +11,6 @@ export function Footer() {
         <p>© {new Date().getFullYear()} Harshil Kamchetty. All rights reserved.</p>
 
         <div className="flex items-center gap-4">
-          <a href={HARSHIL_BIO.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full hover:text-white transition-colors">
-            <Github className="w-4 h-4" />
-          </a>
-          <a href={HARSHIL_BIO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full hover:text-white transition-colors">
-            <Linkedin className="w-4 h-4" />
-          </a>
           <button
             onClick={scrollToTop}
             aria-label="Back to Top"
