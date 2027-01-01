@@ -102,7 +102,7 @@ export default function EventArchive({ initial }: { initial: Competition | null 
       {viewMode === "flipbook" && (
         <div className="animate-in fade-in duration-300">
           <div className="relative w-full overflow-visible flex flex-col items-center justify-center">
-            <Suspense fallback={<p role="status">Opening bookâ€¦</p>}>
+            <Suspense fallback={<p role="status">Opening book…</p>}>
               <StPageFlipBook
                 onCompetitionSelect={(compData) => {
                   if (compData) setSelectedCompetition(compData);
@@ -322,7 +322,7 @@ export default function EventArchive({ initial }: { initial: Competition | null 
                 <Calendar className="w-4 h-4 text-[#00F0FF] shrink-0" />
                 <div>
                   <span className="block text-zinc-400 text-[10px]">DATE & DURATION</span>
-                  <span className="text-zinc-200">{selectedCompetition.date} {selectedCompetition.duration && " Â· " + selectedCompetition.duration}</span>
+                  <span className="text-zinc-200">{selectedCompetition.date} {selectedCompetition.duration && " · " + selectedCompetition.duration}</span>
                 </div>
               </div>
 
@@ -436,9 +436,9 @@ export default function EventArchive({ initial }: { initial: Competition | null 
             )}
 
             <div className="flex flex-wrap gap-4 text-sm text-cyan-300">
-              {selectedCompetition.postUrl && <a href={selectedCompetition.postUrl} target="_blank" rel="noreferrer">Read my LinkedIn post â†—</a>}
-              {selectedCompetition.videoUrl && <a href={selectedCompetition.videoUrl} target="_blank" rel="noreferrer">Watch my event video â†—</a>}
-              {selectedCompetition.id === "comp-5" && <a href="/projects/truthnova/">Inter-college project Â· TruthNova â†—</a>}
+              {selectedCompetition.postUrl && <a href={selectedCompetition.postUrl} target="_blank" rel="noreferrer">Read my LinkedIn post ↗</a>}
+              {selectedCompetition.videoUrl && <a href={selectedCompetition.videoUrl} target="_blank" rel="noreferrer">Watch my event video ↗</a>}
+              {selectedCompetition.id === "comp-5" && <a href="/projects/truthnova/">Inter-college project · TruthNova ↗</a>}
             </div>
             {/* Certificate: preview when we have the image, plus a link to the original */}
             {isSingleCertificate(selectedCompetition) && <div className="rounded-2xl bg-white/5 border border-[#00F0FF]/30 overflow-hidden">
